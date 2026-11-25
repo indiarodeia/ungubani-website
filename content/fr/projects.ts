@@ -1,33 +1,49 @@
-import type { PageMeta, Project } from "../types";
+import { primeInfinityFacts, primeInfinitySlug, type PublishedProjectSlug } from "../project-catalog";
+import type { PageMeta, ProjectCopy } from "../types";
 
 export const projectsMeta: PageMeta = {
   title: "Projets",
-  description:
-    "Découvrez les projets de construction civile et de travaux publics qu'Ungubani réalise aux Açores.",
+  description: "Découvrez les projets d’Ungubani à travers leur architecture, leurs matériaux et leurs choix constructifs.",
 };
 
 export const projectsHero = {
-  eyebrow: "Projets",
-  headline: "Notre portefeuille",
-  subheadline:
-    "Une sélection d'ouvrages qui reflètent la rigueur technique et le souci du détail d'Ungubani.",
+  headline: "Projets",
+  subheadline: "Les projets d’Ungubani à travers leur architecture et leurs choix constructifs.",
 };
 
-export const projectsPlaceholderLabel = "Projet à venir";
+export const projectLabels = {
+  back: "Tous les projets",
+  facts: "Fiche technique",
+  render: "Rendu 3D illustratif",
+};
 
-/**
- * Only confirmed projects belong here — see content/projects.ts for
- * details. Keep this list's facts in sync with the Portuguese version.
- */
-export const projects: Project[] = [
-  {
-    slug: "prime-infinity-residence",
-    name: "Prime Infinity Residence",
+export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
+  [primeInfinitySlug]: {
     category: "Résidentiel",
-    location: "Île de Terceira, Açores",
-    summary:
-      "Ungubani est responsable de la construction de cet ensemble résidentiel, qui allie architecture contemporaine, qualité d'exécution et intégration au paysage açorien.",
-    image: "/images/projects/prime-infinity-residence.jpg",
-    featured: true,
+    summary: "Un ensemble résidentiel à ossature légère en acier à Terra-Chã, dont Ungubani assure la promotion et la construction.",
+    coverAlt: "Vue de rue de Prime Infinity Residences, avec des volumes clairs et des éléments en bois.",
+    facts: [
+      { label: "Promoteur et constructeur", value: primeInfinityFacts.developer },
+      { label: "Conception", value: primeInfinityFacts.designTeam.join(" et ") },
+      { label: "Logements", value: `${primeInfinityFacts.unitCount} logements de trois ou quatre chambres (${primeInfinityFacts.typologies.join(" et ")} au Portugal)` },
+      { label: "Surfaces brutes de construction", value: primeInfinityFacts.grossArea },
+      { label: "Surfaces extérieures privatives", value: primeInfinityFacts.outdoorArea },
+      { label: "Système constructif", value: "Ossature légère en acier (LSF)" },
+    ],
+    sections: [
+      {
+        title: "Architecture et espaces extérieurs",
+        description: "Conçu par Projectangra et Nieta Atelier, l’ensemble associe les logements à des espaces extérieurs privatifs. Ungubani assure la promotion et la construction du projet à Terra-Chã, à Angra do Heroísmo.",
+      },
+      {
+        title: "Structure et confort",
+        description: "Le projet repose sur une ossature légère en acier (LSF). Il prévoit une isolation thermique et acoustique, la climatisation, une ventilation mécanique contrôlée (VMC) et une préinstallation pour des panneaux solaires.",
+      },
+      {
+        title: "Bois et aménagements extérieurs",
+        description: "Le projet prévoit l’utilisation de bois sélectionnés d’origine locale. Une piscine modulaire et une pergola en bois sont proposées en option.",
+      },
+    ],
+    relatedLink: { href: "/lsf", label: "Découvrir le système LSF" },
   },
-];
+};

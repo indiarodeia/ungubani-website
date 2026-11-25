@@ -8,6 +8,7 @@ type LsfArchitectureProps = {
   paragraphs: string[];
   image: string;
   imageAlt: string;
+  imageCaption: string;
   focalPoint?: string;
 };
 
@@ -17,6 +18,7 @@ export function LsfArchitecture({
   paragraphs,
   image,
   imageAlt,
+  imageCaption,
   focalPoint = "50% 50%",
 }: LsfArchitectureProps) {
   return (
@@ -42,16 +44,19 @@ export function LsfArchitecture({
       </div>
 
       <Reveal className="mx-4 mt-4 sm:mx-6 lg:mx-10">
-        <div className="relative aspect-4/3 w-full overflow-hidden bg-primary sm:aspect-16/10 lg:aspect-21/9">
-          <Image
-            src={image}
-            alt={imageAlt}
-            fill
-            sizes="(min-width: 1024px) 90vw, 100vw"
-            className="object-cover saturate-[.9] contrast-[1.03]"
-            style={{ objectPosition: focalPoint }}
-          />
-        </div>
+        <figure>
+          <div className="relative aspect-4/3 w-full overflow-hidden bg-primary sm:aspect-16/10 lg:aspect-21/9">
+            <Image
+              src={image}
+              alt={imageAlt}
+              fill
+              sizes="(min-width: 1024px) 90vw, 100vw"
+              className="object-cover saturate-[.9] contrast-[1.03]"
+              style={{ objectPosition: focalPoint }}
+            />
+          </div>
+          <figcaption className="mt-3 text-sm text-muted-foreground">{imageCaption}</figcaption>
+        </figure>
       </Reveal>
     </section>
   );

@@ -14,6 +14,7 @@ type HeroProps = {
   secondaryLabel?: string;
   secondaryHref?: string;
   image?: string;
+  imageCaption?: string;
   focalPoint?: string;
   size?: "full" | "compact";
 };
@@ -27,6 +28,7 @@ export function Hero({
   secondaryLabel,
   secondaryHref,
   image,
+  imageCaption,
   focalPoint,
   size = "full",
 }: HeroProps) {
@@ -41,7 +43,7 @@ export function Hero({
               {eyebrow}
             </span>
           )}
-          <h1 className="font-display text-display-2 font-medium whitespace-pre-line text-foreground italic">
+          <h1 className="font-display text-4xl font-medium whitespace-pre-line text-foreground italic sm:text-display-2">
             {headline}
           </h1>
           {subheadline && (
@@ -128,10 +130,14 @@ export function Hero({
 
       <div className="absolute inset-x-0 bottom-6 hidden justify-center sm:flex">
         <div className="flex flex-col items-center gap-2 text-primary-foreground/70">
-          <span className="text-[0.65rem] tracking-[0.3em] uppercase">Scroll</span>
-          <span className="h-8 w-px animate-pulse bg-primary-foreground/50 motion-reduce:animate-none" />
+          <span aria-hidden className="h-8 w-px animate-pulse bg-primary-foreground/50 motion-reduce:animate-none" />
         </div>
       </div>
+      {image && imageCaption && (
+        <span className="absolute right-6 bottom-6 bg-primary px-3 py-1.5 text-xs text-primary-foreground">
+          {imageCaption}
+        </span>
+      )}
     </section>
   );
 }

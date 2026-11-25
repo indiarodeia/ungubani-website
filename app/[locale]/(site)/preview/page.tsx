@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Building2, HardHat, Ruler, ShieldCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Hero } from "@/components/shared/hero";
@@ -9,67 +8,20 @@ import { Cta } from "@/components/shared/cta";
 import { ProjectCard } from "@/components/shared/project-card";
 import { ServiceCard } from "@/components/shared/service-card";
 import { ContactForm } from "@/components/shared/contact-form";
-import type { Project, Service } from "@/content/types";
+import { getDictionary } from "@/content/dictionaries";
+import { isLocale } from "@/lib/locale";
+import { getPublishedProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const mockProjects: Project[] = [
-  {
-    slug: "edificio-marina",
-    name: "Edifício Marina",
-    category: "Residencial",
-    location: "Ponta Delgada",
-    year: 2024,
-    summary: "",
-    image: "/images/projects/edificio-marina.jpg",
-  },
-  {
-    slug: "centro-tecnico-acores",
-    name: "Centro Técnico Açores",
-    category: "Industrial",
-    location: "Lagoa",
-    year: 2023,
-    summary: "",
-    image: "/images/projects/centro-tecnico-acores.jpg",
-  },
-  {
-    slug: "requalificacao-orla",
-    name: "Requalificação da Orla",
-    category: "Obra Pública",
-    location: "Vila Franca do Campo",
-    year: 2022,
-    summary: "",
-    image: "/images/projects/requalificacao-orla.jpg",
-  },
-];
-
-const mockServices: Service[] = [
-  {
-    icon: HardHat,
-    title: "Construção Civil",
-    description: "Execução de obra com rigor técnico do início ao fim.",
-  },
-  {
-    icon: Ruler,
-    title: "Projeto e Planeamento",
-    description: "Estudos e planeamento de obra alinhados com o terreno açoriano.",
-  },
-  {
-    icon: Building2,
-    title: "Obras Públicas",
-    description: "Infraestrutura e requalificação de espaços públicos.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Qualidade e Segurança",
-    description: "Processos certificados e acompanhamento contínuo em obra.",
-  },
-];
-
-export default function ComponentPreviewPage() {
+export default async function ComponentPreviewPage({ params }: { params: Promise<{ locale: string }> }) {
   if (process.env.NODE_ENV === "production") notFound();
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const projects = getPublishedProjects(locale);
+  const { projects: { projectLabels }, services: { services } } = getDictionary(locale);
 
   return (
     <div className="flex flex-col gap-24 pb-24">
@@ -130,14 +82,14 @@ export default function ComponentPreviewPage() {
       </section>
 
       <section className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 px-6 sm:grid-cols-2 lg:grid-cols-4">
-        {mockServices.map((service) => (
+        {services.map((service) => (
           <ServiceCard key={service.title} {...service} />
         ))}
       </section>
 
       <section className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 px-6 sm:grid-cols-2 lg:grid-cols-3">
-        {mockProjects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+        {projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} locale={locale} renderLabel={projectLabels.render} />
         ))}
       </section>
 

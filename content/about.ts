@@ -2,46 +2,26 @@ import type { PageMeta } from "./types";
 
 export const aboutMeta: PageMeta = {
   title: "Quem Somos",
-  description:
-    "Conhece a Ungubani: a nossa história, missão, valores e áreas de especialização em construção civil e obras públicas nos Açores.",
+  description: "Conhece a Ungubani, empresa de construção civil e obras públicas sediada em Angra do Heroísmo, na ilha Terceira.",
 };
 
 export const aboutHero = {
   eyebrow: "Quem Somos",
-  headline: "Uma equipa dedicada à construção nos Açores",
-  subheadline:
-    "Combinamos experiência técnica local com processos rigorosos, para entregar obra de confiança em cada ilha.",
+  headline: "Uma construtora da ilha Terceira",
+  subheadline: "A Ungubani atua na construção civil e nas obras públicas a partir de Angra do Heroísmo.",
 };
 
 export const aboutPresentation = {
-  eyebrow: "A Empresa",
-  title: "Construção com raízes açorianas",
+  eyebrow: "O papel da Ungubani",
+  title: "Construção e promoção",
   paragraphs: [
-    "A Ungubani é uma empresa de construção civil e obras públicas sediada nos Açores. Desde a primeira hora, o nosso trabalho tem sido construir para as comunidades onde vivemos — com o rigor técnico que a paisagem insular exige e a proximidade que só uma equipa local pode oferecer.",
-    "Acompanhamos cada projeto do planeamento à entrega, com equipa própria e uma rede de parceiros de confiança, para garantir controlo de qualidade em cada fase da obra.",
+    "No Prime Infinity Residences, na Terra-Chã, a Ungubani assume a promoção e a construção do empreendimento. O projeto é de Projectangra e Nieta Atelier.",
+    "A ficha do empreendimento mostra como as habitações, os espaços exteriores privativos e a estrutura em LSF fazem parte do mesmo projeto.",
   ],
-};
-
-export const aboutPhilosophy = {
-  eyebrow: "Missão",
-  title: "Construir com propósito",
-  missionLabel: "Missão",
-  mission:
-    "A nossa missão é entregar obra pública e privada de qualidade nos Açores, com rigor técnico e respeito pelo território insular onde construímos.",
-  philosophyLabel: "Filosofia de Construção",
-  philosophy:
-    "Acreditamos numa construção pensada ao detalhe: cada projeto começa com um planeamento cuidado e termina com um controlo de qualidade rigoroso, para que o resultado dure décadas, não apenas anos.",
+  ctaLabel: "Conhecer Prime Infinity Residences",
 };
 
 export const aboutExpertiseIntro = {
-  eyebrow: "Áreas de Especialização",
-  title: "Onde somos fortes",
-  description: "Trabalhamos em todas as fases da obra, da conceção à entrega.",
-};
-
-export const aboutValuesIntro = {
-  eyebrow: "Valores",
-  title: "O que nos guia",
-  description:
-    "Os princípios que aplicamos em cada obra, do primeiro esboço à entrega de chaves.",
+  title: "Áreas de especialização",
+  description: "Da execução de edifícios e infraestruturas às soluções de estrutura, isolamento e impermeabilização.",
 };

@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { buildMetadata } from "@/lib/metadata";
-import { isLocale, type Locale } from "@/lib/locale";
+import { isLocale, localeHref, type Locale } from "@/lib/locale";
+import { projectPath } from "@/lib/projects";
 import { getDictionary } from "@/content/dictionaries";
+import { primeInfinitySlug } from "@/content/project-catalog";
 import { Hero } from "@/components/shared/hero";
-import { SectionTitle } from "@/components/shared/section-title";
-import { ValuesGrid } from "@/components/shared/values-grid";
 import { Presentation } from "@/components/sections/about/presentation";
-import { Philosophy } from "@/components/sections/about/philosophy";
 import { Expertise } from "@/components/sections/about/expertise";
 
 type PageProps = {
@@ -30,26 +29,16 @@ export default async function AboutPage({ params }: PageProps) {
     about: {
       aboutHero,
       aboutPresentation,
-      aboutPhilosophy,
       aboutExpertiseIntro,
-      aboutValuesIntro,
     },
     services: { services },
-    values: { companyValues },
   } = getDictionary(locale);
 
   return (
     <>
       <Hero {...aboutHero} size="compact" />
-      <Presentation {...aboutPresentation} />
-      <Philosophy {...aboutPhilosophy} />
+      <Presentation {...aboutPresentation} ctaHref={localeHref(locale, projectPath(primeInfinitySlug))} />
       <Expertise {...aboutExpertiseIntro} services={services} />
-      <section className="px-6 py-24">
-        <div className="mx-auto flex max-w-6xl flex-col gap-12">
-          <SectionTitle {...aboutValuesIntro} align="center" />
-          <ValuesGrid values={companyValues} />
-        </div>
-      </section>
     </>
   );
 }

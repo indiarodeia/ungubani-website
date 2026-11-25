@@ -2,46 +2,26 @@ import type { PageMeta } from "../types";
 
 export const aboutMeta: PageMeta = {
   title: "About Us",
-  description:
-    "Get to know Ungubani: our history, mission, values and areas of expertise in civil construction and public works in the Azores.",
+  description: "Meet Ungubani, a construction and public works company based in Angra do Heroísmo on Terceira Island.",
 };
 
 export const aboutHero = {
   eyebrow: "About Us",
-  headline: "A team dedicated to building in the Azores",
-  subheadline:
-    "We combine local technical experience with rigorous processes to deliver trustworthy work on every island.",
+  headline: "A builder from Terceira Island",
+  subheadline: "Ungubani is a construction and public works company based in Angra do Heroísmo.",
 };
 
 export const aboutPresentation = {
-  eyebrow: "The Company",
-  title: "Construction with Azorean roots",
+  eyebrow: "Ungubani’s role",
+  title: "Building and development",
   paragraphs: [
-    "Ungubani is a civil construction and public works company based in the Azores. From the outset, our work has been to build for the communities where we live — with the technical rigour the island landscape demands and the closeness only a local team can offer.",
-    "We follow every project from planning to delivery, with our own team and a network of trusted partners, to guarantee quality control at every stage of the build.",
+    "Ungubani is both developer and builder of Prime Infinity Residences in Terra-Chã. The scheme was designed by Projectangra and Nieta Atelier.",
+    "The project page shows how the homes, private outdoor areas and light steel frame fit into the overall design.",
   ],
-};
-
-export const aboutPhilosophy = {
-  eyebrow: "Mission",
-  title: "Building with purpose",
-  missionLabel: "Mission",
-  mission:
-    "Our mission is to deliver quality public and private works in the Azores, with technical rigour and respect for the island territory where we build.",
-  philosophyLabel: "Construction Philosophy",
-  philosophy:
-    "We believe in construction thought through to the last detail: every project begins with careful planning and ends with rigorous quality control, so the result lasts decades, not just years.",
+  ctaLabel: "Explore Prime Infinity Residences",
 };
 
 export const aboutExpertiseIntro = {
-  eyebrow: "Areas of Expertise",
-  title: "Where we excel",
-  description: "We work across every phase of the build, from design to delivery.",
-};
-
-export const aboutValuesIntro = {
-  eyebrow: "Values",
-  title: "What guides us",
-  description:
-    "The principles we apply to every site, from the first sketch to handing over the keys.",
+  title: "Areas of expertise",
+  description: "From buildings and infrastructure to structural, insulation and waterproofing solutions.",
 };

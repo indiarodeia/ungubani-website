@@ -2,12 +2,14 @@ import type { MetadataRoute } from "next";
 
 import { siteUrl, allowIndexing } from "@/lib/site-url";
 import { locales, localeHref } from "@/lib/locale";
+import { projectPath, publishedProjectSlugs } from "@/lib/projects";
 
 const routes = [
   { path: "/", priority: 1 },
   { path: "/about", priority: 0.8 },
   { path: "/lsf", priority: 0.8 },
   { path: "/projects", priority: 0.8 },
+  ...publishedProjectSlugs.map((slug) => ({ path: projectPath(slug), priority: 0.7 })),
   { path: "/contact", priority: 0.6 },
 ];
 

@@ -18,12 +18,6 @@ import * as projectsFr from "./fr/projects";
 import * as servicesPt from "./services";
 import * as servicesEn from "./en/services";
 import * as servicesFr from "./fr/services";
-import * as strengthsPt from "./strengths";
-import * as strengthsEn from "./en/strengths";
-import * as strengthsFr from "./fr/strengths";
-import * as valuesPt from "./values";
-import * as valuesEn from "./en/values";
-import * as valuesFr from "./fr/values";
 import * as lsfPt from "./lsf";
 import * as lsfEn from "./en/lsf";
 import * as lsfFr from "./fr/lsf";
@@ -36,8 +30,6 @@ export const dictionaries = {
     contact: contactPt,
     projects: projectsPt,
     services: servicesPt,
-    strengths: strengthsPt,
-    values: valuesPt,
     lsf: lsfPt,
   },
   en: {
@@ -47,8 +39,6 @@ export const dictionaries = {
     contact: contactEn,
     projects: projectsEn,
     services: servicesEn,
-    strengths: strengthsEn,
-    values: valuesEn,
     lsf: lsfEn,
   },
   fr: {
@@ -58,8 +48,6 @@ export const dictionaries = {
     contact: contactFr,
     projects: projectsFr,
     services: servicesFr,
-    strengths: strengthsFr,
-    values: valuesFr,
     lsf: lsfFr,
   },
 } satisfies Record<Locale, unknown>;

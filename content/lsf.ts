@@ -123,7 +123,8 @@ export const lsfArchitecture = {
     "O sistema pode ser integrado em projetos contemporâneos e personalizados, permitindo que arquitetura, materiais e acabamentos sejam definidos de acordo com a visão de cada projeto.",
   ],
   image: "/images/projects/prime-infinity-residence.jpg",
-  imageAlt: "Prime Infinity Residence, Ilha Terceira, Açores",
+  imageAlt: "Vista de rua do Prime Infinity Residences",
+  imageCaption: "Render ilustrativo · Prime Infinity Residences",
   focalPoint: "68% 55%",
 };
 

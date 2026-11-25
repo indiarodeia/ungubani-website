@@ -5,7 +5,7 @@ export const siteConfig: SiteConfig = {
   legalName: "Ungubani, Lda",
   tagline: "Construção Civil e Obras Públicas",
   description:
-    "Ungubani é uma empresa de construção civil e obras públicas sediada em Angra do Heroísmo, Ilha Terceira, dedicada à excelência técnica e ao rigor em cada projeto.",
+    "Ungubani é uma empresa de construção civil e obras públicas sediada em Angra do Heroísmo, Ilha Terceira.",
   nav: [
     { label: "Início", href: "/pt" },
     { label: "Quem Somos", href: "/pt/about" },
@@ -30,6 +30,6 @@ export const siteConfig: SiteConfig = {
     emailPending: "Email a confirmar",
     phonePending: "Contacto a confirmar",
     rights: "Todos os direitos reservados.",
-    tagline: "Construção Civil e Obras Públicas — Alvará Classe 4",
+    tagline: "Construção Civil e Obras Públicas",
   },
 };

@@ -5,7 +5,7 @@ export const siteConfig: SiteConfig = {
   legalName: "Ungubani, Lda",
   tagline: "Construction Civile et Travaux Publics",
   description:
-    "Ungubani est une entreprise de construction civile et de travaux publics basée à Angra do Heroísmo, sur l'île de Terceira, dédiée à l'excellence technique et à la rigueur dans chaque projet.",
+    "Ungubani est une entreprise de construction et de travaux publics basée à Angra do Heroísmo, sur l’île de Terceira.",
   nav: [
     { label: "Accueil", href: "/fr" },
     { label: "Qui sommes-nous", href: "/fr/about" },
@@ -30,6 +30,6 @@ export const siteConfig: SiteConfig = {
     emailPending: "Email à confirmer",
     phonePending: "Contact à confirmer",
     rights: "Tous droits réservés.",
-    tagline: "Construction Civile et Travaux Publics — Licence Classe 4",
+    tagline: "Construction et travaux publics",
   },
 };

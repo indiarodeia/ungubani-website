@@ -3,17 +3,16 @@ import { ArrowRight } from "lucide-react";
 
 import { SectionTitle } from "@/components/shared/section-title";
 import { ProjectCard } from "@/components/shared/project-card";
-import { PlaceholderProjectCard } from "@/components/shared/placeholder-project-card";
 import { Reveal } from "@/components/shared/reveal";
 import { localeHref, type Locale } from "@/lib/locale";
 import type { Project } from "@/content/types";
 
 type FeaturedProjectsProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
-  description: string;
+  description?: string;
   viewAllLabel: string;
-  placeholderLabel: string;
+  renderLabel: string;
   projects: Project[];
   locale: Locale;
 };
@@ -25,13 +24,12 @@ export function FeaturedProjects({
   title,
   description,
   viewAllLabel,
-  placeholderLabel,
+  renderLabel,
   projects,
   locale,
 }: FeaturedProjectsProps) {
-  const slots: (Project | null)[] = [...projects];
-  while (slots.length < GRID_SLOTS) slots.push(null);
-  const [primary, ...secondary] = slots.slice(0, GRID_SLOTS);
+  const [primary, ...secondary] = projects.slice(0, GRID_SLOTS);
+  if (!primary) return null;
 
   return (
     <section className="px-6 py-28">
@@ -47,25 +45,19 @@ export function FeaturedProjects({
           </Link>
         </div>
 
-        <div className="grid gap-7 lg:grid-cols-3">
+        <div className={secondary.length > 0 ? "grid gap-7 lg:grid-cols-3" : "grid gap-7"}>
           <Reveal className="lg:col-span-2">
-            {primary ? (
-              <ProjectCard project={primary} size="large" />
-            ) : (
-              <PlaceholderProjectCard size="large" label={placeholderLabel} />
-            )}
+            <ProjectCard project={primary} locale={locale} renderLabel={renderLabel} as="h3" size="large" />
           </Reveal>
-          <div className="flex flex-col gap-7">
-            {secondary.map((project, index) => (
-              <Reveal key={project?.slug ?? `placeholder-${index}`} delay={(index + 1) * 100}>
-                {project ? (
-                  <ProjectCard project={project} />
-                ) : (
-                  <PlaceholderProjectCard label={placeholderLabel} />
-                )}
-              </Reveal>
-            ))}
-          </div>
+          {secondary.length > 0 && (
+            <div className="flex flex-col gap-7">
+              {secondary.map((project, index) => (
+                <Reveal key={project.slug} delay={(index + 1) * 100}>
+                  <ProjectCard project={project} locale={locale} renderLabel={renderLabel} as="h3" />
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

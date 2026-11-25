@@ -1,47 +1,27 @@
 import type { PageMeta } from "../types";
 
 export const aboutMeta: PageMeta = {
-  title: "Qui sommes-nous",
-  description:
-    "Découvrez Ungubani : notre histoire, notre mission, nos valeurs et nos domaines d'expertise en construction civile et travaux publics aux Açores.",
+  title: "Qui sommes-nous ?",
+  description: "Découvrez Ungubani, entreprise de construction et de travaux publics basée à Angra do Heroísmo, sur l’île de Terceira.",
 };
 
 export const aboutHero = {
-  eyebrow: "Qui sommes-nous",
-  headline: "Une équipe dédiée à la construction aux Açores",
-  subheadline:
-    "Nous associons expérience technique locale et processus rigoureux, pour livrer un ouvrage de confiance sur chaque île.",
+  eyebrow: "Qui sommes-nous ?",
+  headline: "Une entreprise de construction de l’île de Terceira",
+  subheadline: "Depuis Angra do Heroísmo, Ungubani intervient dans la construction et les travaux publics.",
 };
 
 export const aboutPresentation = {
-  eyebrow: "L'Entreprise",
-  title: "Une construction aux racines açoriennes",
+  eyebrow: "Le rôle d’Ungubani",
+  title: "Construction et promotion",
   paragraphs: [
-    "Ungubani est une entreprise de construction civile et de travaux publics basée aux Açores. Depuis le premier jour, notre travail consiste à construire pour les communautés où nous vivons — avec la rigueur technique qu'exige le paysage insulaire et la proximité que seule une équipe locale peut offrir.",
-    "Nous accompagnons chaque projet de la planification à la livraison, avec notre propre équipe et un réseau de partenaires de confiance, pour garantir le contrôle de la qualité à chaque étape du chantier.",
+    "À Terra-Chã, Ungubani assure la promotion et la construction de Prime Infinity Residences. Le projet est signé Projectangra et Nieta Atelier.",
+    "La fiche du projet présente les logements, les espaces extérieurs privatifs et l’ossature légère en acier qui composent l’ensemble.",
   ],
-};
-
-export const aboutPhilosophy = {
-  eyebrow: "Mission",
-  title: "Construire avec un objectif",
-  missionLabel: "Mission",
-  mission:
-    "Notre mission est de livrer des ouvrages publics et privés de qualité aux Açores, avec rigueur technique et respect du territoire insulaire où nous construisons.",
-  philosophyLabel: "Philosophie de Construction",
-  philosophy:
-    "Nous croyons en une construction pensée dans le détail : chaque projet commence par une planification soignée et se termine par un contrôle de qualité rigoureux, pour que le résultat dure des décennies, pas seulement quelques années.",
+  ctaLabel: "Découvrir Prime Infinity Residences",
 };
 
 export const aboutExpertiseIntro = {
-  eyebrow: "Domaines d'Expertise",
-  title: "Nos points forts",
-  description: "Nous intervenons à toutes les étapes du chantier, de la conception à la livraison.",
-};
-
-export const aboutValuesIntro = {
-  eyebrow: "Valeurs",
-  title: "Ce qui nous guide",
-  description:
-    "Les principes que nous appliquons à chaque chantier, de la première esquisse à la remise des clés.",
+  title: "Domaines d’expertise",
+  description: "De la construction de bâtiments et d’infrastructures aux solutions de structure, d’isolation et d’étanchéité.",
 };

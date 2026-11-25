@@ -1,44 +1,33 @@
 import type { PageMeta } from "../types";
 
 export const homeMeta: PageMeta = {
-  title: "Civil Construction & Public Works in the Azores",
-  description:
-    "Ungubani designs and builds civil construction and public works projects across the Azores, with a focus on quality, detail and on-time delivery.",
+  title: "Construction and Public Works in the Azores",
+  description: "Ungubani carries out construction and public works in the Azores. Explore our services and the Prime Infinity Residences project.",
 };
 
 export const homeHero = {
-  eyebrow: "Civil Construction & Public Works",
-  headline: "We build with vision.\nWe execute with rigour.",
-  subheadline:
-    "From concept to completed build, we develop projects with quality, technical precision and knowledge of the Azorean territory.",
-  ctaLabel: "Get to know Ungubani",
+  eyebrow: "Construction and public works",
+  headline: "Building in the Azores.",
+  ctaLabel: "About Ungubani",
   ctaHref: "/en/about",
   secondaryLabel: "View projects",
   secondaryHref: "/en/projects",
-  image: "/images/projects/prime-infinity-residence.jpg",
   focalPoint: "70% 46%",
 };
 
 export const homeAbout = {
-  eyebrow: "About Us",
-  title: "We build with experience, innovation and commitment.",
+  title: "From building to development",
   paragraphs: [
-    "Ungubani is an Azorean company specialising in civil construction and public works, developing technical solutions for residential, commercial, industrial and infrastructure projects.",
-    "With an approach grounded in rigour, innovation and quality of execution, we follow each project from planning through to completion, delivering durable solutions tailored to every client's needs.",
+    "Based in Angra do Heroísmo, Ungubani works in construction and public works. At Prime Infinity Residences in Terra-Chã, we are also the developer.",
   ],
-  ctaLabel: "Meet the team",
+  ctaLabel: "About us",
   ctaHref: "/en/about",
-  // TEMPORARY — stock jobsite photo, not a real Ungubani site. Replace with
-  // a real Ungubani work-in-progress image (tall crop) when available.
-  image: "/images/projects/residencial-fajazinha.jpg",
-  imageAlt: "Worker on site — temporary placeholder image, to be replaced",
-  focalPoint: "26% 30%",
 };
 
 export const homeServicesIntro = {
   eyebrow: "Services",
   title: "What we do",
-  description: "From design to delivery, we support every phase of the project.",
+  description: "Construction, public works and solutions for building structures, insulation and protection.",
   learnMoreLabel: "Learn more",
 };
 
@@ -46,44 +35,18 @@ export const homeExpertiseMarquee = {
   srLabel: "Areas of expertise",
 };
 
-export const homeWhyChoose = {
-  eyebrow: "Why Choose Ungubani",
-  title: "Building it right, from start to finish",
-  description: "Six principles that guide the way we work on every site.",
-};
-
-export const homeLicence = {
-  classNumber: "4",
-  heading: "Construction Licence",
-  label: "Class 4",
-  text: "Ungubani holds a Class 4 Construction Licence (Alvará de Construção Classe 4), demonstrating the technical, financial and organisational capacity to execute demanding works in compliance with legal requirements and the highest quality standards.",
-};
-
 export const homeProjectsIntro = {
-  eyebrow: "Projects",
-  title: "Projects that reflect the way we build",
-  description:
-    "Every site reflects Ungubani's commitment to quality, innovation and the confidence of our clients.",
+  title: "Other projects",
   viewAllLabel: "View all projects",
-  placeholderLabel: "Project coming soon",
 };
 
 export const homeFlagshipProject = {
   eyebrow: "Featured project",
-  name: "Prime Infinity Residence",
-  location: "Terceira Island, Azores",
-  description:
-    "Ungubani is responsible for the construction of this residential development, combining contemporary architecture, construction quality and integration with the Azorean landscape.",
-  ctaLabel: "View project",
-  ctaHref: "/en/projects",
-  image: "/images/projects/prime-infinity-residence.jpg",
-  focalPoint: "68% 55%",
+  ctaLabel: "Explore the project",
 };
 
 export const homeCta = {
-  heading: "Let's build the next project together.",
-  description:
-    "We're ready to turn ideas into buildings executed with rigour, quality and commitment.",
+  heading: "Have a project to discuss?",
   buttonLabel: "Get in touch",
   buttonHref: "/en/contact",
 };

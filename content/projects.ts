@@ -1,36 +1,49 @@
-import type { PageMeta, Project } from "./types";
+import { primeInfinityFacts, primeInfinitySlug, type PublishedProjectSlug } from "./project-catalog";
+import type { PageMeta, ProjectCopy } from "./types";
 
 export const projectsMeta: PageMeta = {
   title: "Projetos",
-  description:
-    "Conhece os projetos de construção civil e obras públicas que a Ungubani tem vindo a construir nos Açores.",
+  description: "Conhece os projetos da Ungubani e as escolhas de arquitetura, materiais e construção de cada obra.",
 };
 
 export const projectsHero = {
-  eyebrow: "Projetos",
-  headline: "O nosso portefólio",
-  subheadline:
-    "Uma seleção de obras que refletem o rigor técnico e a atenção ao detalhe da Ungubani.",
+  headline: "Projetos",
+  subheadline: "Uma leitura das obras da Ungubani a partir da arquitetura e das escolhas construtivas.",
 };
 
-export const projectsPlaceholderLabel = "Projeto a adicionar";
+export const projectLabels = {
+  back: "Todos os projetos",
+  facts: "Ficha técnica",
+  render: "Render ilustrativo",
+};
 
-/**
- * Only confirmed projects belong here. Prime Infinity Residence is the one
- * project the client has confirmed so far — no invented names, locations,
- * categories or years. Add real projects as the client supplies them; the
- * `projects` page and the homepage grid both render placeholder slots for
- * the rest automatically (see PlaceholderProjectCard).
- */
-export const projects: Project[] = [
-  {
-    slug: "prime-infinity-residence",
-    name: "Prime Infinity Residence",
+export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
+  [primeInfinitySlug]: {
     category: "Residencial",
-    location: "Ilha Terceira, Açores",
-    summary:
-      "A Ungubani é responsável pela construção deste empreendimento residencial, que alia arquitetura contemporânea, qualidade construtiva e integração com a paisagem açoriana.",
-    image: "/images/projects/prime-infinity-residence.jpg",
-    featured: true,
+    summary: "Empreendimento residencial em LSF na Terra-Chã, com promoção e construção a cargo da Ungubani.",
+    coverAlt: "Vista de rua do Prime Infinity Residences, com volumes claros e elementos em madeira.",
+    facts: [
+      { label: "Promoção e construção", value: primeInfinityFacts.developer },
+      { label: "Projeto", value: primeInfinityFacts.designTeam.join(" e ") },
+      { label: "Composição", value: `${primeInfinityFacts.unitCount} frações ${primeInfinityFacts.typologies.join(" e ")}` },
+      { label: "Áreas brutas de construção", value: primeInfinityFacts.grossArea },
+      { label: "Áreas exteriores privativas", value: primeInfinityFacts.outdoorArea },
+      { label: "Sistema construtivo", value: "Light Steel Framing (LSF)" },
+    ],
+    sections: [
+      {
+        title: "Arquitetura e espaços exteriores",
+        description: "O projeto de Projectangra e Nieta Atelier articula as habitações com áreas exteriores de uso privativo. A Ungubani assume a promoção e a construção do conjunto na Terra-Chã, em Angra do Heroísmo.",
+      },
+      {
+        title: "Estrutura e conforto",
+        description: "O projeto adota o sistema LSF, com perfis leves de aço. Prevê isolamento térmico e acústico, ar condicionado e ventilação mecânica controlada (VMC), bem como pré-instalação para painéis solares.",
+      },
+      {
+        title: "Madeira e opções para o exterior",
+        description: "O projeto prevê a utilização de madeiras de origem endógena e selecionada. A piscina modular e a pérgula em madeira são opções.",
+      },
+    ],
+    relatedLink: { href: "/lsf", label: "Conhecer o sistema LSF" },
   },
-];
+};

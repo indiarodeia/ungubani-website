@@ -1,33 +1,49 @@
-import type { PageMeta, Project } from "../types";
+import { primeInfinityFacts, primeInfinitySlug, type PublishedProjectSlug } from "../project-catalog";
+import type { PageMeta, ProjectCopy } from "../types";
 
 export const projectsMeta: PageMeta = {
   title: "Projects",
-  description:
-    "Discover the civil construction and public works projects Ungubani has been building across the Azores.",
+  description: "Explore Ungubani’s projects through the architecture, materials and construction choices behind each one.",
 };
 
 export const projectsHero = {
-  eyebrow: "Projects",
-  headline: "Our portfolio",
-  subheadline:
-    "A selection of works that reflect Ungubani's technical rigour and attention to detail.",
+  headline: "Projects",
+  subheadline: "A closer look at Ungubani’s work through its architecture and construction choices.",
 };
 
-export const projectsPlaceholderLabel = "Project coming soon";
+export const projectLabels = {
+  back: "All projects",
+  facts: "Project details",
+  render: "Illustrative rendering",
+};
 
-/**
- * Only confirmed projects belong here — see content/projects.ts for details.
- * Keep this list's facts in sync with the Portuguese version.
- */
-export const projects: Project[] = [
-  {
-    slug: "prime-infinity-residence",
-    name: "Prime Infinity Residence",
+export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
+  [primeInfinitySlug]: {
     category: "Residential",
-    location: "Terceira Island, Azores",
-    summary:
-      "Ungubani is responsible for the construction of this residential development, combining contemporary architecture, construction quality and integration with the Azorean landscape.",
-    image: "/images/projects/prime-infinity-residence.jpg",
-    featured: true,
+    summary: "A light steel framing development in Terra-Chã by Ungubani, the developer and builder.",
+    coverAlt: "Street view of Prime Infinity Residences, with light-coloured volumes and timber elements.",
+    facts: [
+      { label: "Developer and builder", value: primeInfinityFacts.developer },
+      { label: "Design", value: primeInfinityFacts.designTeam.join(" and ") },
+      { label: "Homes", value: `${primeInfinityFacts.unitCount} three- and four-bedroom units (${primeInfinityFacts.typologies.join(" and ")})` },
+      { label: "Gross construction areas", value: primeInfinityFacts.grossArea },
+      { label: "Private outdoor areas", value: primeInfinityFacts.outdoorArea },
+      { label: "Construction system", value: "Light steel framing (LSF)" },
+    ],
+    sections: [
+      {
+        title: "Architecture and outdoor spaces",
+        description: "Designed by Projectangra and Nieta Atelier, the development pairs the homes with private outdoor areas. Ungubani is the developer and builder of the project in Terra-Chã, Angra do Heroísmo.",
+      },
+      {
+        title: "Structure and comfort",
+        description: "The design uses light steel framing (LSF). It includes thermal and acoustic insulation, air conditioning, controlled mechanical ventilation and provision for future solar panel installation.",
+      },
+      {
+        title: "Timber and outdoor options",
+        description: "The design specifies selected timber from local sources. A modular pool and a timber pergola are optional.",
+      },
+    ],
+    relatedLink: { href: "/lsf", label: "Explore light steel framing" },
   },
-];
+};

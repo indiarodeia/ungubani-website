@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 type CompanyIntroProps = {
   eyebrow?: string;
@@ -25,9 +26,9 @@ export function CompanyIntro({
 }: CompanyIntroProps) {
   return (
     <section className="bg-muted px-6 py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-0">
-        <div className="relative aspect-3/4 w-full max-w-sm overflow-hidden border border-border bg-background lg:aspect-auto lg:max-w-none">
-          {image && (
+      <div className={cn("mx-auto grid max-w-6xl gap-12", image && "lg:grid-cols-[0.75fr_1.25fr] lg:gap-0")}>
+        {image && (
+          <div className="relative aspect-3/4 w-full max-w-sm overflow-hidden border border-border bg-background lg:aspect-auto lg:max-w-none">
             <Image
               src={image}
               alt={imageAlt}
@@ -36,10 +37,10 @@ export function CompanyIntro({
               className="object-cover saturate-[.9] contrast-[1.03]"
               style={{ objectPosition: focalPoint }}
             />
-          )}
-        </div>
+          </div>
+        )}
 
-        <div className="flex flex-col gap-7 lg:border-l lg:border-border lg:pl-16">
+        <div className={cn("flex flex-col gap-7", image && "lg:border-l lg:border-border lg:pl-16")}>
           {eyebrow && (
             <span className="text-xs font-medium tracking-[0.12em] text-accent uppercase">
               {eyebrow}

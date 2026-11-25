@@ -8,7 +8,7 @@ Este documento reúne o contexto e as decisões confirmadas que podem ser partil
 
 ### Integração em revisão
 
-O [PR #1](https://github.com/indiarodeia/ungubani-website/pull/1), de `docs/dev-integration` para `dev`, reúne os dois commits adicionais de `main` e a documentação. Os detalhes de `dev` abaixo descrevem a base anterior ao merge. A pré-visualização da Vercel é criada automaticamente para a branch; a publicação em produção continua por autorizar.
+O [PR #1](https://github.com/indiarodeia/ungubani-website/pull/1), de `docs/dev-integration` para `dev`, reúne os dois commits adicionais de `main` e a documentação. Na verificação desta fase estava aberto e sem conflitos, com o commit `fe54158`. A branch local `feature/project-portfolio` parte desse commit e inclui LSF, francês, exportação estática e documentação. Os detalhes de `dev` abaixo descrevem a base anterior à integração. A Vercel cria automaticamente uma pré-visualização da branch do PR. A publicação em produção continua por autorizar.
 
 Na branch do PR, o empacotador foi corrigido para remover a pasta `preview` de todos os diretórios exportados antes de criar o ZIP, incluindo FR e futuros idiomas. Esta correção substitui a limitação PT/EN descrita no histórico de `main` abaixo.
 
@@ -20,7 +20,32 @@ Para retomar trabalho entre ChatGPT e Codex, usa estes documentos e indica a bra
 
 Os conteúdos atuais apresentam a Ungubani como empresa de construção civil e obras públicas nos Açores. O site institucional apresenta a empresa, as suas áreas de atuação e o portefólio, e encaminha visitantes para contacto. O LSF (Light Steel Framing) já aparece entre as especialidades em `dev`. A página dedicada está em `main`. [Conteúdo da empresa](../content/about.ts) · [Serviços](../content/services.ts)
 
-O portefólio em `dev` tem um projeto registado, Prime Infinity Residence, também com uma secção própria na página inicial. A grelha preenche os lugares em aberto com cartões provisórios. As maquetes da galeria de componentes são dados de demonstração. A inclusão de novas obras depende de informação e imagens autorizadas. [Dados do portefólio](../content/projects.ts)
+Na base histórica de `dev`, o portefólio tem um projeto registado sob a designação anterior, Prime Infinity Residence. A grelha usa cartões de preenchimento. A fase de portefólio atualiza a designação para Prime Infinity Residences e liga o destaque a uma ficha individual. [Portefólio na base de `dev`](https://github.com/indiarodeia/ungubani-website/blob/fca9fc5/content/projects.ts) · [Catálogo da fase atual](../content/project-catalog.ts)
+
+## Fase de portefólio em `feature/project-portfolio`
+
+- **Homepage.** A apresentação genérica repetia promessas de rigor, qualidade e cumprimento de prazos. A revisão centra o texto na atuação a partir de Angra do Heroísmo e no papel de construtora e promotora. A fotografia de stock saiu da página. A classe de alvará fica pendente de confirmação documental e saiu da homepage e dos rodapés. A repetição das especialidades entre o índice e a faixa animada fica sinalizada para a revisão da direção artística.
+- **Quem Somos.** A história, a missão e os valores continham afirmações sobre equipa própria, processos certificados e durabilidade sem documentação de apoio. A página passa a apresentar a atividade, as especialidades e o papel da Ungubani num projeto confirmado.
+- **Portefólio.** A listagem e a homepage usam os projetos do catálogo público. A galeria interna usa esses mesmos registos. Saíram os cartões de preenchimento e as fichas fictícias de demonstração. Os quatro projetos identificados estão num inventário editorial de rascunhos, fora da listagem, das rotas e do sitemap. [Catálogo público](../content/project-catalog.ts) · [Inventário editorial](../content/project-drafts.ts)
+- **Ficha de projeto.** A rota `/{pt,en,fr}/projects/[slug]` combina os dados comuns com os textos nos dicionários PT, EN e FR. Gera parâmetros estáticos apenas para os projetos completos do catálogo público. A ficha usa a mesma rota em cada idioma, com metadados e ligações alternativas. Os renders têm legenda visível. A nova direção artística da homepage fica para uma fase posterior à análise de referências.
+
+A validação local incluiu `npm run lint` com zero erros e um aviso existente em `reveal.tsx`, `npm run build` e `npm run build:static`. O ZIP foi verificado com um URL de teste sob `/ungubani`. As 18 páginas, as ligações por idioma, as imagens e o sitemap correspondem ao catálogo público. As três fichas responderam com HTTP 200 em desenvolvimento e o endereço de teste de um rascunho devolveu 404.
+
+### Prime Infinity Residences
+
+Empreendimento residencial na Terra-Chã, Angra do Heroísmo. A Ungubani assume a promoção e a construção. O projeto é de Projectangra e Nieta Atelier. O conjunto tem seis frações T3 e T4, áreas brutas de construção de 209 a 217 m² e áreas exteriores privativas de 44 a 103 m².
+
+O projeto prevê estrutura em LSF, isolamento térmico e acústico, ar condicionado, ventilação mecânica controlada (VMC), pré-instalação para painéis solares e utilização de madeiras de origem endógena e selecionada. A piscina modular e a pérgula em madeira são opcionais. A ficha apresenta estas escolhas na perspetiva da construtora e promotora. O ficheiro de imagem existente é apresentado como render ilustrativo. [Conteúdo da ficha](../content/projects.ts)
+
+### Materiais por página
+
+| Página | Materiais a recolher ou validar |
+| --- | --- |
+| Homepage | Referências para a direção artística, fotografia original da empresa ou de obra com autorização de utilização, mensagem principal e especialidades a destacar. |
+| Quem Somos | História e marcos confirmados, equipa e papéis, fotografias próprias, exemplos do método de trabalho e documentação para eventuais referências a alvará ou certificações. |
+| Portefólio | Ordem e critérios de seleção dos projetos, imagem de capa autorizada para cada entrada e distinção entre fotografia de obra e render. |
+| Prime Infinity Residences | Renders e fotografias de obra autorizados, autoria e créditos das imagens. Plantas, desenhos técnicos e estado de obra podem ser acrescentados quando forem disponibilizados e aprovados. |
+| Regatos Infinity, Moradia na Ribeirinha, Gaming Hub e Ampliação de moradia unifamiliar com piscina | Para cada ficha, recolher localização, tipo e âmbito da intervenção, papel da Ungubani, autoria, estado da obra, dados técnicos confirmados e imagens próprias ou renders autorizados com créditos. |
 
 ## Arquitetura em `dev`
 

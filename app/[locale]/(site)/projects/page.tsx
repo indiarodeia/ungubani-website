@@ -6,13 +6,11 @@ import { isLocale, type Locale } from "@/lib/locale";
 import { getDictionary } from "@/content/dictionaries";
 import { Hero } from "@/components/shared/hero";
 import { ProjectCard } from "@/components/shared/project-card";
-import { PlaceholderProjectCard } from "@/components/shared/placeholder-project-card";
+import { getPublishedProjects } from "@/lib/projects";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
-
-const MIN_SLOTS = 3;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale: rawLocale } = await params;
@@ -25,21 +23,23 @@ export default async function ProjectsPage({ params }: PageProps) {
   if (!isLocale(rawLocale)) notFound();
   const locale = rawLocale;
 
-  const {
-    projects: { projectsHero, projects, projectsPlaceholderLabel },
-  } = getDictionary(locale);
-  const placeholderCount = Math.max(0, MIN_SLOTS - projects.length);
+  const { projectsHero, projectLabels } = getDictionary(locale).projects;
+  const projects = getPublishedProjects(locale);
+  const hasOneProject = projects.length === 1;
 
   return (
     <>
       <Hero {...projectsHero} size="compact" />
       <section className="px-6 py-24">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={hasOneProject ? "mx-auto max-w-6xl" : "mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3"}>
           {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-          {Array.from({ length: placeholderCount }).map((_, index) => (
-            <PlaceholderProjectCard key={`placeholder-${index}`} label={projectsPlaceholderLabel} />
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              locale={locale}
+              renderLabel={projectLabels.render}
+              size={hasOneProject ? "large" : "default"}
+            />
           ))}
         </div>
       </section>

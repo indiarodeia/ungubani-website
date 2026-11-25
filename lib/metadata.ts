@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { PageMeta } from "@/content/types";
 import { getDictionary } from "@/content/dictionaries";
+import { primeInfinitySlug, publishedProjects } from "@/content/project-catalog";
 import { locales, localeHref, type Locale } from "@/lib/locale";
 
 const ogLocaleByLocale: Record<Locale, string> = {
@@ -10,8 +11,14 @@ const ogLocaleByLocale: Record<Locale, string> = {
 };
 
 export function buildMetadata(meta: PageMeta, path: string, locale: Locale): Metadata {
-  const { siteConfig } = getDictionary(locale).site;
+  const { site: { siteConfig }, projects: { projectLabels } } = getDictionary(locale);
   const canonical = localeHref(locale, path);
+  const flagship = publishedProjects[primeInfinitySlug];
+  const image = meta.image !== undefined ? meta.image : {
+    url: flagship.cover.src,
+    alt: `${projectLabels.render} · ${flagship.name}`,
+  };
+  const images = image ? [image] : undefined;
 
   return {
     title: meta.title,
@@ -30,13 +37,13 @@ export function buildMetadata(meta: PageMeta, path: string, locale: Locale): Met
       siteName: siteConfig.name,
       locale: ogLocaleByLocale[locale],
       type: "website",
-      images: ["/images/projects/prime-infinity-residence.jpg"],
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title: meta.title,
       description: meta.description,
-      images: ["/images/projects/prime-infinity-residence.jpg"],
+      images,
     },
   };
 }

@@ -41,6 +41,9 @@ export function Header({ locale }: HeaderProps) {
   const { siteConfig } = getDictionary(locale).site;
   const rawPathname = usePathname();
   const pathname = rawPathname.length > 1 ? rawPathname.replace(/\/$/, "") : rawPathname;
+  const projectsHref = `/${locale}/projects`;
+  const isCurrentPage = (href: string) =>
+    href === pathname || (href === projectsHref && pathname.startsWith(`${projectsHref}/`));
   const scrollY = useScrollY();
   const isScrolled = scrollY > 8;
   const isHome = pathname === `/${locale}`;
@@ -93,7 +96,7 @@ export function Header({ locale }: HeaderProps) {
         <nav className="hidden items-center gap-8 md:flex">
           {siteConfig.nav.map((item) => {
             const isActive =
-              item.href === pathname || item.children?.some((child) => child.href === pathname);
+              isCurrentPage(item.href) || item.children?.some((child) => child.href === pathname);
             const linkColor = transparent
               ? "text-white/85 hover:text-white"
               : "text-foreground/80 hover:text-foreground";
@@ -210,7 +213,7 @@ export function Header({ locale }: HeaderProps) {
                       href={item.href}
                       className={cn(
                         "rounded-md px-2 py-3 text-base font-medium text-foreground hover:bg-muted",
-                        item.href === pathname && "text-accent",
+                        isCurrentPage(item.href) && "text-accent",
                       )}
                     >
                       {item.label}

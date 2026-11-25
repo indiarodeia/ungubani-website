@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { buildMetadata } from "@/lib/metadata";
-import { isLocale, type Locale } from "@/lib/locale";
+import { isLocale, localeHref, type Locale } from "@/lib/locale";
+import { getPublishedProjects, projectPath } from "@/lib/projects";
 import { getDictionary } from "@/content/dictionaries";
+import { primeInfinitySlug } from "@/content/project-catalog";
 import { Hero } from "@/components/shared/hero";
 import { Cta } from "@/components/shared/cta";
 import { CompanyIntro } from "@/components/sections/home/company-intro";
 import { ServicesIndex } from "@/components/sections/home/services-index";
 import { ExpertiseMarquee } from "@/components/sections/home/expertise-marquee";
-import { WhyChoose } from "@/components/sections/home/why-choose";
-import { LicenceHighlight } from "@/components/sections/home/licence-highlight";
 import { FeaturedProjects } from "@/components/sections/home/featured-projects";
 import { FlagshipProject } from "@/components/sections/home/flagship-project";
 
@@ -35,34 +35,51 @@ export default async function Home({ params }: PageProps) {
       homeAbout,
       homeServicesIntro,
       homeExpertiseMarquee,
-      homeWhyChoose,
-      homeLicence,
       homeProjectsIntro,
       homeFlagshipProject,
       homeCta,
     },
     services: { services },
-    strengths: { whyChooseUs },
-    projects: { projects },
+    projects: { projectLabels },
   } = getDictionary(locale);
 
-  // Prime Infinity Residence already gets its own cinematic section below,
-  // so the grid only needs to surface *other* featured projects.
-  const gridProjects = projects.filter(
-    (project) => project.featured && project.name !== homeFlagshipProject.name,
-  );
+  const projects = getPublishedProjects(locale);
+  const flagship = projects.find((project) => project.slug === primeInfinitySlug);
+  const gridProjects = projects.filter((project) => project.featured && project !== flagship);
+  const cover = flagship?.cover;
+  const isRender = cover?.kind === "render";
   const specialisms = services.map((service) => service.title);
 
   return (
     <>
-      <Hero {...homeHero} size="full" />
+      <Hero
+        {...homeHero}
+        image={cover?.src}
+        imageCaption={isRender && flagship ? `${projectLabels.render} · ${flagship.name}` : undefined}
+        size="full"
+      />
       <CompanyIntro {...homeAbout} />
       <ServicesIndex {...homeServicesIntro} locale={locale} />
       <ExpertiseMarquee items={specialisms} srLabel={homeExpertiseMarquee.srLabel} />
-      <WhyChoose {...homeWhyChoose} items={whyChooseUs} />
-      <FlagshipProject {...homeFlagshipProject} />
-      <LicenceHighlight {...homeLicence} />
-      <FeaturedProjects {...homeProjectsIntro} projects={gridProjects} locale={locale} />
+      {flagship && (
+        <FlagshipProject
+          {...homeFlagshipProject}
+          name={flagship.name}
+          location={flagship.location}
+          description={flagship.summary}
+          ctaHref={localeHref(locale, projectPath(flagship.slug))}
+          image={cover?.src}
+          imageAlt={flagship.coverAlt}
+          imageCaption={isRender ? projectLabels.render : undefined}
+          focalPoint="68% 55%"
+        />
+      )}
+      <FeaturedProjects
+        {...homeProjectsIntro}
+        renderLabel={projectLabels.render}
+        projects={gridProjects}
+        locale={locale}
+      />
       <Cta {...homeCta} variant="navy" />
     </>
   );

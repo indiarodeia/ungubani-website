@@ -2,7 +2,7 @@ import { SectionTitle } from "@/components/shared/section-title";
 import type { Service } from "@/content/types";
 
 type ExpertiseProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   services: Service[];
