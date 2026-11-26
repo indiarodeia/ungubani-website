@@ -1,0 +1,137 @@
+.section {
+  padding-block: var(--space-section);
+  border-block-end: 1px solid var(--border);
+  scroll-margin-top: var(--site-header-height);
+}
+
+.heading {
+  margin-bottom: clamp(2rem, 5vw, 4.5rem);
+}
+
+.heading h2 span,
+.heading h2 em {
+  display: block;
+  text-wrap: balance;
+}
+
+.list,
+.visual {
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+
+.list {
+  align-self: start;
+  border-top: 1px solid var(--border);
+}
+
+.tab {
+  display: grid;
+  width: 100%;
+  min-height: clamp(3.25rem, 5.25vw, 4.75rem);
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding: 0.75rem clamp(0.625rem, 1vw, 0.875rem);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  color: var(--muted-foreground);
+  font-size: clamp(1.125rem, 0.9rem + 0.8vw, 1.625rem);
+  font-weight: 550;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.tab[data-state="active"] {
+  box-shadow: inset 2px 0 var(--accent);
+  background: color-mix(in srgb, var(--muted) 55%, var(--background));
+  color: var(--primary);
+  font-weight: 750;
+}
+
+.number {
+  color: var(--accent);
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+
+.tab:focus-visible,
+.panel:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.visual {
+  display: grid;
+  align-items: start;
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+}
+
+.panel {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.panel[data-state="active"] {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+}
+
+.imageFrame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--muted);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.caption {
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+.description {
+  max-width: 31rem;
+  margin-top: 0.875rem;
+  color: var(--muted-foreground);
+  font-size: var(--type-body);
+  line-height: 1.55;
+}
+
+@media (min-width: 64rem) {
+  .list {
+    grid-column: 1 / 6;
+  }
+
+  .visual {
+    grid-column: 7 / -1;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tab {
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .panel {
+    transition: opacity 300ms ease, visibility 0s linear 300ms;
+  }
+
+  .panel[data-state="active"] {
+    transition-delay: 0s;
+  }
+}

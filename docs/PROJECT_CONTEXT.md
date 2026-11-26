@@ -16,6 +16,12 @@ Validação da correção: `npm run lint` terminou sem erros e com os dois aviso
 
 Para retomar trabalho entre ChatGPT e Codex, usa estes documentos e indica a branch ou o commit em análise. Quando forem validados materiais preparados no ChatGPT, regista aqui os requisitos e decisões autorizados para divulgação, com a data e a referência de origem quando for partilhável. Mantém os textos do site nos dicionários e atualiza a tarefa correspondente no roadmap. Materiais privados, dados pessoais e credenciais ficam nos canais autorizados.
 
+### Redesign V2 em `design/creative-direction-v2`
+
+A branch local parte de `7d57475`, que preserva a fase de portefólio e inclui o trabalho do PR #1 até `fe54158`. A primeira proposta V2 aplica os tokens experimentais, o novo cabeçalho e o hero editorial à homepage. A ficha do Prime Infinity Residences e a estrutura de projetos já existem. A sua revisão visual pertence a uma fase posterior. [Direção artística V2](ART_DIRECTION.md)
+
+A iteração 02 mantém o hero e a navegação e aplica a sua grelha ao Quem Somos e aos Serviços da homepage. A fotografia de formação em obra continua pendente. Os Serviços usam seis imagens provisórias legendadas como ilustrativas e mantêm a ligação à página LSF. [Iteração 02](ART_DIRECTION.md#iteração-02--quem-somos-e-serviços)
+
 ## Âmbito e requisitos conhecidos
 
 Os conteúdos atuais apresentam a Ungubani como empresa de construção civil e obras públicas nos Açores. O site institucional apresenta a empresa, as suas áreas de atuação e o portefólio, e encaminha visitantes para contacto. O LSF (Light Steel Framing) já aparece entre as especialidades em `dev`. A página dedicada está em `main`. [Conteúdo da empresa](../content/about.ts) · [Serviços](../content/services.ts)
@@ -72,7 +78,7 @@ Em `dev`, a raiz `/` redireciona permanentemente para `/pt` por configuração e
 
 Em `dev`, o formulário faz validação no navegador. A Server Action regista os dados submetidos no log do servidor e devolve sucesso. O envio para email ou CRM continua por integrar. O email público, o telefone e o mapa apresentam indicações provisórias.
 
-### Identidade visual implementada
+### Identidade visual da base histórica em `dev`
 
 - **Tipografia.** Work Sans para texto e navegação. Source Serif 4 para títulos de destaque, incluindo variantes em itálico. Ambas são carregadas por `next/font/google`.
 - **Paleta.** Azul-marinho `#0a1a2f` e `#0f2643`, azul de realce `#21556e` e `#2f6c86`, texto carvão `#1c1d1f`, branco e neutros frios. Os componentes aplicam tokens semânticos como `primary`, `accent`, `muted` e `border`.

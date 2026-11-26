@@ -7,28 +7,28 @@ export const homeMeta: PageMeta = {
 
 export const homeHero = {
   eyebrow: "Construction and public works",
-  headline: "Building in the Azores.",
+  headline: ["We build with vision.", "We deliver with rigour."] as const,
+  subheadline: "From the first idea to the finished build, we develop projects with technical precision, attention to quality and knowledge of the Azores.",
   ctaLabel: "About Ungubani",
   ctaHref: "/en/about",
   secondaryLabel: "View projects",
   secondaryHref: "/en/projects",
-  focalPoint: "70% 46%",
 };
 
 export const homeAbout = {
-  title: "From building to development",
-  paragraphs: [
-    "Based in Angra do Heroísmo, Ungubani works in construction and public works. At Prime Infinity Residences in Terra-Chã, we are also the developer.",
-  ],
-  ctaLabel: "About us",
+  eyebrow: "01 / ABOUT UNGUBANI",
+  headline: ["Building is more than putting up structures.", "It is shaping the future."] as const,
+  description: "Rooted in the Azores, Ungubani brings together technical expertise, innovation in construction and attention to detail to develop projects that value people and place.",
+  photoPlaceholder: "Reserved for a photograph of on-site training",
+  ctaLabel: "About Ungubani",
   ctaHref: "/en/about",
 };
 
 export const homeServicesIntro = {
   eyebrow: "Services",
-  title: "What we do",
-  description: "Construction, public works and solutions for building structures, insulation and protection.",
-  learnMoreLabel: "Learn more",
+  headline: ["Different skills.", "One integrated vision."] as const,
+  imageLabel: "Illustrative image",
+  learnMoreLabel: "Explore LSF technology",
 };
 
 export const homeExpertiseMarquee = {

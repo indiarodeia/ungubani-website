@@ -39,6 +39,7 @@ export type PageMeta = {
 };
 
 export type Service = {
+  id: "construcao-civil" | "obras-publicas" | "lsf" | "betao-celular" | "projecao-espumas" | "impermeabilizacoes";
   icon: LucideIcon;
   title: string;
   description: string;
@@ -81,7 +82,7 @@ export type ProjectCopy = {
 export type ProjectRecord = {
   name: string;
   location: string;
-  cover?: { src: string; kind: "render" | "photo" };
+  cover?: { src: string; kind: "render" | "photo"; heroSrc?: string };
   featured?: boolean;
 };
 

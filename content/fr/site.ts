@@ -8,16 +8,13 @@ export const siteConfig: SiteConfig = {
     "Ungubani est une entreprise de construction et de travaux publics basée à Angra do Heroísmo, sur l’île de Terceira.",
   nav: [
     { label: "Accueil", href: "/fr" },
-    { label: "Qui sommes-nous", href: "/fr/about" },
-    {
-      label: "Services",
-      href: "/fr#servicos",
-      children: [{ label: "LSF Ingénierie", href: "/fr/lsf" }],
-    },
+    { label: "Entreprise", href: "/fr/about" },
+    { label: "Services", href: "/fr#servicos" },
+    { label: "Technologie LSF", href: "/fr/lsf" },
     { label: "Projets", href: "/fr/projects" },
     { label: "Contact", href: "/fr/contact" },
   ],
-  primaryCta: { label: "Nous contacter", href: "/fr/contact" },
+  primaryCta: { label: "Contact", href: "/fr/contact" },
   contact: {
     // Email and phone are not yet confirmed by the client — leave undefined
     // so the UI falls back to "to be confirmed" copy instead of fake data.
@@ -32,4 +29,12 @@ export const siteConfig: SiteConfig = {
     rights: "Tous droits réservés.",
     tagline: "Construction et travaux publics",
   },
+};
+
+export const navigationCopy = {
+  primary: "Navigation principale",
+  menu: "Menu",
+  open: "Ouvrir le menu",
+  close: "Fermer",
+  skip: "Aller au contenu",
 };

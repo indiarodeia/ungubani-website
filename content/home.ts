@@ -7,28 +7,28 @@ export const homeMeta: PageMeta = {
 
 export const homeHero = {
   eyebrow: "Construção civil e obras públicas",
-  headline: "Construímos nos Açores.",
+  headline: ["Construímos com visão.", "Executamos com rigor."] as const,
+  subheadline: "Da ideia à obra concluída, desenvolvemos projetos com qualidade, precisão técnica e conhecimento do território açoriano.",
   ctaLabel: "Conhecer a Ungubani",
   ctaHref: "/pt/about",
   secondaryLabel: "Ver projetos",
   secondaryHref: "/pt/projects",
-  focalPoint: "70% 46%",
 };
 
 export const homeAbout = {
-  title: "Da construção à promoção",
-  paragraphs: [
-    "A Ungubani atua na construção civil e nas obras públicas a partir de Angra do Heroísmo. No Prime Infinity Residences, na Terra-Chã, assume também a promoção do empreendimento.",
-  ],
-  ctaLabel: "Quem somos",
+  eyebrow: "01 / SOBRE A UNGUBANI",
+  headline: ["Construir é mais do que erguer estruturas.", "É dar forma ao futuro."] as const,
+  description: "Com origem nos Açores, a Ungubani alia conhecimento técnico, inovação construtiva e atenção ao detalhe para desenvolver projetos que valorizam as pessoas e o território.",
+  photoPlaceholder: "Espaço reservado para fotografia de formação em obra",
+  ctaLabel: "Conhecer a Ungubani",
   ctaHref: "/pt/about",
 };
 
 export const homeServicesIntro = {
   eyebrow: "Serviços",
-  title: "Áreas de atuação",
-  description: "Construção civil, obras públicas e soluções para a estrutura, o isolamento e a proteção dos edifícios.",
-  learnMoreLabel: "Saber mais",
+  headline: ["Diferentes competências.", "Uma visão integrada."] as const,
+  imageLabel: "Imagem ilustrativa",
+  learnMoreLabel: "Conhecer a tecnologia LSF",
 };
 
 export const homeExpertiseMarquee = {

@@ -1,248 +1,153 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ChevronDown } from "lucide-react";
-import { DropdownMenu } from "radix-ui";
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
-import { useScrollY } from "@/lib/use-scroll-y";
 import { LanguageSwitch } from "@/components/shared/language-switch";
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { getDictionary } from "@/content/dictionaries";
-import type { Locale } from "@/lib/locale";
+import { localeHref, type Locale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-  SheetClose,
-} from "@/components/ui/sheet";
 
-type HeaderProps = {
-  locale: Locale;
-};
+import styles from "./header.module.css";
 
-const moreInLabelByLocale: Record<Locale, (label: string) => string> = {
-  pt: (label) => `Mais em ${label}`,
-  en: (label) => `More in ${label}`,
-  fr: (label) => `Plus dans ${label}`,
-};
+const focusStyle = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
-const openMenuLabelByLocale: Record<Locale, string> = {
-  pt: "Abrir menu",
-  en: "Open menu",
-  fr: "Ouvrir le menu",
-};
-
-export function Header({ locale }: HeaderProps) {
-  const { siteConfig } = getDictionary(locale).site;
-  const rawPathname = usePathname();
-  const pathname = rawPathname.length > 1 ? rawPathname.replace(/\/$/, "") : rawPathname;
-  const projectsHref = `/${locale}/projects`;
-  const isCurrentPage = (href: string) =>
-    href === pathname || (href === projectsHref && pathname.startsWith(`${projectsHref}/`));
-  const scrollY = useScrollY();
-  const isScrolled = scrollY > 8;
-  const isHome = pathname === `/${locale}`;
-  const transparent = isHome && !isScrolled;
-
-  const otherPath = pathname.replace(/^\/(pt|en|fr)/, "") || "";
+export function Header({ locale }: { locale: Locale }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { siteConfig, navigationCopy } = getDictionary(locale).site;
+  const pathname = usePathname().replace(/\/$/, "");
+  const homeHref = localeHref(locale, "/");
+  const page = pathname.slice(homeHref.length) || "/";
   const languageHrefs = {
-    pt: `/pt${otherPath}`,
-    en: `/en${otherPath}`,
-    fr: `/fr${otherPath}`,
+    pt: localeHref("pt", page),
+    en: localeHref("en", page),
+    fr: localeHref("fr", page),
   };
+  const contact = siteConfig.primaryCta;
+  const navigation = siteConfig.nav.filter((item) => item.href !== homeHref && item.href !== contact.href);
+
+  function currentPage(href: string) {
+    if (href === pathname) return "page";
+    if (href === `${homeHref}/projects` && pathname.startsWith(`${href}/`)) return "location";
+  }
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-colors duration-300",
-        transparent
-          ? "border-b border-transparent bg-transparent"
-          : "border-b border-border bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/80",
-      )}
-    >
-      <div
-        className={cn(
-          "mx-auto flex max-w-6xl items-center justify-between px-6 transition-[height] duration-300",
-          isScrolled ? "h-[4.5rem]" : "h-20",
-        )}
+    <header className={cn(styles.header, "fixed inset-x-0 top-0 z-40 h-[var(--site-header-height)] border-b border-border bg-background")}>
+      <a
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:bg-primary focus:px-4 focus:py-3 focus:text-primary-foreground"
+        href="#main-content"
       >
-        <Link href={`/${locale}`} className="flex items-center gap-3">
+        {navigationCopy.skip}
+      </a>
+
+      <div className="editorial-shell flex h-full items-center justify-between gap-6">
+        <Link
+          href={homeHref}
+          aria-current={currentPage(homeHref)}
+          className={cn("flex shrink-0 items-center gap-2.5 py-2 text-xl font-extrabold tracking-tight text-primary", focusStyle)}
+        >
           <Image
-            src={transparent ? "/brand/logo-mark-inverted.png" : "/brand/logo-mark.png"}
+            src="/brand/logo-mark.png"
             alt=""
-            width={30}
-            height={34}
-            className={cn(
-              "w-auto transition-all duration-300",
-              isScrolled ? "h-9" : "h-10",
-            )}
-            priority
+            width={29}
+            height={33}
+            className="h-8 w-auto"
+            loading="eager"
           />
-          <span
-            className={cn(
-              "font-heading text-xl font-semibold tracking-tight transition-colors duration-300",
-              transparent ? "text-white" : "text-foreground",
-            )}
-          >
-            {siteConfig.name}
-          </span>
+          {siteConfig.name}
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {siteConfig.nav.map((item) => {
-            const isActive =
-              isCurrentPage(item.href) || item.children?.some((child) => child.href === pathname);
-            const linkColor = transparent
-              ? "text-white/85 hover:text-white"
-              : "text-foreground/80 hover:text-foreground";
-            const activeColor = transparent ? "text-white" : "text-foreground";
-
-            if (!item.children?.length) {
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "relative py-1 text-sm font-medium transition-colors",
-                    linkColor,
-                    isActive && activeColor,
-                  )}
-                >
-                  {item.label}
-                  {isActive && (
-                    <span
-                      className={cn(
-                        "absolute inset-x-0 -bottom-1 h-px",
-                        transparent ? "bg-white" : "bg-accent",
-                      )}
-                    />
-                  )}
-                </Link>
-              );
-            }
-
-            return (
-              <div key={item.href} className="relative flex items-center gap-1">
-                <Link
-                  href={item.href}
-                  className={cn(
-                    "relative py-1 text-sm font-medium transition-colors",
-                    linkColor,
-                    isActive && activeColor,
-                  )}
-                >
-                  {item.label}
-                  {isActive && (
-                    <span
-                      className={cn(
-                        "absolute inset-x-0 -bottom-1 h-px",
-                        transparent ? "bg-white" : "bg-accent",
-                      )}
-                    />
-                  )}
-                </Link>
-                <DropdownMenu.Root>
-                  <DropdownMenu.Trigger asChild>
-                    <button
-                      type="button"
-                      className={cn(
-                        "rounded-[2px] p-0.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-                        linkColor,
-                      )}
-                    >
-                      <ChevronDown className="size-3.5" />
-                      <span className="sr-only">{moreInLabelByLocale[locale](item.label)}</span>
-                    </button>
-                  </DropdownMenu.Trigger>
-                  <DropdownMenu.Portal>
-                    <DropdownMenu.Content
-                      align="start"
-                      sideOffset={16}
-                      className="z-50 min-w-48 border border-border bg-background py-1.5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.25)] data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0"
-                    >
-                      {item.children.map((child) => (
-                        <DropdownMenu.Item key={child.href} asChild>
-                          <Link
-                            href={child.href}
-                            className="block px-4 py-2 text-sm font-medium text-foreground/80 outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground"
-                          >
-                            {child.label}
-                          </Link>
-                        </DropdownMenu.Item>
-                      ))}
-                    </DropdownMenu.Content>
-                  </DropdownMenu.Portal>
-                </DropdownMenu.Root>
-              </div>
-            );
-          })}
+        <nav aria-label={navigationCopy.primary} className="hidden h-full items-center gap-[clamp(1rem,2.25vw,2.5rem)] lg:flex">
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={currentPage(item.href)}
+              className={cn(
+                "relative inline-flex min-h-11 items-center whitespace-nowrap font-semibold text-foreground transition-colors hover:text-accent motion-reduce:transition-none",
+                "after:absolute after:inset-x-0 after:bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform",
+                "hover:after:scale-x-100 aria-[current]:after:scale-x-100 motion-reduce:after:transition-none",
+                focusStyle,
+              )}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="hidden items-center gap-5 md:flex">
-          <LanguageSwitch locale={locale} hrefs={languageHrefs} variant={transparent ? "dark" : "light"} />
-          <Button asChild variant={transparent ? "outline-invert" : "default"}>
-            <Link href={siteConfig.primaryCta.href}>{siteConfig.primaryCta.label}</Link>
-          </Button>
+        <div className="hidden shrink-0 items-center gap-4 lg:flex xl:gap-6">
+          <LanguageSwitch locale={locale} hrefs={languageHrefs} />
+          <Link
+            href={contact.href}
+            aria-current={currentPage(contact.href)}
+            className={cn(
+              "inline-flex min-h-11 items-center border border-primary px-4 font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground aria-[current]:bg-primary aria-[current]:text-primary-foreground motion-reduce:transition-none",
+              focusStyle,
+            )}
+          >
+            {contact.label}
+          </Link>
         </div>
 
-        <Sheet>
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className={cn("md:hidden", transparent && "text-white hover:bg-white/10 hover:text-white")}
+            <button
+              type="button"
+              aria-label={navigationCopy.open}
+              className={cn("inline-flex min-h-11 items-center gap-2 font-bold text-primary lg:hidden", focusStyle)}
             >
-              <Menu />
-              <span className="sr-only">{openMenuLabelByLocale[locale]}</span>
-            </Button>
+              {navigationCopy.menu}
+              <Menu aria-hidden className="size-5" strokeWidth={1.5} />
+            </button>
           </SheetTrigger>
-          <SheetContent side="right">
-            <SheetHeader>
-              <SheetTitle>{siteConfig.name}</SheetTitle>
-            </SheetHeader>
-            <nav className="flex flex-col gap-1 px-4">
-              {siteConfig.nav.map((item) => (
-                <div key={item.href} className="flex flex-col">
-                  <SheetClose asChild>
-                    <Link
-                      href={item.href}
-                      className={cn(
-                        "rounded-md px-2 py-3 text-base font-medium text-foreground hover:bg-muted",
-                        isCurrentPage(item.href) && "text-accent",
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  </SheetClose>
-                  {item.children?.map((child) => (
-                    <SheetClose asChild key={child.href}>
-                      <Link
-                        href={child.href}
-                        className={cn(
-                          "rounded-md px-2 py-2.5 pl-6 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground",
-                          child.href === pathname && "text-accent",
-                        )}
-                      >
-                        {child.label}
-                      </Link>
-                    </SheetClose>
-                  ))}
-                </div>
-              ))}
-            </nav>
-            <div className="mt-auto flex flex-col gap-4 px-4 pb-4">
-              <LanguageSwitch locale={locale} hrefs={languageHrefs} className="px-2" />
+          <SheetContent
+            side="right"
+            showCloseButton={false}
+            aria-describedby={undefined}
+            className="gap-0 overflow-y-auto px-6 py-5 shadow-none data-[side=right]:w-[min(24rem,100vw)] motion-reduce:animate-none motion-reduce:transition-none"
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
+              <SheetTitle className={cn(styles.menuTitle, "font-display font-normal text-primary")}>
+                {navigationCopy.menu}
+              </SheetTitle>
               <SheetClose asChild>
-                <Button asChild className="w-full">
-                  <Link href={siteConfig.primaryCta.href}>{siteConfig.primaryCta.label}</Link>
-                </Button>
+                <button
+                  type="button"
+                  className={cn(styles.sheetClose, "inline-flex min-h-11 items-center gap-2 font-semibold text-primary", focusStyle)}
+                >
+                  {navigationCopy.close}
+                  <X aria-hidden className="size-5" strokeWidth={1.5} />
+                </button>
               </SheetClose>
             </div>
+
+            <nav aria-label={navigationCopy.primary} className="flex flex-col divide-y divide-border border-b border-border">
+              {[...navigation, contact].map((item) => (
+                <SheetClose key={item.href} asChild>
+                  <Link
+                    href={item.href}
+                    aria-current={currentPage(item.href)}
+                    className={cn(
+                      "flex min-h-12 items-center py-3 font-display text-3xl text-foreground hover:text-accent aria-[current]:text-accent",
+                      focusStyle,
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                </SheetClose>
+              ))}
+            </nav>
+
+            <LanguageSwitch
+              locale={locale}
+              hrefs={languageHrefs}
+              className="mt-5"
+              onSelectLanguage={() => setMenuOpen(false)}
+            />
           </SheetContent>
         </Sheet>
       </div>

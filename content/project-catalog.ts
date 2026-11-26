@@ -6,7 +6,11 @@ export const publishedProjects = {
   [primeInfinitySlug]: {
     name: "Prime Infinity Residences",
     location: "Terra-Chã, Angra do Heroísmo",
-    cover: { src: "/images/projects/prime-infinity-residence.jpg", kind: "render" },
+    cover: {
+      src: "/images/projects/prime-infinity-residence.jpg",
+      heroSrc: "/images/projects/prime-infinity-hero.webp",
+      kind: "render",
+    },
     featured: true,
   },
 } satisfies Record<string, ProjectRecord>;

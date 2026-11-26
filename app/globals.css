@@ -3,9 +3,9 @@
 @import "shadcn/tailwind.css";
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
-    --font-display: var(--font-display);
+    --font-heading: var(--font-family-ui);
+    --font-sans: var(--font-family-ui);
+    --font-display: var(--font-family-editorial);
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -37,6 +37,12 @@
     --text-heading-1: 2.5rem;
     --text-heading-1--line-height: 1.15;
     --text-heading-1--letter-spacing: -0.01em;
+    --text-editorial-h1: var(--type-h1);
+    --text-editorial-h2: var(--type-h2);
+    --text-editorial-h3: var(--type-h3);
+    --text-intro: var(--type-intro);
+    --text-nav: var(--type-nav);
+    --text-caption: var(--type-caption);
     --animate-marquee: marquee 110s linear infinite;
 }
 
@@ -50,37 +56,54 @@
 }
 
 :root {
-    /* Brand palette */
-    --navy-950: #0a1a2f;
-    --navy-900: #0f2643;
-    --blue-600: #21556e;
-    --blue-500: #2f6c86;
-    --charcoal-900: #1c1d1f;
-    --charcoal-600: #55585c;
-    --neutral-50: #f3f5f8;
-    --neutral-100: #e7eaef;
-    --neutral-300: #d3d9e1;
+    --atlantic: #142b43;
+    --steel: #416e95;
+    --concrete: #e4e6e7;
+    --paper: #f7f7f5;
+    --ink: #202326;
+
+    --font-family-ui: var(--font-ui-source), system-ui, sans-serif;
+    --font-family-editorial: var(--font-editorial-source), Georgia, serif;
+    --type-h1: clamp(3.15rem, 2.1rem + 5.3vw, 7rem);
+    --type-h2: clamp(2.65rem, 2.2rem + 2.1vw, 4.5rem);
+    --type-h3: clamp(1.7rem, 1.35rem + 0.7vw, 2.25rem);
+    --type-intro: clamp(1.125rem, 1rem + 0.6vw, 1.625rem);
+    --type-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+    --type-nav: 0.875rem;
+    --type-caption: 0.75rem;
+
+    --layout-max: 112rem;
+    --layout-gutter: clamp(1.25rem, 4.15vw, 4.75rem);
+    --layout-gap: clamp(0.75rem, 1.5vw, 1.75rem);
+    --space-section: clamp(3rem, 6.25vw, 7rem);
+    --site-header-height: 4.25rem;
 
     /* Semantic tokens */
-    --background: #ffffff;
-    --foreground: var(--charcoal-900);
+    --background: var(--paper);
+    --foreground: var(--ink);
     --card: #ffffff;
-    --card-foreground: var(--charcoal-900);
-    --popover: #ffffff;
-    --popover-foreground: var(--charcoal-900);
-    --primary: var(--navy-900);
-    --primary-foreground: #ffffff;
-    --secondary: var(--neutral-100);
-    --secondary-foreground: var(--navy-900);
-    --muted: var(--neutral-50);
-    --muted-foreground: var(--charcoal-600);
-    --accent: var(--blue-600);
+    --card-foreground: var(--ink);
+    --popover: var(--paper);
+    --popover-foreground: var(--ink);
+    --primary: var(--atlantic);
+    --primary-foreground: var(--paper);
+    --secondary: var(--concrete);
+    --secondary-foreground: var(--atlantic);
+    --muted: var(--concrete);
+    --muted-foreground: #4f5961;
+    --accent: var(--steel);
     --accent-foreground: #ffffff;
     --destructive: #a3311f;
-    --border: var(--neutral-300);
-    --input: var(--neutral-300);
-    --ring: var(--blue-500);
-    --radius: 0.25rem;
+    --border: #ccd1d4;
+    --input: #838d97;
+    --ring: var(--steel);
+    --radius: 0.125rem;
+}
+
+@media (min-width: 64rem) {
+    :root {
+        --site-header-height: 5rem;
+    }
 }
 
 @layer base {
@@ -89,8 +112,76 @@
     }
   body {
     @apply bg-background text-foreground;
+        font-size: var(--type-body);
+    }
+    h2 {
+        font-family: var(--font-family-editorial);
+        font-size: var(--type-h2);
+        line-height: 1.04;
     }
   html {
     @apply font-sans;
+    }
+}
+
+@layer components {
+    .editorial-shell {
+        width: 100%;
+        max-width: var(--layout-max);
+        margin-inline: auto;
+        padding-inline: var(--layout-gutter);
+    }
+
+    .editorial-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        column-gap: var(--layout-gap);
+    }
+
+    .editorial-eyebrow {
+        color: var(--primary);
+        font-size: var(--type-caption);
+        font-weight: 750;
+        letter-spacing: 0.11em;
+        line-height: 1.4;
+        text-transform: uppercase;
+    }
+
+    .editorial-heading {
+        margin-block-start: clamp(1rem, 2vw, 1.875rem);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+    }
+
+    .editorial-heading em {
+        color: var(--primary);
+    }
+
+    .editorial-text-link {
+        display: inline-flex;
+        min-height: 2.75rem;
+        width: fit-content;
+        align-items: center;
+        color: var(--primary);
+        font-size: var(--type-nav);
+        font-weight: 750;
+        text-decoration: underline;
+        text-decoration-color: var(--accent);
+        text-underline-offset: 0.35em;
+    }
+
+    .editorial-text-link:hover {
+        text-decoration-thickness: 2px;
+    }
+
+    .editorial-text-link:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 4px;
+    }
+
+    @media (min-width: 64rem) {
+        .editorial-grid {
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+        }
     }
 }

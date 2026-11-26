@@ -17,7 +17,7 @@ export function Footer({ locale }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-black/10 bg-[var(--navy-950)] text-primary-foreground">
+    <footer className="relative overflow-hidden border-t border-primary-foreground/15 bg-primary text-primary-foreground">
       <TechnicalGrid invert className="opacity-[0.04]" />
       <div className="relative mx-auto max-w-6xl px-6 py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.3fr_1fr_1fr]">

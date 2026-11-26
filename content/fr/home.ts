@@ -7,28 +7,28 @@ export const homeMeta: PageMeta = {
 
 export const homeHero = {
   eyebrow: "Construction et travaux publics",
-  headline: "Construire aux Açores.",
+  headline: ["Bâtir avec vision.", "Réaliser avec rigueur."] as const,
+  subheadline: "De l’idée à l’ouvrage achevé, nous développons des projets avec qualité, précision technique et connaissance du territoire açorien.",
   ctaLabel: "Découvrir Ungubani",
   ctaHref: "/fr/about",
   secondaryLabel: "Voir les projets",
   secondaryHref: "/fr/projects",
-  focalPoint: "70% 46%",
 };
 
 export const homeAbout = {
-  title: "De la construction à la promotion",
-  paragraphs: [
-    "Basée à Angra do Heroísmo, Ungubani intervient dans la construction et les travaux publics. À Terra-Chã, elle assure également la promotion de Prime Infinity Residences.",
-  ],
-  ctaLabel: "Qui sommes-nous ?",
+  eyebrow: "01 / À PROPOS D’UNGUBANI",
+  headline: ["Construire, c’est plus qu’ériger des structures.", "C’est donner forme à l’avenir."] as const,
+  description: "Originaire des Açores, Ungubani conjugue savoir-faire technique, innovation dans la construction et attention aux détails pour développer des projets qui valorisent les personnes et le territoire.",
+  photoPlaceholder: "Emplacement réservé à une photo de formation sur chantier",
+  ctaLabel: "Découvrir Ungubani",
   ctaHref: "/fr/about",
 };
 
 export const homeServicesIntro = {
   eyebrow: "Services",
-  title: "Nos métiers",
-  description: "Construction, travaux publics et solutions pour la structure, l’isolation et la protection des bâtiments.",
-  learnMoreLabel: "En savoir plus",
+  headline: ["Des compétences variées.", "Une vision intégrée."] as const,
+  imageLabel: "Image illustrative",
+  learnMoreLabel: "Découvrir la technologie LSF",
 };
 
 export const homeExpertiseMarquee = {

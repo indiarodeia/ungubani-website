@@ -8,6 +8,7 @@ type LanguageSwitchProps = {
   hrefs: Record<Locale, string>;
   variant?: "light" | "dark";
   className?: string;
+  onSelectLanguage?: () => void;
 };
 
 const labels: Record<Locale, string> = {
@@ -16,13 +17,15 @@ const labels: Record<Locale, string> = {
   fr: "FR",
 };
 
+const languageNames: Record<Locale, string> = { pt: "Português", en: "English", fr: "Français" };
+
 /** PT/EN/FR switch — links to the equivalent page in each language. */
-export function LanguageSwitch({ locale, hrefs, variant = "light", className }: LanguageSwitchProps) {
+export function LanguageSwitch({ locale, hrefs, variant = "light", className, onSelectLanguage }: LanguageSwitchProps) {
   const dark = variant === "dark";
   const activeClass = dark ? "text-primary-foreground" : "text-foreground";
   const inactiveClass = cn(
     "transition-colors",
-    dark ? "text-primary-foreground/50 hover:text-primary-foreground/80" : "text-foreground/50 hover:text-foreground/80",
+    dark ? "text-primary-foreground/75 hover:text-primary-foreground" : "text-muted-foreground hover:text-primary",
   );
   const dividerClass = dark ? "text-primary-foreground/40" : "text-foreground/40";
 
@@ -40,7 +43,18 @@ export function LanguageSwitch({ locale, hrefs, variant = "light", className }: 
               /
             </span>
           )}
-          <Link href={hrefs[item]} className={locale === item ? activeClass : inactiveClass}>
+          <Link
+            href={hrefs[item]}
+            hrefLang={item}
+            lang={item}
+            aria-label={languageNames[item]}
+            aria-current={locale === item ? "true" : undefined}
+            onClick={onSelectLanguage}
+            className={cn(
+              "inline-flex min-h-11 min-w-6 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
+              locale === item ? cn(activeClass, "font-extrabold") : inactiveClass,
+            )}
+          >
             {labels[item]}
           </Link>
         </span>

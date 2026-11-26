@@ -6,9 +6,9 @@ import { isLocale, localeHref, type Locale } from "@/lib/locale";
 import { getPublishedProjects, projectPath } from "@/lib/projects";
 import { getDictionary } from "@/content/dictionaries";
 import { primeInfinitySlug } from "@/content/project-catalog";
-import { Hero } from "@/components/shared/hero";
 import { Cta } from "@/components/shared/cta";
 import { CompanyIntro } from "@/components/sections/home/company-intro";
+import { EditorialHero } from "@/components/sections/home/editorial-hero";
 import { ServicesIndex } from "@/components/sections/home/services-index";
 import { ExpertiseMarquee } from "@/components/sections/home/expertise-marquee";
 import { FeaturedProjects } from "@/components/sections/home/featured-projects";
@@ -48,18 +48,26 @@ export default async function Home({ params }: PageProps) {
   const gridProjects = projects.filter((project) => project.featured && project !== flagship);
   const cover = flagship?.cover;
   const isRender = cover?.kind === "render";
+  const flagshipHref = localeHref(locale, projectPath(primeInfinitySlug));
   const specialisms = services.map((service) => service.title);
 
   return (
     <>
-      <Hero
+      <EditorialHero
         {...homeHero}
-        image={cover?.src}
-        imageCaption={isRender && flagship ? `${projectLabels.render} · ${flagship.name}` : undefined}
-        size="full"
+        media={cover && flagship ? {
+          src: cover.heroSrc ?? cover.src,
+          alt: flagship.coverAlt ?? flagship.name,
+          name: flagship.name,
+          caption: isRender ? `${projectLabels.render} · ${flagship.location}` : flagship.location,
+          href: flagshipHref,
+        } : undefined}
       />
       <CompanyIntro {...homeAbout} />
-      <ServicesIndex {...homeServicesIntro} locale={locale} />
+      <ServicesIndex
+        {...homeServicesIntro}
+        services={services.map(({ id, title, description, href }) => ({ id, title, description, href }))}
+      />
       <ExpertiseMarquee items={specialisms} srLabel={homeExpertiseMarquee.srLabel} />
       {flagship && (
         <FlagshipProject
@@ -67,7 +75,7 @@ export default async function Home({ params }: PageProps) {
           name={flagship.name}
           location={flagship.location}
           description={flagship.summary}
-          ctaHref={localeHref(locale, projectPath(flagship.slug))}
+          ctaHref={flagshipHref}
           image={cover?.src}
           imageAlt={flagship.coverAlt}
           imageCaption={isRender ? projectLabels.render : undefined}
