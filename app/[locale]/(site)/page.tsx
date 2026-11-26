@@ -11,6 +11,7 @@ import { CompanyIntro } from "@/components/sections/home/company-intro";
 import { EditorialHero } from "@/components/sections/home/editorial-hero";
 import { ServicesIndex } from "@/components/sections/home/services-index";
 import { LsfHighlight } from "@/components/sections/home/lsf-highlight";
+import { SustainabilityHighlight } from "@/components/sections/home/sustainability-highlight";
 import { ExpertiseMarquee } from "@/components/sections/home/expertise-marquee";
 import { FeaturedProjects } from "@/components/sections/home/featured-projects";
 import { FlagshipProject } from "@/components/sections/home/flagship-project";
@@ -36,6 +37,7 @@ export default async function Home({ params }: PageProps) {
       homeAbout,
       homeServicesIntro,
       homeLsf,
+      homeSustainability,
       homeExpertiseMarquee,
       homeProjectsIntro,
       homeFlagshipProject,
@@ -91,6 +93,7 @@ export default async function Home({ params }: PageProps) {
         projects={gridProjects}
         locale={locale}
       />
+      <SustainabilityHighlight {...homeSustainability} />
       <Cta {...homeCta} variant="navy" />
     </>
   );

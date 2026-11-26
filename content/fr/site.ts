@@ -12,6 +12,7 @@ export const siteConfig: SiteConfig = {
     { label: "Services", href: "/fr#servicos" },
     { label: "Technologie LSF", href: "/fr/lsf" },
     { label: "Projets", href: "/fr/projects" },
+    { label: "Durabilité", href: "/fr/sustainability" },
     { label: "Contact", href: "/fr/contact" },
   ],
   primaryCta: { label: "Contact", href: "/fr/contact" },

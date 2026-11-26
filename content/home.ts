@@ -55,6 +55,20 @@ export const homeLsf = {
   ctaHref: "/pt/lsf",
 };
 
+export const homeSustainability = {
+  eyebrow: "Sustentabilidade",
+  headline: ["Construir hoje.", "Pensar no amanhã."] as const,
+  description: "A responsabilidade de construir começa na escolha dos materiais, na eficiência dos processos e na forma como cada projeto se relaciona com o território.",
+  pillars: ["Recursos e redução de desperdícios", "Eficiência térmica e energética", "Território e recursos locais", "Inovação construtiva"],
+  image: {
+    src: "/images/sustainability/arquitetura-luz.webp",
+    alt: "Edifício contemporâneo branco com volumes sobrepostos contra um céu claro.",
+    caption: "Imagem ilustrativa",
+  },
+  ctaLabel: "O nosso compromisso com a sustentabilidade",
+  ctaHref: "/pt/sustainability",
+};
+
 export const homeExpertiseMarquee = {
   srLabel: "Áreas de especialização",
 };

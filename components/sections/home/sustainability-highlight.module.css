@@ -1,0 +1,98 @@
+.section {
+  padding-block: var(--space-section);
+  border-block-end: 1px solid var(--border);
+}
+
+.header,
+.body,
+.figure {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.header h2 span,
+.header h2 em {
+  display: block;
+  text-wrap: balance;
+}
+
+.body {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.description {
+  max-width: 34rem;
+  color: var(--muted-foreground);
+  font-size: var(--type-intro);
+  line-height: 1.5;
+}
+
+.pillars {
+  margin-block: clamp(1.75rem, 3.5vw, 3rem) 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.pillar {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--primary);
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.number {
+  color: var(--accent);
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+
+.figure {
+  margin-top: clamp(2rem, 5vw, 3.75rem);
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--muted);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.caption {
+  margin-block-start: 0.625rem;
+  color: var(--muted-foreground);
+  font-size: var(--type-caption);
+}
+
+@media (min-width: 64rem) {
+  .header {
+    grid-column: 1 / 9;
+  }
+
+  .body {
+    grid-column: 1 / 6;
+    grid-row: 2;
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .figure {
+    grid-column: 7 / -1;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+
+  .header {
+    grid-column: 1 / 6;
+    grid-row: 1;
+  }
+}

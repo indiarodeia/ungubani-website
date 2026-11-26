@@ -55,6 +55,20 @@ export const homeLsf = {
   ctaHref: "/fr/lsf",
 };
 
+export const homeSustainability = {
+  eyebrow: "Durabilité",
+  headline: ["Construire aujourd’hui.", "Penser à demain."] as const,
+  description: "La responsabilité de construire commence par le choix des matériaux, l’efficacité des processus et la manière dont chaque projet s’inscrit dans son territoire.",
+  pillars: ["Ressources et réduction des déchets", "Efficacité thermique et énergétique", "Territoire et ressources locales", "Innovation constructive"],
+  image: {
+    src: "/images/sustainability/arquitetura-luz.webp",
+    alt: "Bâtiment contemporain blanc aux volumes superposés sur un ciel clair.",
+    caption: "Image d’illustration",
+  },
+  ctaLabel: "Notre engagement pour la durabilité",
+  ctaHref: "/fr/sustainability",
+};
+
 export const homeExpertiseMarquee = {
   srLabel: "Domaines d’expertise",
 };
