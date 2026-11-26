@@ -36,6 +36,25 @@ export const homeServicesIntro = {
   learnMoreLabel: "Découvrir la technologie LSF",
 };
 
+export const homeLsf = {
+  eyebrow: "Technologie LSF",
+  headline: ["Une nouvelle façon", "de construire."] as const,
+  description: "Grâce au LSF ingénierisé, nous conjuguons précision technique, efficacité constructive et liberté architecturale pour répondre aux défis de la construction contemporaine.",
+  pillars: [
+    { title: "Précision constructive", description: "Des éléments dimensionnés dès la conception, pour un meilleur contrôle dimensionnel sur le chantier." },
+    { title: "Efficacité d’exécution", description: "Un montage principalement à sec et une planification en amont, pour un chantier mieux organisé." },
+    { title: "Performance thermique et acoustique", description: "Une enveloppe en couches, avec une isolation définie selon les exigences de chaque projet." },
+    { title: "Optimisation des matériaux", description: "Des composants planifiés pour réduire les découpes et les déchets sur le chantier." },
+  ],
+  image: {
+    src: "/images/home/lsf-estrutura.webp",
+    alt: "Bâtiment en construction avec une ossature en profilés d’acier légers visible entre les dalles.",
+    caption: "Image d’illustration",
+  },
+  ctaLabel: "Découvrir la technologie LSF",
+  ctaHref: "/fr/lsf",
+};
+
 export const homeExpertiseMarquee = {
   srLabel: "Domaines d’expertise",
 };

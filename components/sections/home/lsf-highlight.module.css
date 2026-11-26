@@ -1,0 +1,137 @@
+.section {
+  --lsf-line: color-mix(in srgb, var(--paper) 22%, transparent);
+  --lsf-muted: color-mix(in srgb, var(--paper) 74%, var(--atlantic));
+  padding-block: var(--space-section);
+  background: var(--atlantic);
+  color: var(--paper);
+}
+
+.copy,
+.figure,
+.pillars {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.eyebrow {
+  color: var(--concrete);
+}
+
+.heading span,
+.heading em {
+  display: block;
+  text-wrap: balance;
+}
+
+.heading em {
+  color: #a9c4dc;
+}
+
+.description {
+  max-width: 34rem;
+  margin-block: clamp(1.25rem, 2.4vw, 2.25rem) 0.875rem;
+  color: var(--lsf-muted);
+  font-size: var(--type-intro);
+  line-height: 1.5;
+}
+
+.link {
+  color: var(--paper);
+  text-decoration-color: #a9c4dc;
+}
+
+.figure {
+  margin-top: clamp(2rem, 5vw, 3.75rem);
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--paper) 8%, var(--atlantic));
+}
+
+.image {
+  object-fit: cover;
+}
+
+.caption {
+  margin-block-start: 0.625rem;
+  color: var(--lsf-muted);
+  font-size: var(--type-caption);
+}
+
+.pillars {
+  display: grid;
+  margin-top: clamp(2.5rem, 6vw, 5.5rem);
+  border-top: 1px solid var(--lsf-line);
+}
+
+.pillar {
+  align-content: start;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  column-gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding-block: clamp(1.25rem, 2.2vw, 1.75rem);
+  border-bottom: 1px solid var(--lsf-line);
+}
+
+.number {
+  grid-row: 1 / span 2;
+  color: #a9c4dc;
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  line-height: 2.1;
+}
+
+.pillarTitle {
+  font-family: var(--font-family-ui);
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.pillarText {
+  margin-top: 0.5rem;
+  color: var(--lsf-muted);
+  font-size: var(--type-body);
+  line-height: 1.55;
+}
+
+@media (min-width: 48rem) {
+  .pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--layout-gap);
+  }
+}
+
+@media (min-width: 64rem) {
+  .copy {
+    grid-column: 1 / 7;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .figure {
+    grid-column: 8 / -1;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .pillars {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pillar {
+    grid-template-columns: 1fr;
+    padding-inline-end: clamp(0.5rem, 1.5vw, 1.5rem);
+    border-bottom: 0;
+  }
+
+  .number {
+    grid-row: auto;
+    margin-bottom: 1.25rem;
+  }
+}

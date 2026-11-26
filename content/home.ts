@@ -36,6 +36,25 @@ export const homeServicesIntro = {
   learnMoreLabel: "Conhecer a tecnologia LSF",
 };
 
+export const homeLsf = {
+  eyebrow: "Tecnologia LSF",
+  headline: ["Uma nova forma", "de construir."] as const,
+  description: "Através do LSF engenheirado, aliamos precisão técnica, eficiência construtiva e liberdade arquitetónica para responder aos desafios da construção contemporânea.",
+  pillars: [
+    { title: "Precisão construtiva", description: "Elementos dimensionados em projeto, com maior controlo dimensional durante a execução." },
+    { title: "Eficiência na execução", description: "Montagem predominantemente a seco e planeamento prévio, para uma obra mais organizada." },
+    { title: "Desempenho térmico e acústico", description: "Uma envolvente em camadas, com isolamento definido de acordo com as exigências de cada projeto." },
+    { title: "Otimização de materiais", description: "Componentes planeados para reduzir cortes e desperdício no estaleiro." },
+  ],
+  image: {
+    src: "/images/home/lsf-estrutura.webp",
+    alt: "Edifício em construção com estrutura de perfis metálicos leves à vista entre as lajes.",
+    caption: "Imagem ilustrativa",
+  },
+  ctaLabel: "Conhecer a tecnologia LSF",
+  ctaHref: "/pt/lsf",
+};
+
 export const homeExpertiseMarquee = {
   srLabel: "Áreas de especialização",
 };

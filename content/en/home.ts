@@ -36,6 +36,25 @@ export const homeServicesIntro = {
   learnMoreLabel: "Explore LSF technology",
 };
 
+export const homeLsf = {
+  eyebrow: "LSF technology",
+  headline: ["A new way", "to build."] as const,
+  description: "Through engineered LSF, we combine technical precision, construction efficiency and architectural freedom to meet the challenges of contemporary building.",
+  pillars: [
+    { title: "Construction precision", description: "Elements sized at design stage, for tighter dimensional control on site." },
+    { title: "Efficient execution", description: "Mostly dry assembly and advance planning, for a more organised site." },
+    { title: "Thermal and acoustic performance", description: "A layered building envelope, with insulation specified to suit each project." },
+    { title: "Optimised materials", description: "Pre-planned components that reduce cutting and waste on site." },
+  ],
+  image: {
+    src: "/images/home/lsf-estrutura.webp",
+    alt: "Building under construction with exposed light steel stud framing between the floor slabs.",
+    caption: "Illustrative image",
+  },
+  ctaLabel: "Explore LSF technology",
+  ctaHref: "/en/lsf",
+};
+
 export const homeExpertiseMarquee = {
   srLabel: "Areas of expertise",
 };

@@ -10,6 +10,7 @@ import { Cta } from "@/components/shared/cta";
 import { CompanyIntro } from "@/components/sections/home/company-intro";
 import { EditorialHero } from "@/components/sections/home/editorial-hero";
 import { ServicesIndex } from "@/components/sections/home/services-index";
+import { LsfHighlight } from "@/components/sections/home/lsf-highlight";
 import { ExpertiseMarquee } from "@/components/sections/home/expertise-marquee";
 import { FeaturedProjects } from "@/components/sections/home/featured-projects";
 import { FlagshipProject } from "@/components/sections/home/flagship-project";
@@ -34,6 +35,7 @@ export default async function Home({ params }: PageProps) {
       homeHero,
       homeAbout,
       homeServicesIntro,
+      homeLsf,
       homeExpertiseMarquee,
       homeProjectsIntro,
       homeFlagshipProject,
@@ -68,6 +70,7 @@ export default async function Home({ params }: PageProps) {
         {...homeServicesIntro}
         services={services.map(({ id, title, description, href }) => ({ id, title, description, href }))}
       />
+      <LsfHighlight {...homeLsf} />
       <ExpertiseMarquee items={specialisms} srLabel={homeExpertiseMarquee.srLabel} />
       {flagship && (
         <FlagshipProject
