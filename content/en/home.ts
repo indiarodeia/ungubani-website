@@ -20,6 +20,11 @@ export const homeAbout = {
   headline: ["Building is more than putting up structures.", "It is shaping the future."] as const,
   description: "Rooted in the Azores, Ungubani brings together technical expertise, innovation in construction and attention to detail to develop projects that value people and place.",
   photoPlaceholder: "Reserved for a photograph of on-site training",
+  photo: {
+    src: "/images/about/formacao-em-obra.webp",
+    alt: "On-site safety training: an instructor speaks to a group of workers in hard hats and high-visibility vests, with a fire extinguisher and formwork on the ground.",
+    caption: "On-site safety training",
+  },
   ctaLabel: "About Ungubani",
   ctaHref: "/en/about",
 };

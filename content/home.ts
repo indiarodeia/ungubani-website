@@ -20,6 +20,11 @@ export const homeAbout = {
   headline: ["Construir é mais do que erguer estruturas.", "É dar forma ao futuro."] as const,
   description: "Com origem nos Açores, a Ungubani alia conhecimento técnico, inovação construtiva e atenção ao detalhe para desenvolver projetos que valorizam as pessoas e o território.",
   photoPlaceholder: "Espaço reservado para fotografia de formação em obra",
+  photo: {
+    src: "/images/about/formacao-em-obra.webp",
+    alt: "Formação de segurança em obra: uma formadora fala com um grupo de trabalhadores de capacete e colete refletor, com um extintor e cofragens no terreno.",
+    caption: "Formação de segurança em obra",
+  },
   ctaLabel: "Conhecer a Ungubani",
   ctaHref: "/pt/about",
 };
