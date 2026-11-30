@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { siteUrl, allowIndexing } from "@/lib/site-url";
 import { locales, isLocale, type Locale } from "@/lib/locale";
 import { getDictionary } from "@/content/dictionaries";
+import { MotionObserver } from "@/components/motion/motion-observer";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -94,9 +95,11 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
   return (
     <html
       lang={htmlLangByLocale[locale]}
+      suppressHydrationWarning
       className={cn("font-sans", manrope.variable, instrumentSerif.variable)}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -105,7 +108,10 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
         </noscript>
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <MotionObserver />
+      </body>
     </html>
   );
 }

@@ -14,6 +14,11 @@ export const lsfMeta: PageMeta = {
 };
 
 export const lsfHero = {
+  image: {
+    src: "/images/home/lsf-estrutura.webp",
+    alt: "Light steel frame structure during the construction of a building",
+    caption: "Illustrative image",
+  },
   eyebrow: "Engineered LSF",
   headline: "Building with precision.\nDesigned for the future.",
   subheadline:
@@ -34,6 +39,7 @@ export const lsfIntroduction = {
 };
 
 export const lsfSystemDiagram = {
+  layerLabel: "Layer",
   eyebrow: "The Envelope",
   title: "Far more than a steel structure.",
   description:
@@ -51,6 +57,9 @@ export const lsfSystemDiagram = {
 };
 
 export const lsfAdvantagesIntro = {
+  description: "Six reasons why LSF may be the right answer for the project.",
+  prevLabel: "Previous",
+  nextLabel: "Next",
   eyebrow: "Why LSF?",
   title: "A different way of building.",
 };
@@ -129,6 +138,7 @@ export const lsfArchitecture = {
 };
 
 export const lsfApproach = {
+  processLabel: "The process",
   eyebrow: "Our Way of Building",
   title: "The client is the central piece.",
   paragraphs: [

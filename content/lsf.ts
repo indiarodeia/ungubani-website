@@ -14,6 +14,11 @@ export const lsfMeta: PageMeta = {
 };
 
 export const lsfHero = {
+  image: {
+    src: "/images/home/lsf-estrutura.webp",
+    alt: "Estrutura em perfis leves de aço durante a construção de um edifício",
+    caption: "Imagem ilustrativa",
+  },
   eyebrow: "LSF Engenheirado",
   headline: "Construir com precisão.\nPensar no futuro.",
   subheadline:
@@ -34,6 +39,7 @@ export const lsfIntroduction = {
 };
 
 export const lsfSystemDiagram = {
+  layerLabel: "Camada",
   eyebrow: "A Envolvente",
   title: "Muito mais do que uma estrutura de aço.",
   description:
@@ -51,6 +57,9 @@ export const lsfSystemDiagram = {
 };
 
 export const lsfAdvantagesIntro = {
+  description: "Seis razões pelas quais o LSF pode ser a resposta certa para o projeto.",
+  prevLabel: "Anterior",
+  nextLabel: "Seguinte",
   eyebrow: "Porquê LSF?",
   title: "Uma forma diferente de construir.",
 };
@@ -129,6 +138,7 @@ export const lsfArchitecture = {
 };
 
 export const lsfApproach = {
+  processLabel: "O processo",
   eyebrow: "A Nossa Forma de Construir",
   title: "O cliente é a peça principal.",
   paragraphs: [

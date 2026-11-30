@@ -22,7 +22,7 @@ export function Expertise({ eyebrow, title, description, services, linkLabel, hr
           <h2 id="about-expertise" className="editorial-heading">{title}</h2>
           <p className={styles.expertiseIntro}>{description}</p>
         </header>
-        <ol className={styles.expertiseList}>
+        <ol className={styles.expertiseList} data-animate="stagger">
           {services.map((service, index) => (
             <li key={service.id} className={styles.expertiseItem}>
               <span aria-hidden className={styles.number}>{String(index + 1).padStart(2, "0")}</span>

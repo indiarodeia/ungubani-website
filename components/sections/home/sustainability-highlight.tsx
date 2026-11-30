@@ -35,7 +35,7 @@ export function SustainabilityHighlight({
 
         <div className={styles.body}>
           <p className={styles.description}>{description}</p>
-          <ol className={styles.pillars}>
+          <ol className={styles.pillars} data-animate="stagger">
             {pillars.map((pillar, index) => (
               <li key={pillar} className={styles.pillar}>
                 <span aria-hidden className={styles.number}>{String(index + 1).padStart(2, "0")}</span>

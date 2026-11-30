@@ -89,7 +89,7 @@ export function SustainabilityPillars({
             <em>{headline[1]}</em>
           </h2>
         </header>
-        <ol className={styles.pillars}>
+        <ol className={styles.pillars} data-animate="stagger">
           {pillars.map((pillar, index) => (
             <li key={pillar.title} className={styles.pillar}>
               <span aria-hidden className={styles.number}>{String(index + 1).padStart(2, "0")}</span>
@@ -141,7 +141,7 @@ export function SustainabilityExample({
           <p className="editorial-eyebrow">{eyebrow}</p>
           <h2 id="sustainability-example" className={`editorial-heading ${styles.exampleTitle}`}>{title}</h2>
           <p className={styles.exampleDescription}>{description}</p>
-          <ul className={styles.facts}>
+          <ul className={styles.facts} data-animate="stagger">
             {facts.map((fact) => (
               <li key={fact}>{fact}</li>
             ))}

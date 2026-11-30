@@ -48,7 +48,7 @@ export function LsfHighlight({
           {image.caption && <figcaption className={styles.caption}>{image.caption}</figcaption>}
         </figure>
 
-        <ol className={styles.pillars}>
+        <ol className={styles.pillars} data-animate="stagger">
           {pillars.map((pillar, index) => (
             <li key={pillar.title} className={styles.pillar}>
               <span aria-hidden className={styles.number}>{String(index + 1).padStart(2, "0")}</span>

@@ -5,16 +5,15 @@ import { buildMetadata } from "@/lib/metadata";
 import { isLocale, type Locale } from "@/lib/locale";
 import { getDictionary } from "@/content/dictionaries";
 import { Cta } from "@/components/shared/cta";
-import { LsfHero } from "@/components/sections/lsf/lsf-hero";
-import { LsfIntroduction } from "@/components/sections/lsf/lsf-introduction";
-import { LsfSystemDiagram } from "@/components/sections/lsf/lsf-system-diagram";
-import { LsfAdvantages } from "@/components/sections/lsf/lsf-advantages";
-import { LsfSustainability } from "@/components/sections/lsf/lsf-sustainability";
-import { LsfArchitecture } from "@/components/sections/lsf/lsf-architecture";
-import { LsfApproach } from "@/components/sections/lsf/lsf-approach";
-import { LsfMultidisciplinary } from "@/components/sections/lsf/lsf-multidisciplinary";
-import { LsfAzores } from "@/components/sections/lsf/lsf-azores";
-import { LsfFaq } from "@/components/sections/lsf/lsf-faq";
+import {
+  LsfArchitectureBand,
+  LsfAzoresStatement,
+  LsfFaqEditorial,
+  LsfPageHero,
+} from "@/components/sections/lsf/v2/lsf-page-sections";
+import { LsfLayers } from "@/components/sections/lsf/v2/lsf-layers";
+import { LsfAdvantagesCarousel } from "@/components/sections/lsf/v2/lsf-advantages-carousel";
+import { LsfProcess } from "@/components/sections/lsf/v2/lsf-process";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -51,16 +50,13 @@ export default async function LsfPage({ params }: PageProps) {
 
   return (
     <>
-      <LsfHero {...lsfHero} />
-      <LsfIntroduction {...lsfIntroduction} />
-      <LsfSystemDiagram {...lsfSystemDiagram} />
-      <LsfAdvantages {...lsfAdvantagesIntro} items={lsfAdvantages} />
-      <LsfSustainability {...lsfSustainability} />
-      <LsfArchitecture {...lsfArchitecture} />
-      <LsfApproach {...lsfApproach} />
-      <LsfMultidisciplinary {...lsfMultidisciplinary} />
-      <LsfAzores {...lsfAzores} />
-      <LsfFaq {...lsfFaqIntro} items={lsfFaq} />
+      <LsfPageHero {...lsfHero} />
+      <LsfLayers intro={lsfIntroduction} {...lsfSystemDiagram} />
+      <LsfAdvantagesCarousel {...lsfAdvantagesIntro} items={lsfAdvantages} />
+      <LsfArchitectureBand {...lsfArchitecture} sustainability={lsfSustainability} />
+      <LsfProcess {...lsfApproach} team={lsfMultidisciplinary} />
+      <LsfAzoresStatement {...lsfAzores} />
+      <LsfFaqEditorial {...lsfFaqIntro} items={lsfFaq} />
       <Cta {...lsfCta} variant="navy" />
     </>
   );

@@ -14,6 +14,11 @@ export const lsfMeta: PageMeta = {
 };
 
 export const lsfHero = {
+  image: {
+    src: "/images/home/lsf-estrutura.webp",
+    alt: "Structure en profilés d’acier léger pendant la construction d’un bâtiment",
+    caption: "Image illustrative",
+  },
   eyebrow: "LSF ingénierisé",
   headline: "Construire avec précision.\nPenser l'avenir.",
   subheadline:
@@ -34,6 +39,7 @@ export const lsfIntroduction = {
 };
 
 export const lsfSystemDiagram = {
+  layerLabel: "Couche",
   eyebrow: "L'Enveloppe",
   title: "Bien plus qu'une ossature en acier.",
   description:
@@ -51,6 +57,9 @@ export const lsfSystemDiagram = {
 };
 
 export const lsfAdvantagesIntro = {
+  description: "Six raisons pour lesquelles le LSF peut être la bonne réponse pour le projet.",
+  prevLabel: "Précédent",
+  nextLabel: "Suivant",
   eyebrow: "Pourquoi le LSF ?",
   title: "Une autre façon de construire.",
 };
@@ -129,6 +138,7 @@ export const lsfArchitecture = {
 };
 
 export const lsfApproach = {
+  processLabel: "Le processus",
   eyebrow: "Notre Façon de Construire",
   title: "Le client est la pièce maîtresse.",
   paragraphs: [
