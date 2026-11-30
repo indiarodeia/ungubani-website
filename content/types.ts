@@ -43,7 +43,7 @@ export type PageMeta = {
 };
 
 export type Service = {
-  id: "construcao-civil" | "obras-publicas" | "lsf" | "betao-celular" | "projecao-espumas" | "impermeabilizacoes";
+  id: "construcao-civil" | "obras-publicas" | "lsf" | "projecao-espumas" | "impermeabilizacoes";
   icon: LucideIcon;
   title: string;
   description: string;

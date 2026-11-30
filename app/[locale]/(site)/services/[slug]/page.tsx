@@ -71,16 +71,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <figcaption className={styles.note}>{servicePageLabels.imageLabel}</figcaption>
           </figure>
 
-          <p className={`editorial-eyebrow ${styles.scopeLabel}`}>{servicePageLabels.scope}</p>
-          <ol className={styles.scope} data-animate="stagger">
-            {page.scope.map((item, index) => (
-              <li key={item.title} className={styles.scopeItem}>
-                <span className={styles.index}>{String(index + 1).padStart(2, "0")}</span>
-                <h2 className={styles.scopeTitle}>{item.title}</h2>
-                <p>{item.text}</p>
-              </li>
-            ))}
-          </ol>
 
           <aside className={styles.context} data-animate="up">
             <h2 className={styles.contextTitle}>{page.context.title}</h2>

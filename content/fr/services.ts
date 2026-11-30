@@ -1,7 +1,14 @@
-import { HardHat, Building2, Layers, Blocks, Waves, Droplets } from "lucide-react";
+import { HardHat, Building2, Layers, Waves, Droplets } from "lucide-react";
 import type { Service } from "../types";
 
 export const services: Service[] = [
+  {
+    id: "lsf",
+    icon: Layers,
+    title: "LSF Ingénierie",
+    description: "Solutions constructives modernes, efficaces et durables.",
+    href: "/fr/lsf",
+  },
   {
     id: "construcao-civil",
     icon: HardHat,
@@ -17,20 +24,6 @@ export const services: Service[] = [
     title: "Travaux Publics",
     description:
       "Réalisation d'infrastructures et d'équipements publics avec une rigueur technique élevée.",
-  },
-  {
-    id: "lsf",
-    icon: Layers,
-    title: "LSF Ingénierie",
-    description: "Solutions constructives modernes, efficaces et durables.",
-    href: "/fr/lsf",
-  },
-  {
-    id: "betao-celular",
-    icon: Blocks,
-    href: "/fr/services/betao-celular",
-    title: "Béton Cellulaire",
-    description: "Fabrication et pose de panneaux et de blocs en béton cellulaire.",
   },
   {
     id: "projecao-espumas",

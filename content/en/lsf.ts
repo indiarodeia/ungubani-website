@@ -221,7 +221,7 @@ export const lsfFaq: LsfFaqItem[] = [
   {
     question: "Can LSF be combined with other construction systems?",
     answer:
-      "Yes. LSF can be combined with other construction solutions — such as cellular concrete or specific insulation systems — according to the technical and architectural needs of each project.",
+      "Yes. LSF can be combined with other construction solutions — such as specific insulation systems — according to the technical and architectural needs of each project.",
   },
 ];
 

@@ -262,12 +262,12 @@
   }
 
   .context {
-    grid-column: 4 / 10;
+    grid-column: 1 / 9;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     column-gap: 2rem;
   }
 
   .others {
-    grid-column: 4 / -1;
+    grid-column: 1 / -1;
   }
 }

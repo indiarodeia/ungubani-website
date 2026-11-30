@@ -221,7 +221,7 @@ export const lsfFaq: LsfFaqItem[] = [
   {
     question: "Est-il possible de combiner le LSF avec d'autres systèmes constructifs ?",
     answer:
-      "Oui. Le LSF peut être combiné à d'autres solutions constructives — comme le béton cellulaire ou des systèmes d'isolation spécifiques — selon les besoins techniques et architecturaux de chaque projet.",
+      "Oui. Le LSF peut être combiné à d'autres solutions constructives — comme des systèmes d'isolation spécifiques — selon les besoins techniques et architecturaux de chaque projet.",
   },
 ];
 
