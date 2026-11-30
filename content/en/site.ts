@@ -9,7 +9,7 @@ export const siteConfig: SiteConfig = {
   nav: [
     { label: "Home", href: "/en" },
     { label: "Company", href: "/en/about" },
-    { label: "Services", href: "/en#servicos" },
+    { label: "Services", href: "/en/services" },
     { label: "LSF Technology", href: "/en/lsf" },
     { label: "Projects", href: "/en/projects" },
     { label: "Sustainability", href: "/en/sustainability" },
@@ -22,7 +22,10 @@ export const siteConfig: SiteConfig = {
     address: "Angra do Heroísmo, Terceira Island, Azores",
   },
   social: [],
+  licence: "Construction licence (alvará) · Class 4",
   footer: {
+    privacyLabel: "Privacy",
+    privacyHref: "/en/privacy",
     navLabel: "Navigation",
     contactLabel: "Contact",
     emailPending: "Email to be confirmed",

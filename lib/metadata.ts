@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { PageMeta } from "@/content/types";
 import { getDictionary } from "@/content/dictionaries";
-import { primeInfinitySlug, publishedProjects } from "@/content/project-catalog";
 import { locales, localeHref, type Locale } from "@/lib/locale";
 
 const ogLocaleByLocale: Record<Locale, string> = {
@@ -11,12 +10,14 @@ const ogLocaleByLocale: Record<Locale, string> = {
 };
 
 export function buildMetadata(meta: PageMeta, path: string, locale: Locale): Metadata {
-  const { site: { siteConfig }, projects: { projectLabels } } = getDictionary(locale);
+  const { site: { siteConfig } } = getDictionary(locale);
   const canonical = localeHref(locale, path);
-  const flagship = publishedProjects[primeInfinitySlug];
+  // Shared 1200×630 card unless the page provides its own image.
   const image = meta.image !== undefined ? meta.image : {
-    url: flagship.cover.src,
-    alt: `${projectLabels.render} · ${flagship.name}`,
+    url: "/og/ungubani-og.jpg",
+    width: 1200,
+    height: 630,
+    alt: `${siteConfig.name} · ${siteConfig.tagline}`,
   };
   const images = image ? [image] : undefined;
 

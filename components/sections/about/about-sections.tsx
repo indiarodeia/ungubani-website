@@ -6,10 +6,12 @@ export function AboutIntro({
   eyebrow,
   statement,
   paragraphs,
+  credential,
 }: {
   eyebrow: string;
   statement: string;
   paragraphs: readonly string[];
+  credential?: { label: string; value: string; note: string };
 }) {
   return (
     <section className={styles.intro} aria-labelledby="about-intro">
@@ -21,6 +23,13 @@ export function AboutIntro({
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
+        {credential && (
+          <div className={styles.credential} data-animate="up">
+            <p className="editorial-eyebrow">{credential.label}</p>
+            <p className={styles.credentialValue}>{credential.value}</p>
+            <p className={styles.credentialNote}>{credential.note}</p>
+          </div>
+        )}
       </div>
     </section>
   );

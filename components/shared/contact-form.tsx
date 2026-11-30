@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import styles from "./contact-form.module.css";
@@ -9,6 +10,8 @@ export type ContactFormData = {
   name: string;
   email: string;
   phone: string;
+  projectType: string;
+  location: string;
   message: string;
 };
 
@@ -44,6 +47,10 @@ export type ContactFormCopy = {
   emailRequiredError: string;
   emailInvalidError: string;
   phoneLabel: string;
+  projectTypeLabel?: string;
+  projectTypePlaceholder?: string;
+  projectTypeOptions?: string[];
+  locationLabel?: string;
   messageLabel: string;
   messageError: string;
   submitLabel: string;
@@ -52,6 +59,10 @@ export type ContactFormCopy = {
   unavailableMessage?: string;
   successTitle: string;
   successBody: string;
+  /** Short data-protection notice shown above the submit button. */
+  privacyNotice?: string;
+  privacyLinkLabel?: string;
+  privacyHref?: string;
 };
 
 const defaultCopy: ContactFormCopy = {
@@ -89,10 +100,20 @@ type ContactFormProps = {
   copy?: ContactFormCopy;
 };
 
-type Field = { key: keyof ContactFormData; label: string; type?: string; autoComplete: string; multiline?: boolean };
+type Field = {
+  key: keyof ContactFormData;
+  label: string;
+  type?: string;
+  autoComplete: string;
+  multiline?: boolean;
+  options?: string[];
+  placeholder?: string;
+};
+
+const emptyData: ContactFormData = { name: "", email: "", phone: "", projectType: "", location: "", message: "" };
 
 export function ContactForm({ action = defaultAction, copy = defaultCopy }: ContactFormProps) {
-  const [data, setData] = useState<ContactFormData>({ name: "", email: "", phone: "", message: "" });
+  const [data, setData] = useState<ContactFormData>(emptyData);
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "unavailable">("idle");
@@ -101,6 +122,10 @@ export function ContactForm({ action = defaultAction, copy = defaultCopy }: Cont
     { key: "name", label: copy.nameLabel, autoComplete: "name" },
     { key: "email", label: copy.emailLabel, type: "email", autoComplete: "email" },
     { key: "phone", label: copy.phoneLabel, type: "tel", autoComplete: "tel" },
+    ...(copy.projectTypeLabel && copy.projectTypeOptions
+      ? [{ key: "projectType" as const, label: copy.projectTypeLabel, autoComplete: "off", options: copy.projectTypeOptions, placeholder: copy.projectTypePlaceholder }]
+      : []),
+    ...(copy.locationLabel ? [{ key: "location" as const, label: copy.locationLabel, autoComplete: "address-level2" }] : []),
     { key: "message", label: copy.messageLabel, autoComplete: "off", multiline: true },
   ];
 
@@ -123,7 +148,7 @@ export function ContactForm({ action = defaultAction, copy = defaultCopy }: Cont
     const result = await action(data);
     if (result.success) {
       setStatus("success");
-      setData({ name: "", email: "", phone: "", message: "" });
+      setData(emptyData);
     } else {
       setStatus(result.error === "unavailable" ? "unavailable" : "error");
     }
@@ -140,7 +165,7 @@ export function ContactForm({ action = defaultAction, copy = defaultCopy }: Cont
 
   return (
     <form noValidate onSubmit={handleSubmit} className={styles.form}>
-      {fields.map(({ key, label, type = "text", autoComplete, multiline }) => {
+      {fields.map(({ key, label, type = "text", autoComplete, multiline, options, placeholder }) => {
         const id = `contact-${key}`;
         const error = errors[key];
         const shared = {
@@ -157,6 +182,13 @@ export function ContactForm({ action = defaultAction, copy = defaultCopy }: Cont
             <label htmlFor={id} className={styles.label}>{label}</label>
             {multiline ? (
               <textarea {...shared} rows={5} onChange={(event) => update(key, event.target.value)} />
+            ) : options ? (
+              <select {...shared} onChange={(event) => update(key, event.target.value)}>
+                <option value="">{placeholder ?? ""}</option>
+                {options.map((option) => (
+                  <option key={option} value={option}>{option}</option>
+                ))}
+              </select>
             ) : (
               <input {...shared} type={type} onChange={(event) => update(key, event.target.value)} />
             )}
@@ -173,6 +205,15 @@ export function ContactForm({ action = defaultAction, copy = defaultCopy }: Cont
       {(status === "error" || status === "unavailable") && (
         <p role="alert" className={styles.alert}>
           {status === "unavailable" && copy.unavailableMessage ? copy.unavailableMessage : copy.errorMessage}
+        </p>
+      )}
+
+      {copy.privacyNotice && (
+        <p className={styles.privacy}>
+          {copy.privacyNotice}{" "}
+          {copy.privacyHref && copy.privacyLinkLabel && (
+            <Link href={copy.privacyHref}>{copy.privacyLinkLabel}</Link>
+          )}
         </p>
       )}
 

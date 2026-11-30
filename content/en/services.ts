@@ -5,6 +5,7 @@ export const services: Service[] = [
   {
     id: "construcao-civil",
     icon: HardHat,
+    href: "/en/services/construcao-civil",
     title: "Civil Construction",
     description:
       "Execution of residential, commercial and industrial works, ensuring high standards of quality, safety and efficiency.",
@@ -12,6 +13,7 @@ export const services: Service[] = [
   {
     id: "obras-publicas",
     icon: Building2,
+    href: "/en/services/obras-publicas",
     title: "Public Works",
     description:
       "Execution of infrastructure and public facilities with high technical rigour.",
@@ -26,18 +28,21 @@ export const services: Service[] = [
   {
     id: "betao-celular",
     icon: Blocks,
+    href: "/en/services/betao-celular",
     title: "Cellular Concrete",
     description: "Manufacturing and application of cellular concrete panels and blocks.",
   },
   {
     id: "projecao-espumas",
     icon: Waves,
+    href: "/en/services/projecao-espumas",
     title: "Foam Spraying",
     description: "Thermal and acoustic insulation systems.",
   },
   {
     id: "impermeabilizacoes",
     icon: Droplets,
+    href: "/en/services/impermeabilizacoes",
     title: "Waterproofing",
     description: "Application of membranes and technical waterproofing solutions.",
   },

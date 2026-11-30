@@ -47,6 +47,29 @@
   line-height: 1.65;
 }
 
+.credential {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.5rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: 1.5rem 0 0;
+  border-top: 2px solid var(--atlantic);
+}
+
+.credentialValue {
+  color: var(--ink);
+  font-family: var(--font-family-editorial);
+  font-size: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  line-height: 1;
+}
+
+.credentialNote {
+  max-width: 20rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
 /* People */
 .people {
   padding-block: var(--space-section);
@@ -215,6 +238,14 @@
 
   .introText {
     grid-column: 7 / 12;
+    grid-row: 2;
+  }
+
+  .credential {
+    grid-column: 4 / 7;
+    grid-row: 2;
+    align-self: start;
+    margin-right: var(--layout-gap);
   }
 
   .peopleCopy {

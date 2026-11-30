@@ -37,6 +37,11 @@ export const aboutIntro = {
     "A Ungubani executa obras residenciais, de equipamentos e de infraestruturas na ilha Terceira, com especialização em LSF engenheirado, betão celular, projeção de espumas e impermeabilizações.",
     "Em projetos como o Prime Infinity Residences, a empresa assume também a promoção, acompanhando o empreendimento do projeto à obra concluída.",
   ],
+  credential: {
+    label: "Alvará de construção",
+    value: "Classe 4",
+    note: "Habilitação emitida pelo IMPIC para a execução de obras particulares e públicas.",
+  },
 };
 
 export const aboutPeople = {

@@ -33,7 +33,7 @@ export const homeServicesIntro = {
   eyebrow: "Serviços",
   headline: ["Diferentes competências.", "Uma visão integrada."] as const,
   imageLabel: "Imagem ilustrativa",
-  learnMoreLabel: "Conhecer a tecnologia LSF",
+  learnMoreLabel: "Saber mais",
 };
 
 export const homeLsf = {

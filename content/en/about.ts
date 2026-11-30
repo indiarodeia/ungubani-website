@@ -37,6 +37,11 @@ export const aboutIntro = {
     "Ungubani delivers residential, public-facility and infrastructure works on Terceira Island, specialising in engineered LSF, aerated concrete, spray foam and waterproofing.",
     "On projects such as Prime Infinity Residences, the company also acts as developer, following the scheme from design to completion.",
   ],
+  credential: {
+    label: "Construction licence",
+    value: "Class 4",
+    note: "Licence (alvará) issued by IMPIC, the Portuguese construction regulator, for private and public works.",
+  },
 };
 
 export const aboutPeople = {

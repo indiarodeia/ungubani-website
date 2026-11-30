@@ -24,6 +24,12 @@ import * as lsfFr from "./fr/lsf";
 import * as sustainabilityPt from "./sustainability";
 import * as sustainabilityEn from "./en/sustainability";
 import * as sustainabilityFr from "./fr/sustainability";
+import * as legalPt from "./legal";
+import * as legalEn from "./en/legal";
+import * as legalFr from "./fr/legal";
+import * as servicePagesPt from "./service-pages";
+import * as servicePagesEn from "./en/service-pages";
+import * as servicePagesFr from "./fr/service-pages";
 
 export const dictionaries = {
   pt: {
@@ -35,6 +41,8 @@ export const dictionaries = {
     services: servicesPt,
     lsf: lsfPt,
     sustainability: sustainabilityPt,
+    legal: legalPt,
+    servicePages: servicePagesPt,
   },
   en: {
     site: siteEn,
@@ -45,6 +53,8 @@ export const dictionaries = {
     services: servicesEn,
     lsf: lsfEn,
     sustainability: sustainabilityEn,
+    legal: legalEn,
+    servicePages: servicePagesEn,
   },
   fr: {
     site: siteFr,
@@ -55,6 +65,8 @@ export const dictionaries = {
     services: servicesFr,
     lsf: lsfFr,
     sustainability: sustainabilityFr,
+    legal: legalFr,
+    servicePages: servicePagesFr,
   },
 } satisfies Record<Locale, unknown>;
 

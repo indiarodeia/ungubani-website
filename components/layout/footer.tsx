@@ -37,6 +37,9 @@ export function Footer({ locale }: FooterProps) {
             <p className="max-w-xs text-sm text-primary-foreground/65">
               {siteConfig.description}
             </p>
+            <p className="w-fit border border-primary-foreground/25 px-3 py-2 text-xs font-semibold tracking-[0.06em] text-primary-foreground/85 uppercase">
+              {siteConfig.licence}
+            </p>
             <PageLanguageSwitch locale={locale} variant="dark" />
           </div>
 
@@ -100,7 +103,14 @@ export function Footer({ locale }: FooterProps) {
           <p className="text-xs text-primary-foreground/55">
             © {year} {siteConfig.legalName}. {siteConfig.footer.rights}
           </p>
-          <p className="text-xs text-primary-foreground/35">{siteConfig.footer.tagline}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+            <Link
+              href={siteConfig.footer.privacyHref}
+              className="text-primary-foreground/70 underline decoration-primary-foreground/30 underline-offset-4 transition-colors hover:text-primary-foreground"
+            >
+              {siteConfig.footer.privacyLabel}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

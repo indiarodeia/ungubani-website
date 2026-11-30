@@ -37,6 +37,11 @@ export const aboutIntro = {
     "Ungubani réalise des ouvrages résidentiels, d’équipements et d’infrastructures sur l’île de Terceira, avec une spécialisation en LSF ingénierisé, béton cellulaire, mousse projetée et étanchéité.",
     "Sur des projets comme Prime Infinity Residences, l’entreprise assure également la promotion, de la conception jusqu’à la livraison.",
   ],
+  credential: {
+    label: "Licence de construction",
+    value: "Classe 4",
+    note: "Habilitation (alvará) délivrée par l’IMPIC, l’autorité portugaise de la construction, pour les ouvrages privés et publics.",
+  },
 };
 
 export const aboutPeople = {

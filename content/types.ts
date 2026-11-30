@@ -22,7 +22,11 @@ export type SiteConfig = {
     address: string;
   };
   social: NavItem[];
+  /** Construction licence shown in the footer. Add the number once confirmed. */
+  licence: string;
   footer: {
+    privacyLabel: string;
+    privacyHref: string;
     navLabel: string;
     contactLabel: string;
     emailPending: string;
