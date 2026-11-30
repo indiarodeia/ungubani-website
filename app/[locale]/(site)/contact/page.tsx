@@ -8,6 +8,8 @@ import { getDictionary } from "@/content/dictionaries";
 import { Hero } from "@/components/shared/hero";
 import { ContactForm } from "@/components/shared/contact-form";
 
+import styles from "./contact.module.css";
+
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
@@ -24,61 +26,44 @@ export default async function ContactPage({ params }: PageProps) {
   const locale = rawLocale;
 
   const {
-    contact: { contactHero, contactFormCopy, contactMapPendingLabel },
+    contact: { contactHero, contactFormCopy },
     site: { siteConfig },
   } = getDictionary(locale);
 
   return (
     <>
       <Hero {...contactHero} size="compact" />
-      <section className="px-6 py-24">
-        <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-2">
-          <ContactForm copy={contactFormCopy} />
-
-          <div className="flex flex-col gap-8">
-            <div className="flex flex-col gap-3">
-              <span className="text-sm font-medium tracking-wide text-accent uppercase">
-                {siteConfig.name}
-              </span>
-              {siteConfig.contact.email ? (
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="flex w-fit items-center gap-2 text-foreground hover:text-primary"
-                >
-                  <Mail className="size-4 shrink-0" />
-                  {siteConfig.contact.email}
-                </a>
-              ) : (
-                <span className="flex w-fit items-center gap-2 text-muted-foreground">
-                  <Mail className="size-4 shrink-0" />
-                  {siteConfig.footer.emailPending}
-                </span>
-              )}
-              {siteConfig.contact.phone ? (
-                <a
-                  href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
-                  className="flex w-fit items-center gap-2 text-foreground hover:text-primary"
-                >
-                  <Phone className="size-4 shrink-0" />
-                  {siteConfig.contact.phone}
-                </a>
-              ) : (
-                <span className="flex w-fit items-center gap-2 text-muted-foreground">
-                  <Phone className="size-4 shrink-0" />
-                  {siteConfig.footer.phonePending}
-                </span>
-              )}
-              <span className="flex items-start gap-2 text-foreground">
-                <MapPin className="size-4 shrink-0 translate-y-0.5" />
-                {siteConfig.contact.address}
-              </span>
-            </div>
-
-            <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-md border border-border bg-muted text-muted-foreground">
-              <MapPin className="size-6" />
-              <span className="text-sm">{contactMapPendingLabel}</span>
-            </div>
+      <section className={styles.section}>
+        <div className="editorial-shell editorial-grid">
+          <div className={styles.form}>
+            <ContactForm copy={contactFormCopy} />
           </div>
+
+          <aside className={styles.details} aria-label={siteConfig.footer.contactLabel}>
+            <p className="editorial-eyebrow">{siteConfig.legalName}</p>
+            <ul className={styles.list}>
+              <li>
+                <Mail aria-hidden className={styles.icon} />
+                {siteConfig.contact.email ? (
+                  <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
+                ) : (
+                  <span className={styles.pending}>{siteConfig.footer.emailPending}</span>
+                )}
+              </li>
+              <li>
+                <Phone aria-hidden className={styles.icon} />
+                {siteConfig.contact.phone ? (
+                  <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}>{siteConfig.contact.phone}</a>
+                ) : (
+                  <span className={styles.pending}>{siteConfig.footer.phonePending}</span>
+                )}
+              </li>
+              <li>
+                <MapPin aria-hidden className={styles.icon} />
+                <span>{siteConfig.contact.address}</span>
+              </li>
+            </ul>
+          </aside>
         </div>
       </section>
     </>

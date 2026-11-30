@@ -6,6 +6,7 @@ import { isLocale, type Locale } from "@/lib/locale";
 import { getDictionary } from "@/content/dictionaries";
 import { Hero } from "@/components/shared/hero";
 import { ProjectCard } from "@/components/shared/project-card";
+import { Cta } from "@/components/shared/cta";
 import { getPublishedProjects } from "@/lib/projects";
 
 type PageProps = {
@@ -23,15 +24,16 @@ export default async function ProjectsPage({ params }: PageProps) {
   if (!isLocale(rawLocale)) notFound();
   const locale = rawLocale;
 
-  const { projectsHero, projectLabels } = getDictionary(locale).projects;
+  const { projectsHero, projectLabels, projectsUpcoming } = getDictionary(locale).projects;
+  const { homeCta } = getDictionary(locale).home;
   const projects = getPublishedProjects(locale);
   const hasOneProject = projects.length === 1;
 
   return (
     <>
       <Hero {...projectsHero} size="compact" />
-      <section className="px-6 py-24">
-        <div className={hasOneProject ? "mx-auto max-w-6xl" : "mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3"}>
+      <section className="py-[var(--space-section)]">
+        <div className={hasOneProject ? "editorial-shell" : "editorial-shell grid gap-x-[var(--layout-gap)] gap-y-16 sm:grid-cols-2 lg:grid-cols-3"}>
           {projects.map((project) => (
             <ProjectCard
               key={project.slug}
@@ -42,7 +44,9 @@ export default async function ProjectsPage({ params }: PageProps) {
             />
           ))}
         </div>
+        <p className="editorial-shell mt-12 max-w-none text-[length:var(--type-caption)] text-muted-foreground">{projectsUpcoming}</p>
       </section>
+      <Cta {...homeCta} variant="navy" />
     </>
   );
 }

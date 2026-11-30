@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ProjectDetail } from "@/components/sections/projects/project-detail";
+import { Cta } from "@/components/shared/cta";
 import { getDictionary } from "@/content/dictionaries";
 import { isLocale } from "@/lib/locale";
 import { buildMetadata } from "@/lib/metadata";
@@ -45,5 +46,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ProjectPage({ params }: PageProps) {
   const { locale, project, labels } = await loadProject(params);
 
-  return <ProjectDetail project={project} locale={locale} labels={labels} />;
+  const { homeCta } = getDictionary(locale).home;
+
+  return (
+    <>
+      <ProjectDetail project={project} locale={locale} labels={labels} />
+      <Cta {...homeCta} variant="navy" />
+    </>
+  );
 }

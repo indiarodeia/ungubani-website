@@ -77,6 +77,7 @@ export type ProjectCopy = {
   facts: { label: string; value: string }[];
   sections: { title: string; description: string }[];
   relatedLink?: NavItem;
+  gallery?: { src: string; alt: string; caption?: string }[];
 };
 
 export type ProjectRecord = {

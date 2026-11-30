@@ -7,9 +7,12 @@ export const projectsMeta: PageMeta = {
 };
 
 export const projectsHero = {
-  headline: "Projets",
+  eyebrow: "Projets",
+  headline: "Des ouvrages nommés.\nDes choix réfléchis.",
   subheadline: "Les projets d’Ungubani à travers leur architecture et leurs choix constructifs.",
 };
+
+export const projectsUpcoming = "D’autres ouvrages seront présentés dès que leur documentation et leurs images seront disponibles.";
 
 export const projectLabels = {
   back: "Tous les projets",
@@ -42,6 +45,13 @@ export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
       {
         title: "Bois et aménagements extérieurs",
         description: "Le projet prévoit l’utilisation de bois sélectionnés d’origine locale. Une piscine modulaire et une pergola en bois sont proposées en option.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/projects/prime-infinity-exterior.webp",
+        alt: "Rendu d’un patio avec terrasse en bois, piscine modulaire et pergola, vu depuis le séjour.",
+        caption: "Rendu d’illustration · Piscine modulaire et pergola en option",
       },
     ],
     relatedLink: { href: "/lsf", label: "Découvrir le système LSF" },

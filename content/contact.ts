@@ -9,7 +9,7 @@ export const contactMeta: PageMeta = {
 
 export const contactHero = {
   eyebrow: "Contactos",
-  headline: "Fale connosco",
+  headline: "Vamos falar\nsobre o projeto.",
   subheadline:
     "Partilhe connosco os detalhes do projeto. Entraremos em contacto com a maior brevidade possível.",
 };
@@ -28,6 +28,7 @@ export const contactFormCopy: ContactFormCopy = {
   submitLabel: "Enviar mensagem",
   submittingLabel: "A enviar…",
   errorMessage: "Não foi possível enviar a mensagem. Tente novamente.",
+  unavailableMessage: "O envio de mensagens pelo site ainda não está ativo. Por favor, utilize os contactos indicados nesta página.",
   successTitle: "Mensagem enviada.",
   successBody: "Obrigado pelo contacto. Vamos responder assim que possível.",
 };

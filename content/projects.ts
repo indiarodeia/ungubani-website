@@ -7,9 +7,12 @@ export const projectsMeta: PageMeta = {
 };
 
 export const projectsHero = {
-  headline: "Projetos",
+  eyebrow: "Projetos",
+  headline: "Obras com nome.\nEscolhas com rigor.",
   subheadline: "Uma leitura das obras da Ungubani a partir da arquitetura e das escolhas construtivas.",
 };
+
+export const projectsUpcoming = "Outras obras serão apresentadas à medida que a respetiva documentação e as imagens estiverem disponíveis.";
 
 export const projectLabels = {
   back: "Todos os projetos",
@@ -42,6 +45,13 @@ export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
       {
         title: "Madeira e opções para o exterior",
         description: "O projeto prevê a utilização de madeiras de origem endógena e selecionada. A piscina modular e a pérgula em madeira são opções.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/projects/prime-infinity-exterior.webp",
+        alt: "Render de um pátio com deck em madeira, piscina modular e pérgula, visto a partir da sala.",
+        caption: "Render ilustrativo · Piscina modular e pérgula opcionais",
       },
     ],
     relatedLink: { href: "/lsf", label: "Conhecer o sistema LSF" },

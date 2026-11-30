@@ -7,7 +7,7 @@ export const aboutMeta: PageMeta = {
 
 export const aboutHero = {
   eyebrow: "Qui sommes-nous ?",
-  headline: "Une entreprise de construction de l’île de Terceira",
+  headline: "Construire\ndepuis l’île de Terceira.",
   subheadline: "Depuis Angra do Heroísmo, Ungubani intervient dans la construction et les travaux publics.",
 };
 
@@ -18,10 +18,53 @@ export const aboutPresentation = {
     "À Terra-Chã, Ungubani assure la promotion et la construction de Prime Infinity Residences. Le projet est signé Projectangra et Nieta Atelier.",
     "La fiche du projet présente les logements, les espaces extérieurs privatifs et l’ossature légère en acier qui composent l’ensemble.",
   ],
+  imageAlt: "Rendu des maisons Prime Infinity Residences en fin de journée",
+  imageCaption: "Rendu d’illustration · Prime Infinity Residences",
   ctaLabel: "Découvrir Prime Infinity Residences",
 };
 
 export const aboutExpertiseIntro = {
+  eyebrow: "Spécialités",
+  linkLabel: "Découvrir la technologie LSF",
   title: "Domaines d’expertise",
   description: "De la construction de bâtiments et d’infrastructures aux solutions de structure, d’isolation et d’étanchéité.",
+};
+
+export const aboutIntro = {
+  eyebrow: "L’entreprise",
+  statement: "Construction, travaux publics et solutions constructives spécialisées, depuis Angra do Heroísmo.",
+  paragraphs: [
+    "Ungubani réalise des ouvrages résidentiels, d’équipements et d’infrastructures sur l’île de Terceira, avec une spécialisation en LSF ingénierisé, béton cellulaire, mousse projetée et étanchéité.",
+    "Sur des projets comme Prime Infinity Residences, l’entreprise assure également la promotion, de la conception jusqu’à la livraison.",
+  ],
+};
+
+export const aboutPeople = {
+  headline: ["La qualité d’un chantier", "commence par les personnes."] as const,
+  eyebrow: "Équipes et sécurité",
+  paragraphs: [
+    "La formation à la sécurité a lieu sur le chantier, auprès des équipes qui exécutent les travaux.",
+    "Préparation, équipements de protection et procédures claires font partie de la manière de travailler d’Ungubani.",
+  ],
+  photos: [
+    {
+      src: "/images/about/formacao-briefing.webp",
+      alt: "Ouvriers en casque et gilet haute visibilité réunis sur un chantier, près d’un mur en pierre, lors d’une formation sécurité.",
+    },
+    {
+      src: "/images/about/formacao-formadora.webp",
+      alt: "Une formatrice s’adresse à des ouvriers casqués sur le chantier, avec un extincteur au premier plan.",
+    },
+  ],
+  caption: "Formation à la sécurité sur chantier",
+};
+
+export const aboutCta = {
+  eyebrow: "Contact",
+  heading: "Parlons de votre projet.",
+  description: "De la première idée au chantier achevé, chaque étape est suivie avec rigueur technique et connaissance du territoire.",
+  buttonLabel: "Nous contacter",
+  buttonHref: "/fr/contact",
+  secondaryLabel: "Voir les projets",
+  secondaryHref: "/fr/projects",
 };

@@ -5,7 +5,9 @@ import { buildMetadata } from "@/lib/metadata";
 import { isLocale, localeHref, type Locale } from "@/lib/locale";
 import { projectPath } from "@/lib/projects";
 import { getDictionary } from "@/content/dictionaries";
-import { primeInfinitySlug } from "@/content/project-catalog";
+import { primeInfinitySlug, publishedProjects } from "@/content/project-catalog";
+import { Cta } from "@/components/shared/cta";
+import { AboutIntro, AboutPeople } from "@/components/sections/about/about-sections";
 import { Hero } from "@/components/shared/hero";
 import { Presentation } from "@/components/sections/about/presentation";
 import { Expertise } from "@/components/sections/about/expertise";
@@ -28,8 +30,11 @@ export default async function AboutPage({ params }: PageProps) {
   const {
     about: {
       aboutHero,
+      aboutIntro,
+      aboutPeople,
       aboutPresentation,
       aboutExpertiseIntro,
+      aboutCta,
     },
     services: { services },
   } = getDictionary(locale);
@@ -37,8 +42,15 @@ export default async function AboutPage({ params }: PageProps) {
   return (
     <>
       <Hero {...aboutHero} size="compact" />
-      <Presentation {...aboutPresentation} ctaHref={localeHref(locale, projectPath(primeInfinitySlug))} />
+      <AboutIntro {...aboutIntro} />
+      <AboutPeople {...aboutPeople} />
+      <Presentation
+        {...aboutPresentation}
+        image={publishedProjects[primeInfinitySlug].cover.src}
+        ctaHref={localeHref(locale, projectPath(primeInfinitySlug))}
+      />
       <Expertise {...aboutExpertiseIntro} services={services} />
+      <Cta {...aboutCta} variant="navy" />
     </>
   );
 }

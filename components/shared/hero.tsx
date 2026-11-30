@@ -5,6 +5,8 @@ import { ParallaxMedia } from "@/components/shared/parallax-media";
 import { Reveal } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
 
+import styles from "./hero.module.css";
+
 type HeroProps = {
   eyebrow?: string;
   headline: string;
@@ -35,20 +37,18 @@ export function Hero({
   const isFull = size === "full";
 
   if (!isFull) {
+    const [firstLine, ...restLines] = headline.split("\n");
     return (
-      <section className="bg-muted px-6 py-24">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6">
-          {eyebrow && (
-            <span className="text-sm font-medium tracking-wide text-accent uppercase">
-              {eyebrow}
-            </span>
-          )}
-          <h1 className="font-display text-4xl font-medium whitespace-pre-line text-foreground italic sm:text-display-2">
-            {headline}
-          </h1>
-          {subheadline && (
-            <p className="max-w-xl text-lg text-muted-foreground">{subheadline}</p>
-          )}
+      <section className={styles.page} aria-labelledby="page-title">
+        <div className="editorial-shell editorial-grid">
+          <div className={styles.pageCopy}>
+            {eyebrow && <p className="editorial-eyebrow">{eyebrow}</p>}
+            <h1 id="page-title" className={`editorial-heading ${styles.pageTitle}`}>
+              <span>{firstLine}</span>
+              {restLines.length > 0 && <em>{restLines.join(" ")}</em>}
+            </h1>
+          </div>
+          {subheadline && <p className={styles.pageIntro}>{subheadline}</p>}
         </div>
       </section>
     );

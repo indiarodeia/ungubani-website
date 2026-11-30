@@ -1,11 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { ArrowRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import styles from "./contact-form.module.css";
 
 export type ContactFormData = {
   name: string;
@@ -16,13 +14,27 @@ export type ContactFormData = {
 
 export type ContactFormResult = { success: boolean; error?: string };
 
-export type ContactFormAction = (
-  data: ContactFormData,
-) => Promise<ContactFormResult>;
+export type ContactFormAction = (data: ContactFormData) => Promise<ContactFormResult>;
 
-const defaultAction: ContactFormAction = async () => {
-  await new Promise((resolve) => setTimeout(resolve, 600));
-  return { success: true };
+/**
+ * Where submissions are delivered. The static export has no server, so the
+ * destination (a PHP handler on the host or a form service) is set at build
+ * time. Without it the form never pretends a message was sent.
+ */
+const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
+
+const defaultAction: ContactFormAction = async (data) => {
+  if (!endpoint) return { success: false, error: "unavailable" };
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    return { success: response.ok };
+  } catch {
+    return { success: false };
+  }
 };
 
 export type ContactFormCopy = {
@@ -37,6 +49,7 @@ export type ContactFormCopy = {
   submitLabel: string;
   submittingLabel: string;
   errorMessage: string;
+  unavailableMessage?: string;
   successTitle: string;
   successBody: string;
 };
@@ -76,17 +89,20 @@ type ContactFormProps = {
   copy?: ContactFormCopy;
 };
 
+type Field = { key: keyof ContactFormData; label: string; type?: string; autoComplete: string; multiline?: boolean };
+
 export function ContactForm({ action = defaultAction, copy = defaultCopy }: ContactFormProps) {
-  const [data, setData] = useState<ContactFormData>({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
+  const [data, setData] = useState<ContactFormData>({ name: "", email: "", phone: "", message: "" });
+  const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
-    "idle",
-  );
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "unavailable">("idle");
+
+  const fields: Field[] = [
+    { key: "name", label: copy.nameLabel, autoComplete: "name" },
+    { key: "email", label: copy.emailLabel, type: "email", autoComplete: "email" },
+    { key: "phone", label: copy.phoneLabel, type: "tel", autoComplete: "tel" },
+    { key: "message", label: copy.messageLabel, autoComplete: "off", multiline: true },
+  ];
 
   function update<K extends keyof ContactFormData>(key: K, value: string) {
     setData((prev) => ({ ...prev, [key]: value }));
@@ -94,9 +110,14 @@ export function ContactForm({ action = defaultAction, copy = defaultCopy }: Cont
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (honeypot) return;
     const nextErrors = validate(data, copy);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    if (Object.keys(nextErrors).length > 0) {
+      const first = Object.keys(nextErrors)[0];
+      document.getElementById(`contact-${first}`)?.focus();
+      return;
+    }
 
     setStatus("submitting");
     const result = await action(data);
@@ -104,93 +125,61 @@ export function ContactForm({ action = defaultAction, copy = defaultCopy }: Cont
       setStatus("success");
       setData({ name: "", email: "", phone: "", message: "" });
     } else {
-      setStatus("error");
+      setStatus(result.error === "unavailable" ? "unavailable" : "error");
     }
   }
 
   if (status === "success") {
     return (
-      <div
-        role="status"
-        className="rounded-md border border-border bg-muted px-6 py-8 text-foreground"
-      >
-        <p className="font-medium">{copy.successTitle}</p>
-        <p className="mt-1 text-sm text-muted-foreground">{copy.successBody}</p>
+      <div role="status" className={styles.success}>
+        <p className={styles.successTitle}>{copy.successTitle}</p>
+        <p>{copy.successBody}</p>
       </div>
     );
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="contact-name">{copy.nameLabel}</Label>
-        <Input
-          id="contact-name"
-          value={data.name}
-          onChange={(event) => update("name", event.target.value)}
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? "contact-name-error" : undefined}
-        />
-        {errors.name && (
-          <p id="contact-name-error" className="text-sm text-destructive">
-            {errors.name}
-          </p>
-        )}
+    <form noValidate onSubmit={handleSubmit} className={styles.form}>
+      {fields.map(({ key, label, type = "text", autoComplete, multiline }) => {
+        const id = `contact-${key}`;
+        const error = errors[key];
+        const shared = {
+          id,
+          name: key,
+          value: data[key],
+          autoComplete,
+          "aria-invalid": Boolean(error),
+          "aria-describedby": error ? `${id}-error` : undefined,
+          className: styles.input,
+        };
+        return (
+          <div key={key} className={styles.field}>
+            <label htmlFor={id} className={styles.label}>{label}</label>
+            {multiline ? (
+              <textarea {...shared} rows={5} onChange={(event) => update(key, event.target.value)} />
+            ) : (
+              <input {...shared} type={type} onChange={(event) => update(key, event.target.value)} />
+            )}
+            {error && <p id={`${id}-error`} className={styles.error}>{error}</p>}
+          </div>
+        );
+      })}
+
+      <div className={styles.honeypot} aria-hidden>
+        <label htmlFor="contact-company">Empresa</label>
+        <input id="contact-company" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(event) => setHoneypot(event.target.value)} />
       </div>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="contact-email">{copy.emailLabel}</Label>
-        <Input
-          id="contact-email"
-          type="email"
-          value={data.email}
-          onChange={(event) => update("email", event.target.value)}
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? "contact-email-error" : undefined}
-        />
-        {errors.email && (
-          <p id="contact-email-error" className="text-sm text-destructive">
-            {errors.email}
-          </p>
-        )}
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="contact-phone">{copy.phoneLabel}</Label>
-        <Input
-          id="contact-phone"
-          type="tel"
-          value={data.phone}
-          onChange={(event) => update("phone", event.target.value)}
-        />
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="contact-message">{copy.messageLabel}</Label>
-        <Textarea
-          id="contact-message"
-          rows={5}
-          value={data.message}
-          onChange={(event) => update("message", event.target.value)}
-          aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? "contact-message-error" : undefined}
-        />
-        {errors.message && (
-          <p id="contact-message-error" className="text-sm text-destructive">
-            {errors.message}
-          </p>
-        )}
-      </div>
-
-      {status === "error" && (
-        <p role="alert" className="text-sm text-destructive">
-          {copy.errorMessage}
+      {(status === "error" || status === "unavailable") && (
+        <p role="alert" className={styles.alert}>
+          {status === "unavailable" && copy.unavailableMessage ? copy.unavailableMessage : copy.errorMessage}
         </p>
       )}
 
-      <Button type="submit" disabled={status === "submitting"} className="self-start">
-        {status === "submitting" ? copy.submittingLabel : copy.submitLabel}
-      </Button>
+      <button type="submit" disabled={status === "submitting"} className={styles.submit}>
+        <span>{status === "submitting" ? copy.submittingLabel : copy.submitLabel}</span>
+        <ArrowRight aria-hidden className={styles.arrow} />
+      </button>
     </form>
   );
 }

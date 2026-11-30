@@ -7,9 +7,12 @@ export const projectsMeta: PageMeta = {
 };
 
 export const projectsHero = {
-  headline: "Projects",
+  eyebrow: "Projects",
+  headline: "Named works.\nConsidered choices.",
   subheadline: "A closer look at Ungubani’s work through its architecture and construction choices.",
 };
+
+export const projectsUpcoming = "Further works will be presented as their documentation and images become available.";
 
 export const projectLabels = {
   back: "All projects",
@@ -42,6 +45,13 @@ export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
       {
         title: "Timber and outdoor options",
         description: "The design specifies selected timber from local sources. A modular pool and a timber pergola are optional.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/projects/prime-infinity-exterior.webp",
+        alt: "Render of a patio with timber deck, modular pool and pergola, seen from the living room.",
+        caption: "Illustrative render · Modular pool and pergola are optional",
       },
     ],
     relatedLink: { href: "/lsf", label: "Explore light steel framing" },
