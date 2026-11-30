@@ -43,16 +43,16 @@ export type ContactFormCopy = {
 
 const defaultCopy: ContactFormCopy = {
   nameLabel: "Nome",
-  nameError: "Indica o teu nome.",
+  nameError: "Indique o nome.",
   emailLabel: "Email",
-  emailRequiredError: "Indica um email de contacto.",
-  emailInvalidError: "Introduz um email válido.",
+  emailRequiredError: "Indique um email de contacto.",
+  emailInvalidError: "Introduza um email válido.",
   phoneLabel: "Telefone (opcional)",
   messageLabel: "Mensagem",
-  messageError: "Escreve uma mensagem.",
+  messageError: "Escreva uma mensagem.",
   submitLabel: "Enviar mensagem",
   submittingLabel: "A enviar…",
-  errorMessage: "Não foi possível enviar a mensagem. Tenta novamente.",
+  errorMessage: "Não foi possível enviar a mensagem. Tente novamente.",
   successTitle: "Mensagem enviada.",
   successBody: "Obrigado pelo contacto. Vamos responder assim que possível.",
 };

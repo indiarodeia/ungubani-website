@@ -22,7 +22,6 @@ export function Reveal({ children, delay = 0, className, style, as = "div" }: Re
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (visible) return;
     const node = ref.current;
     if (!node) return;
 
@@ -45,6 +44,7 @@ export function Reveal({ children, delay = 0, className, style, as = "div" }: Re
   return (
     <Comp
       ref={ref as never}
+      data-reveal
       style={{ ...style, transitionDelay: visible ? `${delay}ms` : "0ms" }}
       className={cn(
         "opacity-0 translate-y-6 transition-all duration-700 ease-out motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none",

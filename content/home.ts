@@ -2,7 +2,7 @@ import type { PageMeta } from "./types";
 
 export const homeMeta: PageMeta = {
   title: "Construção Civil e Obras Públicas nos Açores",
-  description: "A Ungubani atua na construção civil e nas obras públicas nos Açores. Conhece as nossas especialidades e o projeto Prime Infinity Residences.",
+  description: "A Ungubani atua na construção civil e nas obras públicas nos Açores. Conheça as nossas especialidades e o projeto Prime Infinity Residences.",
 };
 
 export const homeHero = {

@@ -101,6 +101,9 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
       </head>
       <body>{children}</body>
     </html>

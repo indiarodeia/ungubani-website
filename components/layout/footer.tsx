@@ -5,7 +5,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import { getDictionary } from "@/content/dictionaries";
 import { Separator } from "@/components/ui/separator";
 import { TechnicalGrid } from "@/components/shared/technical-grid";
-import { LanguageSwitch } from "@/components/shared/language-switch";
+import { PageLanguageSwitch } from "@/components/shared/page-language-switch";
 import type { Locale } from "@/lib/locale";
 
 type FooterProps = {
@@ -37,11 +37,7 @@ export function Footer({ locale }: FooterProps) {
             <p className="max-w-xs text-sm text-primary-foreground/65">
               {siteConfig.description}
             </p>
-            <LanguageSwitch
-              locale={locale}
-              hrefs={{ pt: "/pt", en: "/en", fr: "/fr" }}
-              variant="dark"
-            />
+            <PageLanguageSwitch locale={locale} variant="dark" />
           </div>
 
           <nav className="flex flex-col gap-2.5 md:border-l md:border-primary-foreground/10 md:pl-10">

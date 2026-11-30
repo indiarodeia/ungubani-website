@@ -8,13 +8,13 @@ import type {
 } from "../types";
 
 export const lsfMeta: PageMeta = {
-  title: "LSF Ingénierie | Construction Light Steel Framing",
+  title: "LSF ingénierisé | Construction Light Steel Framing",
   description:
-    "Découvrez l'approche d'Ungubani de l'LSF Ingénierie : construction en ossature légère d'acier, précision, efficacité, durabilité et liberté architecturale aux Açores.",
+    "Découvrez l’approche d’Ungubani du LSF ingénierisé : construction en ossature légère en acier, précision, efficacité, durabilité et liberté architecturale aux Açores.",
 };
 
 export const lsfHero = {
-  eyebrow: "LSF Ingénierie",
+  eyebrow: "LSF ingénierisé",
   headline: "Construire avec précision.\nPenser l'avenir.",
   subheadline:
     "Une approche de la construction qui allie précision, efficacité et liberté architecturale. Le Light Steel Framing utilise une ossature légère en acier galvanisé, dimensionnée en projet et préparée pour une exécution plus rapide, plus propre et mieux maîtrisée.",

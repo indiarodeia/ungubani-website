@@ -219,7 +219,7 @@ export const lsfCta = {
   eyebrow: "Tem um Projeto?",
   heading: "Vamos perceber se o LSF é a solução certa.",
   description:
-    "Fale com a nossa equipa sobre o seu projeto. Analisamos consigo os objetivos, arquitetura e requisitos para encontrar a solução construtiva mais adequada.",
+    "Fale com a nossa equipa sobre o seu projeto. Analisamos em conjunto os objetivos, arquitetura e requisitos para encontrar a solução construtiva mais adequada.",
   buttonLabel: "Falar com a nossa equipa",
   buttonHref: "/pt/contact",
   secondaryLabel: "Contactos",

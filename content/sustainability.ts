@@ -74,7 +74,7 @@ export const sustainabilityExample = {
 };
 
 export const sustainabilityCta = {
-  heading: "Vamos pensar o seu projeto desde o início?",
+  heading: "Vamos pensar o projeto desde o início?",
   buttonLabel: "Falar connosco",
   buttonHref: "/pt/contact",
   secondaryLabel: "Ver projetos",

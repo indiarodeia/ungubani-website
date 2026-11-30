@@ -3,7 +3,7 @@ import type { PageMeta, ProjectCopy } from "./types";
 
 export const projectsMeta: PageMeta = {
   title: "Projetos",
-  description: "Conhece os projetos da Ungubani e as escolhas de arquitetura, materiais e construção de cada obra.",
+  description: "Conheça os projetos da Ungubani e as escolhas de arquitetura, materiais e construção de cada obra.",
 };
 
 export const projectsHero = {

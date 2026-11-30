@@ -2,7 +2,7 @@ import type { PageMeta } from "./types";
 
 export const aboutMeta: PageMeta = {
   title: "Quem Somos",
-  description: "Conhece a Ungubani, empresa de construção civil e obras públicas sediada em Angra do Heroísmo, na ilha Terceira.",
+  description: "Conheça a Ungubani, empresa de construção civil e obras públicas sediada em Angra do Heroísmo, na ilha Terceira.",
 };
 
 export const aboutHero = {
