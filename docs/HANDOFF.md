@@ -1,32 +1,35 @@
 # Passagem de contexto do website Ungubani
 
-Atualizado em 26 de novembro de 2026. A Ungubani atua na construção civil e em obras públicas nos Açores. O website institucional apresenta a empresa, os serviços, a tecnologia LSF e o portefólio. O ponto de retoma é a **revisão visual da Iteração 02** da homepage. [Repositório](https://github.com/indiarodeia/ungubani-website)
+Atualizado em 30 de novembro de 2026. A Ungubani atua na construção civil e em obras públicas nos Açores. O website institucional apresenta a empresa, os serviços, a tecnologia LSF, a sustentabilidade e o portefólio. O ponto de retoma é a **revisão da V2 aplicada a todo o site** e a decisão sobre a entrega do formulário de contacto. [Repositório](https://github.com/indiarodeia/ungubani-website)
 
 ## Estado do Git
 
-- A branch de referência e integração é `dev`. A branch de trabalho local é `design/creative-direction-v2`, com base no commit `7d57475` da fase de portefólio.
-- As iterações 01 e 02 da V2 estão na árvore de trabalho local, ainda por registar em Git. Para continuar com essa versão, abre o mesmo checkout e consulta `git status --short --branch`. Inclui na revisão os ficheiros novos, como `docs/ART_DIRECTION.md`, os componentes editoriais e as imagens em `public/images/services/`.
-- O PR #1, de `docs/dev-integration` para `dev`, estava aberto e sem conflitos na verificação de 26 de novembro. O seu último commit, `fe54158`, inclui a correção que exclui as galerias internas de todos os idiomas do ZIP estático. O PR reúne LSF, francês, exportação estática e a documentação inicial. A V2 está no checkout local. [PR #1](https://github.com/indiarodeia/ungubani-website/pull/1)
-- Preserva as alterações locais. O âmbito atual é a avaliação local. Merge, deploy e publicação ficam sujeitos a autorização explícita. O GitHub está ligado à Vercel e já gerou uma pré-visualização automática do PR #1.
+- A branch de referência e integração é `dev`. A branch de trabalho é `design/creative-direction-v2`, com commits locais ainda **não enviados** para o GitHub. Consultar `git log --oneline dev..HEAD` para a lista.
+- O PR #1, de `docs/dev-integration` para `dev`, reúne LSF, francês, exportação estática e documentação inicial. [PR #1](https://github.com/indiarodeia/ungubani-website/pull/1)
+- Push, merge, deploy e publicação só com autorização explícita. Preservar alterações locais.
 
 ## Trabalho realizado e decisões
 
 | Área | Estado a preservar |
 | --- | --- |
-| Direção visual | Editorial arquitetónica, com Instrument Serif e Manrope, paleta Atlantic, Steel, Concrete, Paper e Ink, grelha de 12 colunas em desktop e 4 em mobile. Os tokens estão em `app/globals.css`. |
-| Iteração 01 | A navegação e a composição assimétrica do hero foram bem recebidas. O hero usa um render identificado do Prime Infinity Residences, otimizado em WebP e carregado com prioridade. Preservar o hero e a navegação na próxima revisão. |
-| Iteração 02 | O Quem Somos da homepage tem composição editorial assimétrica e um espaço vertical de 4:5 identificado para a fotografia de formação em obra. Os Serviços têm cabeçalho independente, seis opções numeradas e um painel de imagem. A seleção funciona por rato, teclado e toque, com transição desativada em movimento reduzido. |
-| Imagens | As seis maquetes em `public/images/services/` foram geradas com ImageGen e estão legendadas como ilustrativas. Para o Quem Somos, falta uma fotografia vertical real de formação em obra e autorização de utilização. Identificar sempre renders e ilustrações. |
-| Portefólio | Prime Infinity Residences tem uma ficha pública em PT, EN e FR na rota `/{pt,en,fr}/projects/prime-infinity-residences`. O conteúdo apresenta a Ungubani como construtora e promotora, com créditos de projeto para Projectangra e Nieta Atelier. Os restantes projetos identificados ficam no inventário de rascunhos até terem dados e imagens autorizados. |
-| Contactos e publicação | O formulário simula a submissão. Email, telefone, mapa, destino das mensagens, domínio canónico e ambiente final de publicação continuam por confirmar. |
+| Direção visual | Editorial arquitetónica: Instrument Serif + Manrope, tokens Atlantic, Steel, Concrete, Paper e Ink, grelha de 12 colunas em desktop e 4 em mobile (`app/globals.css`). O hero da homepage e a navegação foram bem recebidos: não redesenhar. |
+| Tom de voz | Tratamento formal, sem a palavra "você" nem "tu". Usar imperativos formais ("Conheça", "Fale connosco") ou construções impessoais ("Vamos falar sobre o projeto"). EN e FR no registo equivalente (FR "vous"). Decisão de 30 nov 2026. |
+| Homepage | Hero, Quem Somos (foto real de formação), Serviços interativos, destaque LSF (fundo Atlantic, 4 pilares), projeto em destaque Prime Infinity, Sustentabilidade e CTA final partilhado. |
+| Páginas interiores | Hero de página editorial partilhado (`components/shared/hero.tsx`). Quem Somos com introdução, equipa, apresentação e competências. Projetos com cartões editoriais e ficha com factos fixos, secções numeradas e galeria. Sustentabilidade com abordagem, pilares e exemplo Prime Infinity. CTA editorial partilhado (`components/shared/cta.tsx`) em todas as páginas. |
+| Imagens | Fotos reais da formação em Quem Somos. Renders do Prime Infinity identificados como tal. As maquetes dos Serviços são ilustrativas e legendadas. Fotos de stock aceites provisoriamente só em secções genéricas (sustentabilidade, materiais), nunca como obras ou equipa da Ungubani. Imagens fictícias antigas foram removidas. |
+| Formulário de contacto | Já **não simula sucesso**. Envia JSON por POST para `NEXT_PUBLIC_CONTACT_ENDPOINT`. Sem essa variável, mostra uma mensagem de indisponibilidade. Tem honeypot e foco no primeiro erro. |
+| Qualidade | Lint sem avisos. `reveal.tsx` mostra conteúdo sem JavaScript (`<noscript>`). 404 trilingue com estilos. Seletor de idioma do rodapé mantém a página equivalente. Sem overflow horizontal em 5 larguras × 3 idiomas × 7 páginas. |
 
 ## Como retomar
 
-1. Lê as instruções em [AGENTS.md](../AGENTS.md), o [contexto do projeto](PROJECT_CONTEXT.md), a [direção artística](ART_DIRECTION.md) e o [roadmap](ROADMAP.md).
-2. Mantém o App Router de Next.js 16, os dicionários PT, EN e FR em `content/` e a exportação estática para Hostinger. Antes de escrever código, consulta a documentação da versão instalada em `node_modules/next/dist/docs/`.
-3. Para avaliação local, corre `npm run dev -- --hostname 127.0.0.1` e abre a homepage. A porta 3000 estava livre na verificação de 26 de novembro. [Homepage local](http://127.0.0.1:3000/pt) · [Serviços](http://127.0.0.1:3000/pt#servicos)
-4. Na Iteração 02, `npm run build` e `npm run build:static` passaram. O ZIP foi verificado nos três idiomas. O `npm run lint` passou com zero erros e um aviso preexistente em `components/shared/reveal.tsx`. Foram validados o alinhamento e os H2 da homepage, a seleção dos serviços e o movimento reduzido.
+1. Ler [AGENTS.md](../AGENTS.md), [contexto do projeto](PROJECT_CONTEXT.md), [direção artística](ART_DIRECTION.md) e [roadmap](ROADMAP.md).
+2. Manter o App Router de Next.js 16, os dicionários PT, EN e FR em `content/` e a exportação estática para Hostinger.
+3. Avaliação local: `npm run dev -- --hostname 127.0.0.1` e abrir `/pt`. Para pré-visualizar a build, correr `npm run build` (e não `build:static`) antes de `npx next start`.
+4. Antes de entregar: `npm run lint`, `npm run build` e `npm run build:static`.
 
-## Próxima decisão
+## Decisões pendentes
 
-Recolher feedback visual sobre o Quem Somos e os Serviços da homepage e integrar a fotografia vertical autorizada quando estiver disponível. A revisão das restantes secções, da página dedicada Quem Somos e do portefólio fica para as fases seguintes. Sustentabilidade e a experiência de animação do processo construtivo continuam no roadmap.
+- Entrega do formulário: handler PHP no Hostinger ou serviço de formulários, e email de destino.
+- Email e telefone públicos, domínio final e mapa.
+- Validar os factos do dossier do Prime Infinity e autorizar a publicação das fotografias da formação.
+- A página LSF ainda usa o estilo anterior à V2 e é a candidata seguinte.
