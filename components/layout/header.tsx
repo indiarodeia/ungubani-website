@@ -8,17 +8,23 @@ import { useState } from "react";
 
 import { LanguageSwitch } from "@/components/shared/language-switch";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { getDictionary } from "@/content/dictionaries";
+// Import only the site copy: the full dictionary would ship every page's
+// text in all languages to the browser.
+import * as sitePt from "@/content/site";
+import * as siteEn from "@/content/en/site";
+import * as siteFr from "@/content/fr/site";
 import { localeHref, type Locale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 
 import styles from "./header.module.css";
 
+const siteByLocale = { pt: sitePt, en: siteEn, fr: siteFr } as const;
+
 const focusStyle = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
 export function Header({ locale }: { locale: Locale }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { siteConfig, navigationCopy } = getDictionary(locale).site;
+  const { siteConfig, navigationCopy } = siteByLocale[locale];
   const pathname = usePathname().replace(/\/$/, "");
   const homeHref = localeHref(locale, "/");
   const page = pathname.slice(homeHref.length) || "/";
