@@ -12,7 +12,6 @@ import { EditorialHero } from "@/components/sections/home/editorial-hero";
 import { ServicesIndex } from "@/components/sections/home/services-index";
 import { LsfHighlight } from "@/components/sections/home/lsf-highlight";
 import { SustainabilityHighlight } from "@/components/sections/home/sustainability-highlight";
-import { ExpertiseMarquee } from "@/components/sections/home/expertise-marquee";
 import { FeaturedProjects } from "@/components/sections/home/featured-projects";
 import { FlagshipProject } from "@/components/sections/home/flagship-project";
 
@@ -38,7 +37,6 @@ export default async function Home({ params }: PageProps) {
       homeServicesIntro,
       homeLsf,
       homeSustainability,
-      homeExpertiseMarquee,
       homeProjectsIntro,
       homeFlagshipProject,
       homeCta,
@@ -53,7 +51,6 @@ export default async function Home({ params }: PageProps) {
   const cover = flagship?.cover;
   const isRender = cover?.kind === "render";
   const flagshipHref = localeHref(locale, projectPath(primeInfinitySlug));
-  const specialisms = services.map((service) => service.title);
 
   return (
     <>
@@ -73,18 +70,16 @@ export default async function Home({ params }: PageProps) {
         services={services.map(({ id, title, description, href }) => ({ id, title, description, href }))}
       />
       <LsfHighlight {...homeLsf} />
-      <ExpertiseMarquee items={specialisms} srLabel={homeExpertiseMarquee.srLabel} />
       {flagship && (
         <FlagshipProject
           {...homeFlagshipProject}
           name={flagship.name}
           location={flagship.location}
+          category={flagship.category}
           description={flagship.summary}
+          facts={flagship.facts}
           ctaHref={flagshipHref}
-          image={cover?.src}
-          imageAlt={flagship.coverAlt}
-          imageCaption={isRender ? projectLabels.render : undefined}
-          focalPoint="68% 55%"
+          viewAllHref={localeHref(locale, "/projects")}
         />
       )}
       <FeaturedProjects

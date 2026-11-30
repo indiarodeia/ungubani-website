@@ -1,21 +1,19 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { TechnicalGrid } from "@/components/shared/technical-grid";
-import { cn } from "@/lib/utils";
+import styles from "./flagship-project.module.css";
 
 type FlagshipProjectProps = {
   eyebrow: string;
   name: string;
   location: string;
+  category?: string;
   description: string;
+  facts: readonly { label: string; value: string }[];
   ctaLabel: string;
   ctaHref: string;
+  viewAllLabel: string;
+  viewAllHref: string;
   image?: string;
   imageAlt?: string;
   imageCaption?: string;
@@ -26,91 +24,62 @@ export function FlagshipProject({
   eyebrow,
   name,
   location,
+  category,
   description,
+  facts,
   ctaLabel,
   ctaHref,
+  viewAllLabel,
+  viewAllHref,
   image,
   imageAlt = "",
   imageCaption,
   focalPoint = "50% 50%",
 }: FlagshipProjectProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [settled, setSettled] = useState(false);
-
-  useEffect(() => {
-    if (settled) return;
-    const node = ref.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setSettled(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [settled]);
-
   return (
-    <section className="bg-background py-28">
-      <div className="mx-4 sm:mx-6 lg:mx-10">
-        <div
-          ref={ref}
-          className="relative flex aspect-4/3 min-h-[25rem] w-full items-end overflow-hidden bg-primary sm:aspect-16/10 lg:aspect-21/9"
-        >
-          {image ? (
-            <div
-              className={cn(
-                "absolute inset-[-4%] transition-transform duration-[3000ms] ease-out motion-reduce:transform-none motion-reduce:transition-none",
-                settled ? "scale-100" : "scale-110",
-              )}
-            >
+    <section className={styles.section} aria-labelledby="home-flagship-title">
+      <div className="editorial-shell editorial-grid">
+        <header className={styles.header}>
+          <p className="editorial-eyebrow">{eyebrow}</p>
+          <h2 id="home-flagship-title" className={`editorial-heading ${styles.title}`}>{name}</h2>
+          <p className={styles.meta}>
+            {[category, location].filter(Boolean).join(" · ")}
+          </p>
+        </header>
+
+        {image && (
+          <figure className={styles.figure}>
+            <Link href={ctaHref} className={styles.frame} tabIndex={-1} aria-hidden>
               <Image
                 src={image}
-                alt={imageAlt}
+                alt=""
                 fill
-                sizes="(min-width: 1024px) 90vw, 100vw"
-                className="object-cover saturate-[.9] contrast-[1.03]"
+                sizes="(min-width: 1792px) 1650px, 92vw"
+                className={styles.image}
                 style={{ objectPosition: focalPoint }}
               />
-            </div>
-          ) : (
-            <TechnicalGrid invert className="opacity-[0.12]" />
-          )}
+            </Link>
+            {imageCaption && <figcaption className={styles.caption}>{imageCaption}</figcaption>}
+            <span className="sr-only">{imageAlt}</span>
+          </figure>
+        )}
 
-          <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent" />
-
-          {image && imageCaption && (
-            <span className="absolute top-4 right-4 bg-primary px-3 py-1.5 text-xs text-primary-foreground">
-              {imageCaption}
-            </span>
-          )}
-
-          <div className="relative flex flex-col gap-4 px-6 pt-16 pb-8 sm:max-w-xl sm:px-12 sm:pb-12">
-            <span className="text-xs font-medium tracking-[0.12em] text-primary-foreground/70 uppercase">
-              {eyebrow}
-            </span>
-            <h2 className="font-display text-3xl font-medium text-primary-foreground sm:text-display-2">
-              {name}
-            </h2>
-            <p className="text-sm font-medium tracking-wide text-primary-foreground/70 uppercase">
-              {location}
-            </p>
-            <p className="leading-relaxed text-primary-foreground/85">{description}</p>
-            <div>
-              <Button asChild size="lg" variant="outline-invert">
-                <Link href={ctaHref} className="inline-flex items-center gap-2">
-                  {ctaLabel}
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-            </div>
+        <div className={styles.copy}>
+          <p className={styles.description}>{description}</p>
+          <div className={styles.links}>
+            <Link href={ctaHref} className="editorial-text-link">{ctaLabel}</Link>
+            <Link href={viewAllHref} className={`editorial-text-link ${styles.secondary}`}>{viewAllLabel}</Link>
           </div>
         </div>
+        <dl className={styles.facts}>
+          {facts.map((fact) => (
+            <div key={fact.label} className={styles.fact}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+
       </div>
     </section>
   );

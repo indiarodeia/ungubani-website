@@ -81,10 +81,18 @@ export const homeProjectsIntro = {
 export const homeFlagshipProject = {
   eyebrow: "Projeto em destaque",
   ctaLabel: "Conhecer o projeto",
+  viewAllLabel: "Ver todos os projetos",
+  image: "/images/projects/prime-infinity-exterior.webp",
+  imageAlt: "Render de um pátio do Prime Infinity Residences, com deck em madeira, piscina modular e pérgula, visto a partir da sala.",
+  imageCaption: "Render ilustrativo · Piscina modular e pérgula opcionais",
 };
 
 export const homeCta = {
-  heading: "Tens um projeto para discutir?",
+  eyebrow: "Contactos",
+  heading: "Vamos falar sobre o seu projeto.",
+  description: "Da primeira ideia à obra concluída, acompanhamos cada etapa com rigor técnico e conhecimento do território.",
   buttonLabel: "Falar connosco",
   buttonHref: "/pt/contact",
+  secondaryLabel: "Ver projetos",
+  secondaryHref: "/pt/projects",
 };

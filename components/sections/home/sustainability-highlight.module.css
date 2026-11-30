@@ -74,15 +74,18 @@
 }
 
 @media (min-width: 64rem) {
+  .header,
+  .body {
+    grid-column: 1 / 6;
+  }
+
   .header {
-    grid-column: 1 / 9;
+    grid-row: 1;
   }
 
   .body {
-    grid-column: 1 / 6;
     grid-row: 2;
-    align-self: end;
-    margin-top: 0;
+    align-self: start;
   }
 
   .figure {
@@ -91,8 +94,7 @@
     margin-top: 0;
   }
 
-  .header {
-    grid-column: 1 / 6;
-    grid-row: 1;
+  .section :global(.editorial-grid) {
+    grid-template-rows: auto 1fr;
   }
 }

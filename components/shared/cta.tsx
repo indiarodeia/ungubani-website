@@ -1,9 +1,9 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/shared/reveal";
-import { TechnicalGrid } from "@/components/shared/technical-grid";
+
+import styles from "./cta.module.css";
 
 type CtaProps = {
   eyebrow?: string;
@@ -26,64 +26,26 @@ export function Cta({
   secondaryHref,
   variant = "navy",
 }: CtaProps) {
-  const isNavy = variant === "navy";
-
   return (
-    <section
-      className={cn(
-        "relative overflow-hidden px-6 py-24",
-        isNavy ? "bg-primary text-primary-foreground" : "bg-muted",
-      )}
-    >
-      {isNavy && <TechnicalGrid invert />}
-      <Reveal className="relative mx-auto flex max-w-6xl flex-col items-start gap-12 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex max-w-xl flex-col gap-5">
-          {eyebrow && (
-            <span
-              className={cn(
-                "text-xs font-medium tracking-[0.12em] uppercase",
-                isNavy ? "text-primary-foreground/60" : "text-accent",
-              )}
-            >
-              {eyebrow}
-            </span>
-          )}
-          <h2
-            className={cn(
-              "text-display-1 font-display font-medium",
-              isNavy ? "text-primary-foreground" : "text-foreground",
-            )}
-          >
-            {heading}
-          </h2>
-          {description && (
-            <p
-              className={cn(
-                "text-lg leading-relaxed",
-                isNavy ? "text-primary-foreground/75" : "text-muted-foreground",
-              )}
-            >
-              {description}
-            </p>
-          )}
+    <section className={cn(styles.section, variant === "navy" ? styles.navy : styles.light)}>
+      <div className="editorial-shell editorial-grid">
+        <div className={styles.copy}>
+          {eyebrow && <p className={`editorial-eyebrow ${styles.eyebrow}`}>{eyebrow}</p>}
+          <h2 className={styles.heading}>{heading}</h2>
+          {description && <p className={styles.description}>{description}</p>}
         </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-4">
-          <Button asChild size="lg" variant={isNavy ? "outline-invert" : "default"}>
-            <Link href={buttonHref}>{buttonLabel}</Link>
-          </Button>
+        <div className={styles.actions}>
+          <Link href={buttonHref} className={styles.button}>
+            <span>{buttonLabel}</span>
+            <ArrowRight aria-hidden className={styles.arrow} />
+          </Link>
           {secondaryLabel && secondaryHref && (
-            <Link
-              href={secondaryHref}
-              className={cn(
-                "text-sm font-medium underline-offset-4 hover:underline",
-                isNavy ? "text-primary-foreground/80 hover:text-primary-foreground" : "text-primary",
-              )}
-            >
+            <Link href={secondaryHref} className={`editorial-text-link ${styles.secondary}`}>
               {secondaryLabel}
             </Link>
           )}
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }
