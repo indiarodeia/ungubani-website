@@ -61,7 +61,6 @@ export const homeProjectsIntro = {
   description:
     "Cada obra representa o compromisso da Ungubani com a qualidade, inovação e confiança dos seus clientes.",
   viewAllLabel: "Ver todos os projetos",
-  placeholderLabel: "Projeto a adicionar",
 };
 
 export const homeFlagshipProject = {
