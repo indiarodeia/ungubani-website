@@ -13,7 +13,7 @@ export const projectsHero = {
     "A selection of works that reflect Ungubani's technical rigour and attention to detail.",
 };
 
-export const projectsPlaceholderLabel = "Project coming soon";
+export const projectsComingSoon = "More projects coming soon.";
 
 /**
  * Only confirmed projects belong here — see content/projects.ts for details.

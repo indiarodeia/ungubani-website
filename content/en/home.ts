@@ -60,7 +60,6 @@ export const homeProjectsIntro = {
   description:
     "Every site reflects Ungubani's commitment to quality, innovation and the confidence of our clients.",
   viewAllLabel: "View all projects",
-  placeholderLabel: "Project coming soon",
 };
 
 export const homeFlagshipProject = {
