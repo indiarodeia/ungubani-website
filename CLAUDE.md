@@ -11,16 +11,16 @@ Este projeto é acompanhado no **Quadro de trabalho** da India (artifact Claude 
 ## Coleções
 
 - `tasks/{id}` — `title`, `projectId`, `kind` (`dev` | `design`), `column` (`backlog` | `claude` | `espera` | `feito`), `priority` (`alta` | `media` | `baixa`), `deadline` (AAAA-MM-DD), `note`, `updatedAt` (ISO).
-- `decisions/{id}` — `projectId`, `taskId`, `area`, `title`, `context`, `options` (`[{label, detail, link?}]`, `link` só https), `status` (`pendente` | `aprovada` | `alteracoes`), `choice` (índice da opção), `comment`, `createdAt`, `decidedAt`.
+- `decisions/{id}` — `projectId`, `taskId`, `area`, `title`, `context`, `options` (`[{label, detail, link?}]`, `link` só https), `status` (`pendente` | `aprovada` | `alteracoes`), `choice` (índice da opção), `comment`, `createdAt`, `decidedAt`, `appliedAt` (o Claude preenche quando aplica a decisão).
 
 ## No início de cada sessão
 
-1. Ler `decisions` com `projectId == "ungubani"` e `status` `aprovada` ou `alteracoes` ainda não aplicadas; aplicar a escolha e o comentário da India.
+1. Ler `decisions` com `projectId == "ungubani"` e `status` `aprovada` ou `alteracoes` sem `appliedAt`; aplicar a escolha e o comentário da India.
 2. Ler `tasks` deste projeto e pegar na de maior prioridade em `claude` (ou `backlog`, se não houver).
 
 ## Durante o trabalho
 
-- Ao começar uma tarefa: `column: "claude"`. Ao terminar: `column: "feito"` e uma nota curta com o que mudou e o link do PR.
+- Ao começar uma tarefa: `column: "claude"`. Ao abrir o PR: `column: "espera"` com o link do PR na nota (a India aprova fazendo merge). Depois do merge: `column: "feito"`.
 - **Parar e criar uma decisão** (cartão amarelo, `status: "pendente"`, tarefa passa para `espera`) sempre que a questão for de:
   - estrutura do site ou da navegação;
   - UI, UX, layout, tipografia, cor ou identidade visual;
