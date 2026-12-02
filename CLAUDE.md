@@ -32,6 +32,7 @@ Este projeto é acompanhado no **Quadro de trabalho** da India (artifact Claude 
 ## Regras fixas
 
 - Nunca inventar dados do cliente: projetos, contactos, números, testemunhos. Usar os estados "a confirmar" que o site já tem.
-- Trabalhar sempre num branch e abrir um pull request. Nunca fazer push direto para `main` nem deploy para produção sem aprovação da India.
+- Trabalhar sempre num branch `claude/...` criado a partir de `dev` (o branch principal) e abrir o pull request para `dev`. Nunca fazer push direto para `dev` ou `main` nem deploy para produção sem aprovação da India.
+- Não mexer nos branches de outras pessoas (por exemplo `Guilherme-V1`, `Margarida`).
 - Antes de escrever código Next.js, ler o guia relevante em `node_modules/next/dist/docs/` (ver AGENTS.md).
 - Correr `npm run lint` e `npm run build` antes de abrir o PR.
