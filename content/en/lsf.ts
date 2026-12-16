@@ -15,9 +15,10 @@ export const lsfMeta: PageMeta = {
 
 export const lsfHero = {
   image: {
-    src: "/images/home/lsf-estrutura.webp",
-    alt: "Light steel frame structure during the construction of a building",
-    caption: "Illustrative image",
+    src: "/videos/lsf-ribeirinha-poster.webp",
+    video: { src: "/videos/lsf-ribeirinha.mp4", poster: "/videos/lsf-ribeirinha-poster.webp" },
+    alt: "Light galvanised steel frame being assembled on a concrete slab, in an extension project overlooking the sea.",
+    caption: "Work in progress · LSF extension in Ribeirinha, November 2026",
   },
   eyebrow: "Engineered LSF",
   headline: "Building with precision.\nDesigned for the future.",

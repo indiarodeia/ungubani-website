@@ -60,7 +60,7 @@ export const sustainabilityExample = {
   eyebrow: "Documented example",
   title: "Prime Infinity Residences",
   description:
-    "In the Terra-Chã development, sustainability takes the form of concrete design and construction decisions.",
+    "In the Terra-chã development, sustainability takes the form of concrete design and construction decisions.",
   facts: [
     "LSF construction system",
     "Thermal and acoustic insulation",

@@ -47,9 +47,10 @@ export const homeLsf = {
     { title: "Otimização de materiais", description: "Componentes planeados para reduzir cortes e desperdício no estaleiro." },
   ],
   image: {
-    src: "/images/home/lsf-estrutura.webp",
-    alt: "Edifício em construção com estrutura de perfis metálicos leves à vista entre as lajes.",
-    caption: "Imagem ilustrativa",
+    src: "/videos/lsf-ribeirinha-poster.webp",
+    video: { src: "/videos/lsf-ribeirinha.mp4", poster: "/videos/lsf-ribeirinha-poster.webp" },
+    alt: "Estrutura em perfis leves de aço galvanizado montada sobre uma laje, numa obra de ampliação com vista para o mar.",
+    caption: "Obra em curso · Ampliação em LSF na Ribeirinha, novembro de 2026",
   },
   ctaLabel: "Conhecer a tecnologia LSF",
   ctaHref: "/pt/lsf",

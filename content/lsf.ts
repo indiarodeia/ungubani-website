@@ -15,9 +15,10 @@ export const lsfMeta: PageMeta = {
 
 export const lsfHero = {
   image: {
-    src: "/images/home/lsf-estrutura.webp",
-    alt: "Estrutura em perfis leves de aço durante a construção de um edifício",
-    caption: "Imagem ilustrativa",
+    src: "/videos/lsf-ribeirinha-poster.webp",
+    video: { src: "/videos/lsf-ribeirinha.mp4", poster: "/videos/lsf-ribeirinha-poster.webp" },
+    alt: "Estrutura em perfis leves de aço galvanizado montada sobre uma laje, numa obra de ampliação com vista para o mar.",
+    caption: "Obra em curso · Ampliação em LSF na Ribeirinha, novembro de 2026",
   },
   eyebrow: "LSF Engenheirado",
   headline: "Construir com precisão.\nPensar no futuro.",

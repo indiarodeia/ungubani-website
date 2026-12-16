@@ -39,7 +39,7 @@ A validação local incluiu `npm run lint` com zero erros e um aviso existente e
 
 ### Prime Infinity Residences
 
-Empreendimento residencial na Terra-Chã, Angra do Heroísmo. A Ungubani assume a promoção e a construção. O projeto é de Projectangra e Nieta Atelier. O conjunto tem seis frações T3 e T4, áreas brutas de construção de 209 a 217 m² e áreas exteriores privativas de 44 a 103 m².
+Empreendimento residencial na Terra-chã, Angra do Heroísmo. A Ungubani assume a promoção e a construção. O projeto é de Projectangra e Nieta Atelier. O conjunto tem seis frações T3 e T4, áreas brutas de construção de 209 a 217 m² e áreas exteriores privativas de 44 a 103 m².
 
 O projeto prevê estrutura em LSF, isolamento térmico e acústico, ar condicionado, ventilação mecânica controlada (VMC), pré-instalação para painéis solares e utilização de madeiras de origem endógena e selecionada. A piscina modular e a pérgula em madeira são opcionais. A ficha apresenta estas escolhas na perspetiva da construtora e promotora. O ficheiro de imagem existente é apresentado como render ilustrativo. [Conteúdo da ficha](../content/projects.ts)
 

@@ -60,7 +60,7 @@ export const sustainabilityExample = {
   eyebrow: "Exemple documenté",
   title: "Prime Infinity Residences",
   description:
-    "Dans l’ensemble résidentiel de Terra-Chã, la durabilité se traduit par des décisions concrètes de conception et d’exécution.",
+    "Dans l’ensemble résidentiel de Terra-chã, la durabilité se traduit par des décisions concrètes de conception et d’exécution.",
   facts: [
     "Système constructif en LSF",
     "Isolation thermique et acoustique",

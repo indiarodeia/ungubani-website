@@ -11,6 +11,14 @@ export type ServicePage = {
   intro: string;
   imageAlt: string;
   context: { title: string; text: string };
+  /** Real photos from one of the company's own works, when available. */
+  fieldwork?: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    photos: { src: string; alt: string }[];
+    caption: string;
+  };
 };
 
 export const servicesOverviewMeta: PageMeta = {
@@ -64,6 +72,16 @@ export const servicePages: ServicePage[] = [
     context: {
       title: "Alvará de classe 4",
       text: "A Ungubani está habilitada com alvará de construção de classe 4, emitido pelo IMPIC, que define o valor das obras públicas a que a empresa pode concorrer.",
+    },
+    fieldwork: {
+      eyebrow: "Em obra",
+      title: "Gaming Hub, São Mateus",
+      text: "Registo da obra pública do Gaming Hub, em São Mateus, durante os testes ao solo realizados pelo LREC.",
+      photos: [
+        { src: "/images/obras/gaming-hub-sao-mateus-1.webp", alt: "Camião basculante a descarregar terra junto a cofragens de fundação em madeira, com trabalhadores de colete refletor." },
+        { src: "/images/obras/gaming-hub-sao-mateus-2.webp", alt: "Cofragens de fundação com armaduras de aço e tubos, enquanto um camião descarrega terra ao fundo." },
+      ],
+      caption: "Fotografias de obra · Gaming Hub, São Mateus",
     },
   },
   {

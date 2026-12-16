@@ -98,6 +98,7 @@
 .scopeLabel,
 .scope,
 .context,
+.fieldwork,
 .others {
   grid-column: 1 / -1;
   min-width: 0;
@@ -232,7 +233,52 @@
   background: var(--card);
 }
 
+.fieldwork {
+  display: grid;
+  gap: 2rem;
+  margin-top: var(--space-section);
+}
+
+.fieldworkHead {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.fieldworkTitle {
+  font-size: var(--type-h2);
+  line-height: 1.05;
+}
+
+.fieldworkText {
+  max-width: 44ch;
+  color: var(--muted-foreground);
+  line-height: 1.65;
+}
+
+.fieldworkFigure {
+  min-width: 0;
+}
+
+.fieldworkPhotos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--layout-gap);
+}
+
+.fieldworkFrame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--muted);
+}
+
 @media (min-width: 64rem) {
+  .fieldwork {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: var(--layout-gap);
+  }
+
   .detailHead {
     grid-column: 1 / 9;
   }

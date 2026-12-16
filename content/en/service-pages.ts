@@ -51,6 +51,16 @@ export const servicePages: ServicePage[] = [
       title: "Class 4 licence",
       text: "Ungubani holds a Class 4 construction licence (alvará) issued by IMPIC, which sets the value of the public works the company may bid for.",
     },
+    fieldwork: {
+      eyebrow: "On site",
+      title: "Gaming Hub, São Mateus",
+      text: "The Gaming Hub public works project in São Mateus, photographed during the ground tests carried out by LREC, the Azores regional civil engineering laboratory.",
+      photos: [
+        { src: "/images/obras/gaming-hub-sao-mateus-1.webp", alt: "Tipper truck unloading soil next to timber foundation formwork, with workers in high-visibility vests." },
+        { src: "/images/obras/gaming-hub-sao-mateus-2.webp", alt: "Foundation formwork with steel reinforcement and pipes, while a truck unloads soil in the background." },
+      ],
+      caption: "Site photographs · Gaming Hub, São Mateus",
+    },
   },
   {
     slug: "projecao-espumas",

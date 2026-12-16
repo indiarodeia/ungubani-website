@@ -78,16 +78,22 @@ export type ProjectCopy = {
   category: string;
   summary: string;
   coverAlt?: string;
-  facts: { label: string; value: string }[];
+  /** detailOnly facts appear on the project page but not in the homepage highlight. */
+  facts: { label: string; value: string; detailOnly?: boolean }[];
   sections: { title: string; description: string }[];
   relatedLink?: NavItem;
-  gallery?: { src: string; alt: string; caption?: string }[];
+  gallery?: { src: string; alt: string; caption?: string; wide?: boolean }[];
+  /** Short legal note shown under the gallery when the images are renders. */
+  galleryNote?: string;
+  plans?: { title: string; src: string; alt: string; caption?: string };
 };
 
 export type ProjectRecord = {
   name: string;
   location: string;
   cover?: { src: string; kind: "render" | "photo"; heroSrc?: string };
+  /** Product brand of the development, shown in the project header. */
+  logo?: { src: string; width: number; height: number };
   featured?: boolean;
 };
 

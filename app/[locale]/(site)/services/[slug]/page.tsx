@@ -77,6 +77,26 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <p>{page.context.text}</p>
           </aside>
 
+          {page.fieldwork && (
+            <section className={styles.fieldwork} aria-labelledby="service-fieldwork">
+              <div className={styles.fieldworkHead}>
+                <p className="editorial-eyebrow">{page.fieldwork.eyebrow}</p>
+                <h2 id="service-fieldwork" className={`editorial-heading ${styles.fieldworkTitle}`}>{page.fieldwork.title}</h2>
+                <p className={styles.fieldworkText}>{page.fieldwork.text}</p>
+              </div>
+              <figure className={styles.fieldworkFigure}>
+                <div className={styles.fieldworkPhotos}>
+                  {page.fieldwork.photos.map((photo) => (
+                    <div key={photo.src} className={styles.fieldworkFrame}>
+                      <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 30vw, 46vw" className={styles.image} />
+                    </div>
+                  ))}
+                </div>
+                <figcaption className={styles.note}>{page.fieldwork.caption}</figcaption>
+              </figure>
+            </section>
+          )}
+
           <nav className={styles.others} aria-label={servicePageLabels.others}>
             <p className="editorial-eyebrow">{servicePageLabels.others}</p>
             <ul>

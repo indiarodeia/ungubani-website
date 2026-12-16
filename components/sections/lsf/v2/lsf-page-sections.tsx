@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
 
 import type { LsfFaqItem, LsfSustainabilityConcept } from "@/content/types";
+import { LoopVideo } from "@/components/shared/loop-video";
 import { SplitTitle } from "./split-title";
 import styles from "./lsf.module.css";
 
@@ -14,7 +15,7 @@ type HeroProps = {
   ctaHref: string;
   secondaryLabel: string;
   secondaryHref: string;
-  image: { src: string; alt: string; caption?: string };
+  image: { src: string; alt: string; caption?: string; video?: { src: string; poster: string } };
 };
 
 export function LsfPageHero({ eyebrow, headline, subheadline, ctaLabel, ctaHref, secondaryLabel, secondaryHref, image }: HeroProps) {
@@ -39,7 +40,11 @@ export function LsfPageHero({ eyebrow, headline, subheadline, ctaLabel, ctaHref,
         </div>
         <figure className={styles.heroFigure}>
           <div className={styles.heroFrame} data-parallax>
-            <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1024px) 40vw, 92vw" className={styles.cover} />
+            {image.video ? (
+              <LoopVideo src={image.video.src} poster={image.video.poster} label={image.alt} className={styles.video} />
+            ) : (
+              <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1024px) 40vw, 92vw" className={styles.cover} />
+            )}
           </div>
           {image.caption && <figcaption className={styles.caption}>{image.caption}</figcaption>}
         </figure>

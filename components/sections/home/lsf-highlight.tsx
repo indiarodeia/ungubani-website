@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { LoopVideo } from "@/components/shared/loop-video";
+
 import styles from "./lsf-highlight.module.css";
 
 type LsfHighlightProps = {
@@ -8,7 +10,7 @@ type LsfHighlightProps = {
   headline: readonly [string, string];
   description: string;
   pillars: readonly { title: string; description: string }[];
-  image: { src: string; alt: string; caption?: string };
+  image: { src: string; alt: string; caption?: string; video?: { src: string; poster: string } };
   ctaLabel: string;
   ctaHref: string;
 };
@@ -37,13 +39,17 @@ export function LsfHighlight({
 
         <figure className={styles.figure}>
           <div className={styles.frame}>
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              sizes="(min-width: 1792px) 620px, (min-width: 1024px) 36vw, 92vw"
-              className={styles.image}
-            />
+            {image.video ? (
+              <LoopVideo src={image.video.src} poster={image.video.poster} label={image.alt} className={styles.video} />
+            ) : (
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(min-width: 1792px) 620px, (min-width: 1024px) 36vw, 92vw"
+                className={styles.image}
+              />
+            )}
           </div>
           {image.caption && <figcaption className={styles.caption}>{image.caption}</figcaption>}
         </figure>

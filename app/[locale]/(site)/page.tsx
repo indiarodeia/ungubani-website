@@ -77,7 +77,7 @@ export default async function Home({ params }: PageProps) {
           location={flagship.location}
           category={flagship.category}
           description={flagship.summary}
-          facts={flagship.facts}
+          facts={flagship.facts.filter((fact) => !fact.detailOnly)}
           ctaHref={flagshipHref}
           viewAllHref={localeHref(locale, "/projects")}
         />

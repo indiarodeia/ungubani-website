@@ -47,9 +47,10 @@ export const homeLsf = {
     { title: "Optimisation des matériaux", description: "Des composants planifiés pour réduire les découpes et les déchets sur le chantier." },
   ],
   image: {
-    src: "/images/home/lsf-estrutura.webp",
-    alt: "Bâtiment en construction avec une ossature en profilés d’acier légers visible entre les dalles.",
-    caption: "Image d’illustration",
+    src: "/videos/lsf-ribeirinha-poster.webp",
+    video: { src: "/videos/lsf-ribeirinha.mp4", poster: "/videos/lsf-ribeirinha-poster.webp" },
+    alt: "Ossature en profilés légers d’acier galvanisé montée sur une dalle, dans un chantier d’agrandissement face à la mer.",
+    caption: "Chantier en cours · Agrandissement en LSF à Ribeirinha, novembre 2026",
   },
   ctaLabel: "Découvrir la technologie LSF",
   ctaHref: "/fr/lsf",

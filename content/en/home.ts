@@ -47,9 +47,10 @@ export const homeLsf = {
     { title: "Optimised materials", description: "Pre-planned components that reduce cutting and waste on site." },
   ],
   image: {
-    src: "/images/home/lsf-estrutura.webp",
-    alt: "Building under construction with exposed light steel stud framing between the floor slabs.",
-    caption: "Illustrative image",
+    src: "/videos/lsf-ribeirinha-poster.webp",
+    video: { src: "/videos/lsf-ribeirinha.mp4", poster: "/videos/lsf-ribeirinha-poster.webp" },
+    alt: "Light galvanised steel frame being assembled on a concrete slab, in an extension project overlooking the sea.",
+    caption: "Work in progress · LSF extension in Ribeirinha, November 2026",
   },
   ctaLabel: "Explore LSF technology",
   ctaHref: "/en/lsf",

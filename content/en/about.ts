@@ -15,7 +15,7 @@ export const aboutPresentation = {
   eyebrow: "Ungubani’s role",
   title: "Building and development",
   paragraphs: [
-    "Ungubani is both developer and builder of Prime Infinity Residences in Terra-Chã. The scheme was designed by Projectangra and Nieta Atelier.",
+    "Ungubani is both developer and builder of Prime Infinity Residences in Terra-chã. The scheme was designed by Projectangra and Nieta Atelier.",
     "The project page shows how the homes, private outdoor areas and light steel frame fit into the overall design.",
   ],
   imageAlt: "Render of the Prime Infinity Residences homes in the late afternoon",

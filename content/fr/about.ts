@@ -15,7 +15,7 @@ export const aboutPresentation = {
   eyebrow: "Le rôle d’Ungubani",
   title: "Construction et promotion",
   paragraphs: [
-    "À Terra-Chã, Ungubani assure la promotion et la construction de Prime Infinity Residences. Le projet est signé Projectangra et Nieta Atelier.",
+    "À Terra-chã, Ungubani assure la promotion et la construction de Prime Infinity Residences. Le projet est signé Projectangra et Nieta Atelier.",
     "La fiche du projet présente les logements, les espaces extérieurs privatifs et l’ossature légère en acier qui composent l’ensemble.",
   ],
   imageAlt: "Rendu des maisons Prime Infinity Residences en fin de journée",

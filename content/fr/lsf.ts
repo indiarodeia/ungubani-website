@@ -15,9 +15,10 @@ export const lsfMeta: PageMeta = {
 
 export const lsfHero = {
   image: {
-    src: "/images/home/lsf-estrutura.webp",
-    alt: "Structure en profilés d’acier léger pendant la construction d’un bâtiment",
-    caption: "Image illustrative",
+    src: "/videos/lsf-ribeirinha-poster.webp",
+    video: { src: "/videos/lsf-ribeirinha.mp4", poster: "/videos/lsf-ribeirinha-poster.webp" },
+    alt: "Ossature en profilés légers d’acier galvanisé montée sur une dalle, dans un chantier d’agrandissement face à la mer.",
+    caption: "Chantier en cours · Agrandissement en LSF à Ribeirinha, novembre 2026",
   },
   eyebrow: "LSF ingénierisé",
   headline: "Construire avec précision.\nPenser l'avenir.",

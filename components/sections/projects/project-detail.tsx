@@ -10,11 +10,11 @@ import styles from "./project-detail.module.css";
 type ProjectDetailProps = {
   project: Project;
   locale: Locale;
-  labels: { back: string; facts: string; render: string };
+  labels: { back: string; facts: string; render: string; gallery: string };
 };
 
 export function ProjectDetail({ project, locale, labels }: ProjectDetailProps) {
-  const { cover, coverAlt, location, category, name, summary, facts, sections, relatedLink, gallery } = project;
+  const { cover, coverAlt, location, category, name, summary, facts, sections, relatedLink, gallery, galleryNote, plans, logo } = project;
 
   return (
     <article>
@@ -25,6 +25,15 @@ export function ProjectDetail({ project, locale, labels }: ProjectDetailProps) {
             {labels.back}
           </Link>
           <div className={styles.headerCopy}>
+            {logo && (
+              <Image
+                src={logo.src}
+                alt=""
+                width={logo.width}
+                height={logo.height}
+                className={styles.logo}
+              />
+            )}
             <p className="editorial-eyebrow">{[category, location].filter(Boolean).join(" · ")}</p>
             <h1 className={`editorial-heading ${styles.title}`}>{name}</h1>
           </div>
@@ -78,17 +87,39 @@ export function ProjectDetail({ project, locale, labels }: ProjectDetailProps) {
         </div>
       </div>
 
+      {plans && (
+        <section className={`editorial-shell editorial-grid ${styles.plans}`} aria-labelledby="project-plans">
+          <h2 id="project-plans" className={`editorial-eyebrow ${styles.plansTitle}`}>{plans.title}</h2>
+          <figure className={styles.plansFigure}>
+            <div className={styles.plansFrame}>
+              <Image src={plans.src} alt={plans.alt} fill sizes="(min-width: 1024px) 58vw, 92vw" className={styles.plansImage} />
+            </div>
+            {plans.caption && <figcaption className={styles.caption}>{plans.caption}</figcaption>}
+          </figure>
+        </section>
+      )}
+
       {gallery && gallery.length > 0 && (
-        <div className={`editorial-shell ${styles.gallery}`}>
-          {gallery.map((item) => (
-            <figure key={item.src} className={styles.galleryItem}>
-              <div className={styles.galleryFrame}>
-                <Image src={item.src} alt={item.alt} fill sizes="(min-width: 1024px) 66vw, 92vw" className={styles.image} />
-              </div>
-              {item.caption && <figcaption className={styles.caption}>{item.caption}</figcaption>}
-            </figure>
-          ))}
-        </div>
+        <section className={`editorial-shell ${styles.gallerySection}`} aria-labelledby="project-gallery">
+          <h2 id="project-gallery" className="editorial-eyebrow">{labels.gallery}</h2>
+          <div className={styles.gallery}>
+            {gallery.map((item) => (
+              <figure key={item.src} className={item.wide ? `${styles.galleryItem} ${styles.galleryWide}` : styles.galleryItem}>
+                <div className={styles.galleryFrame}>
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes={item.wide ? "(min-width: 1792px) 1650px, 92vw" : "(min-width: 1024px) 46vw, 92vw"}
+                    className={styles.image}
+                  />
+                </div>
+                {item.caption && <figcaption className={styles.caption}>{item.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+          {galleryNote && <p className={styles.galleryNote}>{galleryNote}</p>}
+        </section>
       )}
     </article>
   );

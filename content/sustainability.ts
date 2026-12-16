@@ -60,7 +60,7 @@ export const sustainabilityExample = {
   eyebrow: "Exemplo documentado",
   title: "Prime Infinity Residences",
   description:
-    "No empreendimento da Terra-Chã, a sustentabilidade traduz-se em decisões concretas de projeto e de execução.",
+    "No empreendimento da Terra-chã, a sustentabilidade traduz-se em decisões concretas de projeto e de execução.",
   facts: [
     "Sistema construtivo em LSF",
     "Isolamento térmico e acústico",
