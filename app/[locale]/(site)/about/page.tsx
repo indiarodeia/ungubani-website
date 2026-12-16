@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { buildMetadata } from "@/lib/metadata";
-import { isLocale, type Locale } from "@/lib/locale";
+import { isLocale, localeHref, type Locale } from "@/lib/locale";
+import { projectPath } from "@/lib/projects";
 import { getDictionary } from "@/content/dictionaries";
+import { primeInfinitySlug, publishedProjects } from "@/content/project-catalog";
+import { Cta } from "@/components/shared/cta";
+import { AboutIntro, AboutPeople } from "@/components/sections/about/about-sections";
 import { Hero } from "@/components/shared/hero";
-import { SectionTitle } from "@/components/shared/section-title";
-import { ValuesGrid } from "@/components/shared/values-grid";
 import { Presentation } from "@/components/sections/about/presentation";
-import { Philosophy } from "@/components/sections/about/philosophy";
 import { Expertise } from "@/components/sections/about/expertise";
 
 type PageProps = {
@@ -29,27 +30,27 @@ export default async function AboutPage({ params }: PageProps) {
   const {
     about: {
       aboutHero,
+      aboutIntro,
+      aboutPeople,
       aboutPresentation,
-      aboutPhilosophy,
       aboutExpertiseIntro,
-      aboutValuesIntro,
+      aboutCta,
     },
     services: { services },
-    values: { companyValues },
   } = getDictionary(locale);
 
   return (
     <>
       <Hero {...aboutHero} size="compact" />
-      <Presentation {...aboutPresentation} />
-      <Philosophy {...aboutPhilosophy} />
+      <AboutIntro {...aboutIntro} />
+      <AboutPeople {...aboutPeople} />
+      <Presentation
+        {...aboutPresentation}
+        image={publishedProjects[primeInfinitySlug].cover.src}
+        ctaHref={localeHref(locale, projectPath(primeInfinitySlug))}
+      />
       <Expertise {...aboutExpertiseIntro} services={services} />
-      <section className="px-6 py-24">
-        <div className="mx-auto flex max-w-6xl flex-col gap-12">
-          <SectionTitle {...aboutValuesIntro} align="center" />
-          <ValuesGrid values={companyValues} />
-        </div>
-      </section>
+      <Cta {...aboutCta} variant="navy" />
     </>
   );
 }

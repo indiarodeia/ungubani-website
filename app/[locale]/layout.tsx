@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
 import "../globals.css";
-import { Work_Sans, Source_Serif_4 } from "next/font/google";
+import { Instrument_Serif, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import { cn } from "@/lib/utils";
 import { siteUrl, allowIndexing } from "@/lib/site-url";
 import { locales, isLocale, type Locale } from "@/lib/locale";
 import { getDictionary } from "@/content/dictionaries";
+import { MotionObserver } from "@/components/motion/motion-observer";
 
-const workSans = Work_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-sans",
+  display: "swap",
+  variable: "--font-ui-source",
 });
-const sourceSerif = Source_Serif_4({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  weight: ["500", "600"],
-  variable: "--font-display",
+  weight: "400",
+  display: "swap",
+  variable: "--font-editorial-source",
 });
 
 export function generateStaticParams() {
@@ -93,15 +95,23 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
   return (
     <html
       lang={htmlLangByLocale[locale]}
-      className={cn("font-sans", workSans.variable, sourceSerif.variable)}
+      suppressHydrationWarning
+      className={cn("font-sans", manrope.variable, instrumentSerif.variable)}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <MotionObserver />
+      </body>
     </html>
   );
 }

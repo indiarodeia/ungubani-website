@@ -14,6 +14,12 @@ export const lsfMeta: PageMeta = {
 };
 
 export const lsfHero = {
+  image: {
+    src: "/videos/lsf-ribeirinha-poster.webp",
+    video: { src: "/videos/lsf-ribeirinha.mp4", poster: "/videos/lsf-ribeirinha-poster.webp" },
+    alt: "Light galvanised steel frame being assembled on a concrete slab, in an extension project overlooking the sea.",
+    caption: "Work in progress · LSF extension in Ribeirinha, November 2026",
+  },
   eyebrow: "Engineered LSF",
   headline: "Building with precision.\nDesigned for the future.",
   subheadline:
@@ -34,6 +40,7 @@ export const lsfIntroduction = {
 };
 
 export const lsfSystemDiagram = {
+  layerLabel: "Layer",
   eyebrow: "The Envelope",
   title: "Far more than a steel structure.",
   description:
@@ -51,6 +58,9 @@ export const lsfSystemDiagram = {
 };
 
 export const lsfAdvantagesIntro = {
+  description: "Six reasons why LSF may be the right answer for the project.",
+  prevLabel: "Previous",
+  nextLabel: "Next",
   eyebrow: "Why LSF?",
   title: "A different way of building.",
 };
@@ -123,11 +133,13 @@ export const lsfArchitecture = {
     "The system can be integrated into contemporary, bespoke projects, letting architecture, materials and finishes be defined according to the vision of each project.",
   ],
   image: "/images/projects/prime-infinity-residence.jpg",
-  imageAlt: "Prime Infinity Residence, Terceira Island, Azores",
+  imageAlt: "Street view of Prime Infinity Residences",
+  imageCaption: "Illustrative rendering · Prime Infinity Residences",
   focalPoint: "68% 55%",
 };
 
 export const lsfApproach = {
+  processLabel: "The process",
   eyebrow: "Our Way of Building",
   title: "The client is the central piece.",
   paragraphs: [
@@ -210,7 +222,7 @@ export const lsfFaq: LsfFaqItem[] = [
   {
     question: "Can LSF be combined with other construction systems?",
     answer:
-      "Yes. LSF can be combined with other construction solutions — such as cellular concrete or specific insulation systems — according to the technical and architectural needs of each project.",
+      "Yes. LSF can be combined with other construction solutions — such as specific insulation systems — according to the technical and architectural needs of each project.",
   },
 ];
 

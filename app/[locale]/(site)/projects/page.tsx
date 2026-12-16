@@ -6,13 +6,12 @@ import { isLocale, type Locale } from "@/lib/locale";
 import { getDictionary } from "@/content/dictionaries";
 import { Hero } from "@/components/shared/hero";
 import { ProjectCard } from "@/components/shared/project-card";
+import { Cta } from "@/components/shared/cta";
+import { getPublishedProjects } from "@/lib/projects";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
-
-/** Below this many projects the page adds a short "more coming soon" line. */
-const FULL_GRID = 3;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale: rawLocale } = await params;
@@ -25,39 +24,29 @@ export default async function ProjectsPage({ params }: PageProps) {
   if (!isLocale(rawLocale)) notFound();
   const locale = rawLocale;
 
-  const {
-    projects: { projectsHero, projects, projectsComingSoon },
-  } = getDictionary(locale);
-  const [single] = projects.length === 1 ? projects : [];
+  const { projectsHero, projectLabels, projectsUpcoming } = getDictionary(locale).projects;
+  const { homeCta } = getDictionary(locale).home;
+  const projects = getPublishedProjects(locale);
+  const hasOneProject = projects.length === 1;
 
   return (
     <>
       <Hero {...projectsHero} size="compact" />
-      <section className="px-6 py-24">
-        <div className="mx-auto flex max-w-6xl flex-col gap-10">
-          {single ? (
-            <div className="flex flex-col gap-6">
-              <ProjectCard project={single} size="large" />
-              {single.summary && (
-                <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
-                  {single.summary}
-                </p>
-              )}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {projects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
-              ))}
-            </div>
-          )}
-          {projects.length < FULL_GRID && (
-            <p className="text-sm font-medium tracking-[0.15em] text-muted-foreground uppercase">
-              {projectsComingSoon}
-            </p>
-          )}
+      <section className="py-[var(--space-section)]">
+        <div className={hasOneProject ? "editorial-shell" : "editorial-shell grid gap-x-[var(--layout-gap)] gap-y-16 sm:grid-cols-2 lg:grid-cols-3"}>
+          {projects.map((project) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              locale={locale}
+              renderLabel={projectLabels.render}
+              size={hasOneProject ? "large" : "default"}
+            />
+          ))}
         </div>
+        <p className="editorial-shell mt-12 max-w-none text-[length:var(--type-caption)] text-muted-foreground">{projectsUpcoming}</p>
       </section>
+      <Cta {...homeCta} variant="navy" />
     </>
   );
 }

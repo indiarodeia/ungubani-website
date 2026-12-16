@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { buildMetadata } from "@/lib/metadata";
-import { isLocale, type Locale } from "@/lib/locale";
+import { isLocale, localeHref, type Locale } from "@/lib/locale";
+import { getPublishedProjects, projectPath } from "@/lib/projects";
 import { getDictionary } from "@/content/dictionaries";
-import { Hero } from "@/components/shared/hero";
+import { primeInfinitySlug } from "@/content/project-catalog";
 import { Cta } from "@/components/shared/cta";
 import { CompanyIntro } from "@/components/sections/home/company-intro";
+import { EditorialHero } from "@/components/sections/home/editorial-hero";
 import { ServicesIndex } from "@/components/sections/home/services-index";
-import { ExpertiseMarquee } from "@/components/sections/home/expertise-marquee";
-import { WhyChoose } from "@/components/sections/home/why-choose";
-import { LicenceHighlight } from "@/components/sections/home/licence-highlight";
+import { LsfHighlight } from "@/components/sections/home/lsf-highlight";
+import { SustainabilityHighlight } from "@/components/sections/home/sustainability-highlight";
 import { FeaturedProjects } from "@/components/sections/home/featured-projects";
 import { FlagshipProject } from "@/components/sections/home/flagship-project";
 
@@ -34,35 +35,60 @@ export default async function Home({ params }: PageProps) {
       homeHero,
       homeAbout,
       homeServicesIntro,
-      homeExpertiseMarquee,
-      homeWhyChoose,
-      homeLicence,
+      homeLsf,
+      homeSustainability,
       homeProjectsIntro,
       homeFlagshipProject,
       homeCta,
     },
     services: { services },
-    strengths: { whyChooseUs },
-    projects: { projects },
+    projects: { projectLabels },
   } = getDictionary(locale);
 
-  // Prime Infinity Residence already gets its own cinematic section below,
-  // so the grid only needs to surface *other* featured projects.
-  const gridProjects = projects.filter(
-    (project) => project.featured && project.name !== homeFlagshipProject.name,
-  );
-  const specialisms = services.map((service) => service.title);
+  const projects = getPublishedProjects(locale);
+  const flagship = projects.find((project) => project.slug === primeInfinitySlug);
+  const gridProjects = projects.filter((project) => project.featured && project !== flagship);
+  const cover = flagship?.cover;
+  const isRender = cover?.kind === "render";
+  const flagshipHref = localeHref(locale, projectPath(primeInfinitySlug));
 
   return (
     <>
-      <Hero {...homeHero} size="full" />
+      <EditorialHero
+        {...homeHero}
+        media={cover && flagship ? {
+          src: cover.heroSrc ?? cover.src,
+          alt: flagship.coverAlt ?? flagship.name,
+          name: flagship.name,
+          caption: isRender ? `${projectLabels.render} · ${flagship.location}` : flagship.location,
+          href: flagshipHref,
+        } : undefined}
+      />
       <CompanyIntro {...homeAbout} />
-      <ServicesIndex {...homeServicesIntro} locale={locale} />
-      <ExpertiseMarquee items={specialisms} srLabel={homeExpertiseMarquee.srLabel} />
-      <WhyChoose {...homeWhyChoose} items={whyChooseUs} />
-      <FlagshipProject {...homeFlagshipProject} />
-      <LicenceHighlight {...homeLicence} />
-      <FeaturedProjects {...homeProjectsIntro} projects={gridProjects} locale={locale} />
+      <ServicesIndex
+        {...homeServicesIntro}
+        services={services.map(({ id, title, description, href }) => ({ id, title, description, href }))}
+      />
+      <LsfHighlight {...homeLsf} />
+      {flagship && (
+        <FlagshipProject
+          {...homeFlagshipProject}
+          name={flagship.name}
+          location={flagship.location}
+          category={flagship.category}
+          description={flagship.summary}
+          facts={flagship.facts.filter((fact) => !fact.detailOnly)}
+          ctaHref={flagshipHref}
+          viewAllHref={localeHref(locale, "/projects")}
+        />
+      )}
+      <FeaturedProjects
+        {...homeProjectsIntro}
+        renderLabel={projectLabels.render}
+        projects={gridProjects}
+        locale={locale}
+      />
+      <SustainabilityHighlight {...homeSustainability} />
       <Cta {...homeCta} variant="navy" />
     </>
   );

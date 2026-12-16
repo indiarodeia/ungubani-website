@@ -18,15 +18,18 @@ import * as projectsFr from "./fr/projects";
 import * as servicesPt from "./services";
 import * as servicesEn from "./en/services";
 import * as servicesFr from "./fr/services";
-import * as strengthsPt from "./strengths";
-import * as strengthsEn from "./en/strengths";
-import * as strengthsFr from "./fr/strengths";
-import * as valuesPt from "./values";
-import * as valuesEn from "./en/values";
-import * as valuesFr from "./fr/values";
 import * as lsfPt from "./lsf";
 import * as lsfEn from "./en/lsf";
 import * as lsfFr from "./fr/lsf";
+import * as sustainabilityPt from "./sustainability";
+import * as sustainabilityEn from "./en/sustainability";
+import * as sustainabilityFr from "./fr/sustainability";
+import * as legalPt from "./legal";
+import * as legalEn from "./en/legal";
+import * as legalFr from "./fr/legal";
+import * as servicePagesPt from "./service-pages";
+import * as servicePagesEn from "./en/service-pages";
+import * as servicePagesFr from "./fr/service-pages";
 
 export const dictionaries = {
   pt: {
@@ -36,9 +39,10 @@ export const dictionaries = {
     contact: contactPt,
     projects: projectsPt,
     services: servicesPt,
-    strengths: strengthsPt,
-    values: valuesPt,
     lsf: lsfPt,
+    sustainability: sustainabilityPt,
+    legal: legalPt,
+    servicePages: servicePagesPt,
   },
   en: {
     site: siteEn,
@@ -47,9 +51,10 @@ export const dictionaries = {
     contact: contactEn,
     projects: projectsEn,
     services: servicesEn,
-    strengths: strengthsEn,
-    values: valuesEn,
     lsf: lsfEn,
+    sustainability: sustainabilityEn,
+    legal: legalEn,
+    servicePages: servicePagesEn,
   },
   fr: {
     site: siteFr,
@@ -58,9 +63,10 @@ export const dictionaries = {
     contact: contactFr,
     projects: projectsFr,
     services: servicesFr,
-    strengths: strengthsFr,
-    values: valuesFr,
     lsf: lsfFr,
+    sustainability: sustainabilityFr,
+    legal: legalFr,
+    servicePages: servicePagesFr,
   },
 } satisfies Record<Locale, unknown>;
 

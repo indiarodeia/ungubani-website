@@ -8,13 +8,19 @@ import type {
 } from "../types";
 
 export const lsfMeta: PageMeta = {
-  title: "LSF Ingénierie | Construction Light Steel Framing",
+  title: "LSF ingénierisé | Construction Light Steel Framing",
   description:
-    "Découvrez l'approche d'Ungubani de l'LSF Ingénierie : construction en ossature légère d'acier, précision, efficacité, durabilité et liberté architecturale aux Açores.",
+    "Découvrez l’approche d’Ungubani du LSF ingénierisé : construction en ossature légère en acier, précision, efficacité, durabilité et liberté architecturale aux Açores.",
 };
 
 export const lsfHero = {
-  eyebrow: "LSF Ingénierie",
+  image: {
+    src: "/videos/lsf-ribeirinha-poster.webp",
+    video: { src: "/videos/lsf-ribeirinha.mp4", poster: "/videos/lsf-ribeirinha-poster.webp" },
+    alt: "Ossature en profilés légers d’acier galvanisé montée sur une dalle, dans un chantier d’agrandissement face à la mer.",
+    caption: "Chantier en cours · Agrandissement en LSF à Ribeirinha, novembre 2026",
+  },
+  eyebrow: "LSF ingénierisé",
   headline: "Construire avec précision.\nPenser l'avenir.",
   subheadline:
     "Une approche de la construction qui allie précision, efficacité et liberté architecturale. Le Light Steel Framing utilise une ossature légère en acier galvanisé, dimensionnée en projet et préparée pour une exécution plus rapide, plus propre et mieux maîtrisée.",
@@ -34,6 +40,7 @@ export const lsfIntroduction = {
 };
 
 export const lsfSystemDiagram = {
+  layerLabel: "Couche",
   eyebrow: "L'Enveloppe",
   title: "Bien plus qu'une ossature en acier.",
   description:
@@ -51,6 +58,9 @@ export const lsfSystemDiagram = {
 };
 
 export const lsfAdvantagesIntro = {
+  description: "Six raisons pour lesquelles le LSF peut être la bonne réponse pour le projet.",
+  prevLabel: "Précédent",
+  nextLabel: "Suivant",
   eyebrow: "Pourquoi le LSF ?",
   title: "Une autre façon de construire.",
 };
@@ -123,11 +133,13 @@ export const lsfArchitecture = {
     "Le système peut s'intégrer à des projets contemporains et sur mesure, permettant de définir l'architecture, les matériaux et les finitions selon la vision de chaque projet.",
   ],
   image: "/images/projects/prime-infinity-residence.jpg",
-  imageAlt: "Prime Infinity Residence, Île de Terceira, Açores",
+  imageAlt: "Vue de rue de Prime Infinity Residences",
+  imageCaption: "Rendu 3D illustratif · Prime Infinity Residences",
   focalPoint: "68% 55%",
 };
 
 export const lsfApproach = {
+  processLabel: "Le processus",
   eyebrow: "Notre Façon de Construire",
   title: "Le client est la pièce maîtresse.",
   paragraphs: [
@@ -210,7 +222,7 @@ export const lsfFaq: LsfFaqItem[] = [
   {
     question: "Est-il possible de combiner le LSF avec d'autres systèmes constructifs ?",
     answer:
-      "Oui. Le LSF peut être combiné à d'autres solutions constructives — comme le béton cellulaire ou des systèmes d'isolation spécifiques — selon les besoins techniques et architecturaux de chaque projet.",
+      "Oui. Le LSF peut être combiné à d'autres solutions constructives — comme des systèmes d'isolation spécifiques — selon les besoins techniques et architecturaux de chaque projet.",
   },
 ];
 

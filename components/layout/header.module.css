@@ -1,0 +1,8 @@
+.header,
+.sheetClose {
+  font-size: var(--type-nav);
+}
+
+.menuTitle {
+  font-size: var(--type-h3);
+}

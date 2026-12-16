@@ -14,6 +14,12 @@ export const lsfMeta: PageMeta = {
 };
 
 export const lsfHero = {
+  image: {
+    src: "/videos/lsf-ribeirinha-poster.webp",
+    video: { src: "/videos/lsf-ribeirinha.mp4", poster: "/videos/lsf-ribeirinha-poster.webp" },
+    alt: "Estrutura em perfis leves de aço galvanizado montada sobre uma laje, numa obra de ampliação com vista para o mar.",
+    caption: "Obra em curso · Ampliação em LSF na Ribeirinha, novembro de 2026",
+  },
   eyebrow: "LSF Engenheirado",
   headline: "Construir com precisão.\nPensar no futuro.",
   subheadline:
@@ -34,6 +40,7 @@ export const lsfIntroduction = {
 };
 
 export const lsfSystemDiagram = {
+  layerLabel: "Camada",
   eyebrow: "A Envolvente",
   title: "Muito mais do que uma estrutura de aço.",
   description:
@@ -51,6 +58,9 @@ export const lsfSystemDiagram = {
 };
 
 export const lsfAdvantagesIntro = {
+  description: "Seis razões pelas quais o LSF pode ser a resposta certa para o projeto.",
+  prevLabel: "Anterior",
+  nextLabel: "Seguinte",
   eyebrow: "Porquê LSF?",
   title: "Uma forma diferente de construir.",
 };
@@ -123,11 +133,13 @@ export const lsfArchitecture = {
     "O sistema pode ser integrado em projetos contemporâneos e personalizados, permitindo que arquitetura, materiais e acabamentos sejam definidos de acordo com a visão de cada projeto.",
   ],
   image: "/images/projects/prime-infinity-residence.jpg",
-  imageAlt: "Prime Infinity Residence, Ilha Terceira, Açores",
+  imageAlt: "Vista de rua do Prime Infinity Residences",
+  imageCaption: "Render ilustrativo · Prime Infinity Residences",
   focalPoint: "68% 55%",
 };
 
 export const lsfApproach = {
+  processLabel: "O processo",
   eyebrow: "A Nossa Forma de Construir",
   title: "O cliente é a peça principal.",
   paragraphs: [
@@ -210,7 +222,7 @@ export const lsfFaq: LsfFaqItem[] = [
   {
     question: "É possível combinar LSF com outros sistemas construtivos?",
     answer:
-      "Sim. O LSF pode ser combinado com outras soluções construtivas — como betão celular ou sistemas de isolamento específicos — de acordo com as necessidades técnicas e arquitetónicas de cada projeto.",
+      "Sim. O LSF pode ser combinado com outras soluções construtivas — como sistemas de isolamento específicos — de acordo com as necessidades técnicas e arquitetónicas de cada projeto.",
   },
 ];
 
@@ -218,7 +230,7 @@ export const lsfCta = {
   eyebrow: "Tem um Projeto?",
   heading: "Vamos perceber se o LSF é a solução certa.",
   description:
-    "Fale com a nossa equipa sobre o seu projeto. Analisamos consigo os objetivos, arquitetura e requisitos para encontrar a solução construtiva mais adequada.",
+    "Fale com a nossa equipa sobre o seu projeto. Analisamos em conjunto os objetivos, arquitetura e requisitos para encontrar a solução construtiva mais adequada.",
   buttonLabel: "Falar com a nossa equipa",
   buttonHref: "/pt/contact",
   secondaryLabel: "Contactos",

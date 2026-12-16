@@ -1,0 +1,126 @@
+.card {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  color: var(--foreground);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 6px;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--muted);
+}
+
+.large .frame {
+  aspect-ratio: 4 / 3;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card:hover .image {
+  transform: scale(1.025);
+}
+
+.body {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  color: var(--muted-foreground);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.badge {
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--primary);
+  font-family: var(--font-family-editorial);
+  font-size: var(--type-h3);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.large .title {
+  font-size: var(--type-h2);
+}
+
+.arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: var(--accent);
+  transition: transform 0.3s ease;
+}
+
+.card:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+.summary {
+  max-width: 36rem;
+  color: var(--muted-foreground);
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .arrow {
+    transition: none;
+  }
+
+  .card:hover .image,
+  .card:hover .arrow {
+    transform: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .large .frame {
+    aspect-ratio: 21 / 9;
+  }
+
+  .large .body {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--layout-gap);
+    align-items: end;
+  }
+
+  .large .meta {
+    grid-column: 1 / -1;
+  }
+
+  .large .summary {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+.large .title {
+  justify-content: flex-start;
+}

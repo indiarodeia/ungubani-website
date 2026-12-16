@@ -5,7 +5,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import { getDictionary } from "@/content/dictionaries";
 import { Separator } from "@/components/ui/separator";
 import { TechnicalGrid } from "@/components/shared/technical-grid";
-import { LanguageSwitch } from "@/components/shared/language-switch";
+import { PageLanguageSwitch } from "@/components/shared/page-language-switch";
 import type { Locale } from "@/lib/locale";
 
 type FooterProps = {
@@ -17,9 +17,9 @@ export function Footer({ locale }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-black/10 bg-[var(--navy-950)] text-primary-foreground">
+    <footer className="relative overflow-hidden border-t border-primary-foreground/15 bg-primary text-primary-foreground">
       <TechnicalGrid invert className="opacity-[0.04]" />
-      <div className="relative mx-auto max-w-6xl px-6 py-16">
+      <div className="editorial-shell relative py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2.5">
@@ -37,11 +37,10 @@ export function Footer({ locale }: FooterProps) {
             <p className="max-w-xs text-sm text-primary-foreground/65">
               {siteConfig.description}
             </p>
-            <LanguageSwitch
-              locale={locale}
-              hrefs={{ pt: "/pt", en: "/en", fr: "/fr" }}
-              variant="dark"
-            />
+            <p className="w-fit border border-primary-foreground/25 px-3 py-2 text-xs font-semibold tracking-[0.06em] text-primary-foreground/85 uppercase">
+              {siteConfig.licence}
+            </p>
+            <PageLanguageSwitch locale={locale} variant="dark" />
           </div>
 
           <nav className="flex flex-col gap-2.5 md:border-l md:border-primary-foreground/10 md:pl-10">
@@ -104,7 +103,14 @@ export function Footer({ locale }: FooterProps) {
           <p className="text-xs text-primary-foreground/55">
             © {year} {siteConfig.legalName}. {siteConfig.footer.rights}
           </p>
-          <p className="text-xs text-primary-foreground/35">{siteConfig.footer.tagline}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+            <Link
+              href={siteConfig.footer.privacyHref}
+              className="text-primary-foreground/70 underline decoration-primary-foreground/30 underline-offset-4 transition-colors hover:text-primary-foreground"
+            >
+              {siteConfig.footer.privacyLabel}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,0 +1,261 @@
+.hero,
+.copyBlock {
+  min-width: 0;
+}
+
+.hero {
+  padding-block: clamp(2.5rem, 6vw, 6rem) var(--space-section);
+  border-block-end: 1px solid var(--border);
+}
+
+.heroCopy,
+.heroIntro,
+.heroFigure {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.heroTitle {
+  font-family: var(--font-family-editorial);
+  font-size: var(--type-h1);
+  line-height: 0.98;
+}
+
+.heroTitle span,
+.heroTitle em {
+  display: block;
+  text-wrap: balance;
+}
+
+.heroIntro {
+  max-width: 36rem;
+  margin-top: clamp(1.25rem, 2.4vw, 2rem);
+  color: var(--muted-foreground);
+  font-size: var(--type-intro);
+  line-height: 1.5;
+}
+
+.heroFigure {
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.heroFrame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--muted);
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.caption {
+  margin-block-start: 0.625rem;
+  color: var(--muted-foreground);
+  font-size: var(--type-caption);
+}
+
+/* Approach */
+.approach {
+  padding-block: var(--space-section);
+  border-block-end: 1px solid var(--border);
+}
+
+.approachEyebrow,
+.statement,
+.approachText {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.statement {
+  margin-top: clamp(1rem, 2vw, 1.75rem);
+  color: var(--primary);
+  font-family: var(--font-family-editorial);
+  font-size: var(--type-h3);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.approachText {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--muted-foreground);
+  font-size: var(--type-body);
+  line-height: 1.65;
+}
+
+/* Pillars */
+.pillarsSection {
+  padding-block: var(--space-section);
+  background: var(--atlantic);
+  color: var(--paper);
+}
+
+.pillarsHeader,
+.pillars {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.pillarsHeader :global(.editorial-eyebrow) {
+  color: var(--concrete);
+}
+
+.pillarsHeader h2 span,
+.pillarsHeader h2 em {
+  display: block;
+  text-wrap: balance;
+}
+
+.pillarsHeader h2 em {
+  color: #a9c4dc;
+}
+
+.pillars {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+}
+
+.pillar {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  column-gap: clamp(0.75rem, 2vw, 1.5rem);
+  row-gap: 0.5rem;
+  padding-block: clamp(1.25rem, 2.6vw, 2rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+}
+
+.number {
+  grid-row: 1 / span 2;
+  color: #a9c4dc;
+  font-size: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  line-height: 2.4;
+}
+
+.pillarTitle {
+  font-family: var(--font-family-editorial);
+  font-size: var(--type-h3);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.pillarText {
+  max-width: 36rem;
+  color: color-mix(in srgb, var(--paper) 74%, var(--atlantic));
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+
+/* Example */
+.example {
+  padding-block: var(--space-section);
+  border-block-end: 1px solid var(--border);
+}
+
+.exampleFigure,
+.exampleCopy {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.exampleFrame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--muted);
+}
+
+.exampleCopy {
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.exampleTitle {
+  font-size: var(--type-h3);
+}
+
+.exampleDescription {
+  max-width: 32rem;
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+
+.facts {
+  margin-block: 1.75rem 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.facts li {
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.note {
+  margin-bottom: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: var(--type-caption);
+  line-height: 1.5;
+}
+
+@media (min-width: 64rem) {
+  .heroCopy {
+    grid-column: 1 / 9;
+  }
+
+  .heroIntro {
+    grid-column: 9 / -1;
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .heroFrame {
+    aspect-ratio: 16 / 7;
+  }
+
+  .approachEyebrow {
+    grid-column: 1 / 4;
+    padding-top: 0.6rem;
+  }
+
+  .statement {
+    grid-column: 4 / 12;
+    margin-top: 0;
+  }
+
+  .approachText {
+    grid-column: 7 / 12;
+    grid-template-columns: 1fr;
+  }
+
+  .pillarsHeader {
+    grid-column: 1 / 6;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--site-header-height) + 2rem);
+  }
+
+  .pillars {
+    grid-column: 7 / -1;
+    margin-top: 0;
+  }
+
+  .exampleFigure {
+    grid-column: 1 / 8;
+  }
+
+  .exampleCopy {
+    grid-column: 9 / -1;
+    align-self: center;
+    margin-top: 0;
+  }
+}

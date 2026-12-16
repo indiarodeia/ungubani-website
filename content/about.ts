@@ -2,46 +2,74 @@ import type { PageMeta } from "./types";
 
 export const aboutMeta: PageMeta = {
   title: "Quem Somos",
-  description:
-    "Conhece a Ungubani: a nossa história, missão, valores e áreas de especialização em construção civil e obras públicas nos Açores.",
+  description: "Conheça a Ungubani, empresa de construção civil e obras públicas sediada em Angra do Heroísmo, na ilha Terceira.",
 };
 
 export const aboutHero = {
   eyebrow: "Quem Somos",
-  headline: "Uma equipa dedicada à construção nos Açores",
-  subheadline:
-    "Combinamos experiência técnica local com processos rigorosos, para entregar obra de confiança em cada ilha.",
+  headline: "Uma construtora\nda ilha Terceira.",
+  subheadline: "A Ungubani atua na construção civil e nas obras públicas a partir de Angra do Heroísmo.",
 };
 
 export const aboutPresentation = {
-  eyebrow: "A Empresa",
-  title: "Construção com raízes açorianas",
+  eyebrow: "O papel da Ungubani",
+  title: "Construção e promoção",
   paragraphs: [
-    "A Ungubani é uma empresa de construção civil e obras públicas sediada nos Açores. Desde a primeira hora, o nosso trabalho tem sido construir para as comunidades onde vivemos — com o rigor técnico que a paisagem insular exige e a proximidade que só uma equipa local pode oferecer.",
-    "Acompanhamos cada projeto do planeamento à entrega, com equipa própria e uma rede de parceiros de confiança, para garantir controlo de qualidade em cada fase da obra.",
+    "No Prime Infinity Residences, na Terra-chã, a Ungubani assume a promoção e a construção do empreendimento. O projeto é de Projectangra e Nieta Atelier.",
+    "A ficha do empreendimento mostra como as habitações, os espaços exteriores privativos e a estrutura em LSF fazem parte do mesmo projeto.",
   ],
-};
-
-export const aboutPhilosophy = {
-  eyebrow: "Missão",
-  title: "Construir com propósito",
-  missionLabel: "Missão",
-  mission:
-    "A nossa missão é entregar obra pública e privada de qualidade nos Açores, com rigor técnico e respeito pelo território insular onde construímos.",
-  philosophyLabel: "Filosofia de Construção",
-  philosophy:
-    "Acreditamos numa construção pensada ao detalhe: cada projeto começa com um planeamento cuidado e termina com um controlo de qualidade rigoroso, para que o resultado dure décadas, não apenas anos.",
+  imageAlt: "Render do conjunto de moradias Prime Infinity Residences ao fim da tarde",
+  imageCaption: "Render ilustrativo · Prime Infinity Residences",
+  ctaLabel: "Conhecer Prime Infinity Residences",
 };
 
 export const aboutExpertiseIntro = {
-  eyebrow: "Áreas de Especialização",
-  title: "Onde somos fortes",
-  description: "Trabalhamos em todas as fases da obra, da conceção à entrega.",
+  eyebrow: "Especialidades",
+  linkLabel: "Conhecer a tecnologia LSF",
+  title: "Áreas de especialização",
+  description: "Da execução de edifícios e infraestruturas às soluções de estrutura, isolamento e impermeabilização.",
 };
 
-export const aboutValuesIntro = {
-  eyebrow: "Valores",
-  title: "O que nos guia",
-  description:
-    "Os princípios que aplicamos em cada obra, do primeiro esboço à entrega de chaves.",
+export const aboutIntro = {
+  eyebrow: "A empresa",
+  statement: "Construção civil, obras públicas e soluções construtivas especializadas, a partir de Angra do Heroísmo.",
+  paragraphs: [
+    "A Ungubani executa obras residenciais, de equipamentos e de infraestruturas na ilha Terceira, com especialização em LSF engenheirado, projeção de espumas e impermeabilizações.",
+    "Em projetos como o Prime Infinity Residences, a empresa assume também a promoção, acompanhando o empreendimento do projeto à obra concluída.",
+  ],
+  credential: {
+    label: "Alvará de construção",
+    value: "Classe 4",
+    note: "Habilitação emitida pelo IMPIC para a execução de obras particulares e públicas.",
+  },
+};
+
+export const aboutPeople = {
+  headline: ["A qualidade de uma obra", "começa nas pessoas."] as const,
+  eyebrow: "Pessoas e segurança",
+  paragraphs: [
+    "A formação em segurança é feita no próprio estaleiro, junto das equipas que executam a obra.",
+    "Preparação, equipamento de proteção e procedimentos claros fazem parte da forma de trabalhar da Ungubani.",
+  ],
+  photos: [
+    {
+      src: "/images/about/formacao-briefing.webp",
+      alt: "Trabalhadores de capacete e colete refletor reunidos num estaleiro, junto a um muro de pedra, durante uma formação de segurança.",
+    },
+    {
+      src: "/images/about/formacao-formadora.webp",
+      alt: "Formadora a falar com trabalhadores de capacete num estaleiro, com um extintor em primeiro plano.",
+    },
+  ],
+  caption: "Formação de segurança em obra",
+};
+
+export const aboutCta = {
+  eyebrow: "Contactos",
+  heading: "Vamos falar sobre o projeto.",
+  description: "Da primeira ideia à obra concluída, cada etapa é acompanhada com rigor técnico e conhecimento do território.",
+  buttonLabel: "Falar connosco",
+  buttonHref: "/pt/contact",
+  secondaryLabel: "Ver projetos",
+  secondaryHref: "/pt/projects",
 };

@@ -2,46 +2,74 @@ import type { PageMeta } from "../types";
 
 export const aboutMeta: PageMeta = {
   title: "About Us",
-  description:
-    "Get to know Ungubani: our history, mission, values and areas of expertise in civil construction and public works in the Azores.",
+  description: "Meet Ungubani, a construction and public works company based in Angra do Heroísmo on Terceira Island.",
 };
 
 export const aboutHero = {
   eyebrow: "About Us",
-  headline: "A team dedicated to building in the Azores",
-  subheadline:
-    "We combine local technical experience with rigorous processes to deliver trustworthy work on every island.",
+  headline: "A builder\nfrom Terceira Island.",
+  subheadline: "Ungubani is a construction and public works company based in Angra do Heroísmo.",
 };
 
 export const aboutPresentation = {
-  eyebrow: "The Company",
-  title: "Construction with Azorean roots",
+  eyebrow: "Ungubani’s role",
+  title: "Building and development",
   paragraphs: [
-    "Ungubani is a civil construction and public works company based in the Azores. From the outset, our work has been to build for the communities where we live — with the technical rigour the island landscape demands and the closeness only a local team can offer.",
-    "We follow every project from planning to delivery, with our own team and a network of trusted partners, to guarantee quality control at every stage of the build.",
+    "Ungubani is both developer and builder of Prime Infinity Residences in Terra-chã. The scheme was designed by Projectangra and Nieta Atelier.",
+    "The project page shows how the homes, private outdoor areas and light steel frame fit into the overall design.",
   ],
-};
-
-export const aboutPhilosophy = {
-  eyebrow: "Mission",
-  title: "Building with purpose",
-  missionLabel: "Mission",
-  mission:
-    "Our mission is to deliver quality public and private works in the Azores, with technical rigour and respect for the island territory where we build.",
-  philosophyLabel: "Construction Philosophy",
-  philosophy:
-    "We believe in construction thought through to the last detail: every project begins with careful planning and ends with rigorous quality control, so the result lasts decades, not just years.",
+  imageAlt: "Render of the Prime Infinity Residences homes in the late afternoon",
+  imageCaption: "Illustrative render · Prime Infinity Residences",
+  ctaLabel: "Explore Prime Infinity Residences",
 };
 
 export const aboutExpertiseIntro = {
-  eyebrow: "Areas of Expertise",
-  title: "Where we excel",
-  description: "We work across every phase of the build, from design to delivery.",
+  eyebrow: "Specialisms",
+  linkLabel: "Explore LSF technology",
+  title: "Areas of expertise",
+  description: "From buildings and infrastructure to structural, insulation and waterproofing solutions.",
 };
 
-export const aboutValuesIntro = {
-  eyebrow: "Values",
-  title: "What guides us",
-  description:
-    "The principles we apply to every site, from the first sketch to handing over the keys.",
+export const aboutIntro = {
+  eyebrow: "The company",
+  statement: "Construction, public works and specialist building solutions, from Angra do Heroísmo.",
+  paragraphs: [
+    "Ungubani delivers residential, public-facility and infrastructure works on Terceira Island, specialising in engineered LSF, spray foam and waterproofing.",
+    "On projects such as Prime Infinity Residences, the company also acts as developer, following the scheme from design to completion.",
+  ],
+  credential: {
+    label: "Construction licence",
+    value: "Class 4",
+    note: "Licence (alvará) issued by IMPIC, the Portuguese construction regulator, for private and public works.",
+  },
+};
+
+export const aboutPeople = {
+  headline: ["The quality of a build", "starts with people."] as const,
+  eyebrow: "People and safety",
+  paragraphs: [
+    "Safety training takes place on site, alongside the teams who carry out the work.",
+    "Preparation, protective equipment and clear procedures are part of how Ungubani works.",
+  ],
+  photos: [
+    {
+      src: "/images/about/formacao-briefing.webp",
+      alt: "Workers in hard hats and high-visibility vests gathered on a site beside a stone wall during a safety briefing.",
+    },
+    {
+      src: "/images/about/formacao-formadora.webp",
+      alt: "An instructor speaking to workers in hard hats on site, with a fire extinguisher in the foreground.",
+    },
+  ],
+  caption: "On-site safety training",
+};
+
+export const aboutCta = {
+  eyebrow: "Contact",
+  heading: "Let’s talk about the project.",
+  description: "From the first idea to the finished build, every stage is followed with technical rigour and local knowledge.",
+  buttonLabel: "Get in touch",
+  buttonHref: "/en/contact",
+  secondaryLabel: "View projects",
+  secondaryHref: "/en/projects",
 };

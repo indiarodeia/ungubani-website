@@ -1,27 +1,54 @@
+import Image from "next/image";
+import Link from "next/link";
+
+import styles from "./about.module.css";
+
 type PresentationProps = {
   eyebrow: string;
   title: string;
   paragraphs: string[];
+  ctaLabel: string;
+  ctaHref: string;
+  image?: string;
+  imageAlt?: string;
+  imageCaption?: string;
 };
 
-export function Presentation({ eyebrow, title, paragraphs }: PresentationProps) {
+export function Presentation({
+  eyebrow,
+  title,
+  paragraphs,
+  ctaLabel,
+  ctaHref,
+  image,
+  imageAlt = "",
+  imageCaption,
+}: PresentationProps) {
   return (
-    <section className="px-6 py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="flex flex-col gap-5">
-          <span className="text-xs font-medium tracking-[0.12em] text-accent uppercase">
-            {eyebrow}
-          </span>
-          <h2 className="text-heading-1 font-display font-medium text-foreground">
-            {title}
-          </h2>
-        </div>
-        <div className="flex flex-col gap-6">
+    <section className={styles.role} aria-labelledby="about-role">
+      <div className="editorial-shell editorial-grid">
+        {image && (
+          <figure className={styles.roleFigure}>
+            <div className={styles.roleFrame}>
+              <Image
+                src={image}
+                alt={imageAlt}
+                fill
+                sizes="(min-width: 1024px) 52vw, 92vw"
+                className={styles.cover}
+                style={{ objectPosition: "68% 55%" }}
+              />
+            </div>
+            {imageCaption && <figcaption className={styles.caption}>{imageCaption}</figcaption>}
+          </figure>
+        )}
+        <div className={styles.roleCopy}>
+          <p className="editorial-eyebrow">{eyebrow}</p>
+          <h2 id="about-role" className={`editorial-heading ${styles.roleTitle}`}>{title}</h2>
           {paragraphs.map((paragraph) => (
-            <p key={paragraph} className="text-lg leading-relaxed text-muted-foreground">
-              {paragraph}
-            </p>
+            <p key={paragraph} className={styles.roleText}>{paragraph}</p>
           ))}
+          <Link href={ctaHref} className="editorial-text-link">{ctaLabel}</Link>
         </div>
       </div>
     </section>

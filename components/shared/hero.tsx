@@ -5,6 +5,8 @@ import { ParallaxMedia } from "@/components/shared/parallax-media";
 import { Reveal } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
 
+import styles from "./hero.module.css";
+
 type HeroProps = {
   eyebrow?: string;
   headline: string;
@@ -14,6 +16,7 @@ type HeroProps = {
   secondaryLabel?: string;
   secondaryHref?: string;
   image?: string;
+  imageCaption?: string;
   focalPoint?: string;
   size?: "full" | "compact";
 };
@@ -27,26 +30,25 @@ export function Hero({
   secondaryLabel,
   secondaryHref,
   image,
+  imageCaption,
   focalPoint,
   size = "full",
 }: HeroProps) {
   const isFull = size === "full";
 
   if (!isFull) {
+    const [firstLine, ...restLines] = headline.split("\n");
     return (
-      <section className="bg-muted px-6 py-24">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6">
-          {eyebrow && (
-            <span className="text-sm font-medium tracking-wide text-accent uppercase">
-              {eyebrow}
-            </span>
-          )}
-          <h1 className="font-display text-display-2 font-medium whitespace-pre-line text-foreground italic">
-            {headline}
-          </h1>
-          {subheadline && (
-            <p className="max-w-xl text-lg text-muted-foreground">{subheadline}</p>
-          )}
+      <section className={styles.page} aria-labelledby="page-title">
+        <div className="editorial-shell editorial-grid">
+          <div className={styles.pageCopy}>
+            {eyebrow && <p className="editorial-eyebrow">{eyebrow}</p>}
+            <h1 id="page-title" className={`editorial-heading ${styles.pageTitle}`}>
+              <span>{firstLine}</span>
+              {restLines.length > 0 && <em>{restLines.join(" ")}</em>}
+            </h1>
+          </div>
+          {subheadline && <p className={styles.pageIntro}>{subheadline}</p>}
         </div>
       </section>
     );
@@ -128,10 +130,14 @@ export function Hero({
 
       <div className="absolute inset-x-0 bottom-6 hidden justify-center sm:flex">
         <div className="flex flex-col items-center gap-2 text-primary-foreground/70">
-          <span className="text-[0.65rem] tracking-[0.3em] uppercase">Scroll</span>
-          <span className="h-8 w-px animate-pulse bg-primary-foreground/50 motion-reduce:animate-none" />
+          <span aria-hidden className="h-8 w-px animate-pulse bg-primary-foreground/50 motion-reduce:animate-none" />
         </div>
       </div>
+      {image && imageCaption && (
+        <span className="absolute right-6 bottom-6 bg-primary px-3 py-1.5 text-xs text-primary-foreground">
+          {imageCaption}
+        </span>
+      )}
     </section>
   );
 }

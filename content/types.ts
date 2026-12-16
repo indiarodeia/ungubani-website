@@ -22,7 +22,11 @@ export type SiteConfig = {
     address: string;
   };
   social: NavItem[];
+  /** Construction licence shown in the footer. Add the number once confirmed. */
+  licence: string;
   footer: {
+    privacyLabel: string;
+    privacyHref: string;
     navLabel: string;
     contactLabel: string;
     emailPending: string;
@@ -35,19 +39,16 @@ export type SiteConfig = {
 export type PageMeta = {
   title: string;
   description: string;
+  image?: { url: string; alt: string } | null;
 };
 
 export type Service = {
+  id: "construcao-civil" | "obras-publicas" | "lsf" | "projecao-espumas" | "impermeabilizacoes";
   icon: LucideIcon;
   title: string;
   description: string;
   /** Link to a dedicated page for this service, when one exists. */
   href?: string;
-};
-
-export type ValueItem = {
-  title: string;
-  description: string;
 };
 
 export type LsfAdvantage = {
@@ -73,14 +74,27 @@ export type LsfFaqItem = {
   answer: string;
 };
 
-export type Project = {
-  slug: string;
-  name: string;
+export type ProjectCopy = {
   category: string;
-  location: string;
-  /** Omit until the completion year is confirmed by the client. */
-  year?: number;
   summary: string;
-  image: string;
+  coverAlt?: string;
+  /** detailOnly facts appear on the project page but not in the homepage highlight. */
+  facts: { label: string; value: string; detailOnly?: boolean }[];
+  sections: { title: string; description: string }[];
+  relatedLink?: NavItem;
+  gallery?: { src: string; alt: string; caption?: string; wide?: boolean }[];
+  /** Short legal note shown under the gallery when the images are renders. */
+  galleryNote?: string;
+  plans?: { title: string; src: string; alt: string; caption?: string };
+};
+
+export type ProjectRecord = {
+  name: string;
+  location: string;
+  cover?: { src: string; kind: "render" | "photo"; heroSrc?: string };
+  /** Product brand of the development, shown in the project header. */
+  logo?: { src: string; width: number; height: number };
   featured?: boolean;
 };
+
+export type Project = ProjectRecord & ProjectCopy & { slug: string };

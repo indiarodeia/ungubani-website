@@ -1,47 +1,75 @@
 import type { PageMeta } from "../types";
 
 export const aboutMeta: PageMeta = {
-  title: "Qui sommes-nous",
-  description:
-    "Découvrez Ungubani : notre histoire, notre mission, nos valeurs et nos domaines d'expertise en construction civile et travaux publics aux Açores.",
+  title: "Qui sommes-nous ?",
+  description: "Découvrez Ungubani, entreprise de construction et de travaux publics basée à Angra do Heroísmo, sur l’île de Terceira.",
 };
 
 export const aboutHero = {
-  eyebrow: "Qui sommes-nous",
-  headline: "Une équipe dédiée à la construction aux Açores",
-  subheadline:
-    "Nous associons expérience technique locale et processus rigoureux, pour livrer un ouvrage de confiance sur chaque île.",
+  eyebrow: "Qui sommes-nous ?",
+  headline: "Construire\ndepuis l’île de Terceira.",
+  subheadline: "Depuis Angra do Heroísmo, Ungubani intervient dans la construction et les travaux publics.",
 };
 
 export const aboutPresentation = {
-  eyebrow: "L'Entreprise",
-  title: "Une construction aux racines açoriennes",
+  eyebrow: "Le rôle d’Ungubani",
+  title: "Construction et promotion",
   paragraphs: [
-    "Ungubani est une entreprise de construction civile et de travaux publics basée aux Açores. Depuis le premier jour, notre travail consiste à construire pour les communautés où nous vivons — avec la rigueur technique qu'exige le paysage insulaire et la proximité que seule une équipe locale peut offrir.",
-    "Nous accompagnons chaque projet de la planification à la livraison, avec notre propre équipe et un réseau de partenaires de confiance, pour garantir le contrôle de la qualité à chaque étape du chantier.",
+    "À Terra-chã, Ungubani assure la promotion et la construction de Prime Infinity Residences. Le projet est signé Projectangra et Nieta Atelier.",
+    "La fiche du projet présente les logements, les espaces extérieurs privatifs et l’ossature légère en acier qui composent l’ensemble.",
   ],
-};
-
-export const aboutPhilosophy = {
-  eyebrow: "Mission",
-  title: "Construire avec un objectif",
-  missionLabel: "Mission",
-  mission:
-    "Notre mission est de livrer des ouvrages publics et privés de qualité aux Açores, avec rigueur technique et respect du territoire insulaire où nous construisons.",
-  philosophyLabel: "Philosophie de Construction",
-  philosophy:
-    "Nous croyons en une construction pensée dans le détail : chaque projet commence par une planification soignée et se termine par un contrôle de qualité rigoureux, pour que le résultat dure des décennies, pas seulement quelques années.",
+  imageAlt: "Rendu des maisons Prime Infinity Residences en fin de journée",
+  imageCaption: "Rendu d’illustration · Prime Infinity Residences",
+  ctaLabel: "Découvrir Prime Infinity Residences",
 };
 
 export const aboutExpertiseIntro = {
-  eyebrow: "Domaines d'Expertise",
-  title: "Nos points forts",
-  description: "Nous intervenons à toutes les étapes du chantier, de la conception à la livraison.",
+  eyebrow: "Spécialités",
+  linkLabel: "Découvrir la technologie LSF",
+  title: "Domaines d’expertise",
+  description: "De la construction de bâtiments et d’infrastructures aux solutions de structure, d’isolation et d’étanchéité.",
 };
 
-export const aboutValuesIntro = {
-  eyebrow: "Valeurs",
-  title: "Ce qui nous guide",
-  description:
-    "Les principes que nous appliquons à chaque chantier, de la première esquisse à la remise des clés.",
+export const aboutIntro = {
+  eyebrow: "L’entreprise",
+  statement: "Construction, travaux publics et solutions constructives spécialisées, depuis Angra do Heroísmo.",
+  paragraphs: [
+    "Ungubani réalise des ouvrages résidentiels, d’équipements et d’infrastructures sur l’île de Terceira, avec une spécialisation en LSF ingénierisé, mousse projetée et étanchéité.",
+    "Sur des projets comme Prime Infinity Residences, l’entreprise assure également la promotion, de la conception jusqu’à la livraison.",
+  ],
+  credential: {
+    label: "Licence de construction",
+    value: "Classe 4",
+    note: "Habilitation (alvará) délivrée par l’IMPIC, l’autorité portugaise de la construction, pour les ouvrages privés et publics.",
+  },
+};
+
+export const aboutPeople = {
+  headline: ["La qualité d’un chantier", "commence par les personnes."] as const,
+  eyebrow: "Équipes et sécurité",
+  paragraphs: [
+    "La formation à la sécurité a lieu sur le chantier, auprès des équipes qui exécutent les travaux.",
+    "Préparation, équipements de protection et procédures claires font partie de la manière de travailler d’Ungubani.",
+  ],
+  photos: [
+    {
+      src: "/images/about/formacao-briefing.webp",
+      alt: "Ouvriers en casque et gilet haute visibilité réunis sur un chantier, près d’un mur en pierre, lors d’une formation sécurité.",
+    },
+    {
+      src: "/images/about/formacao-formadora.webp",
+      alt: "Une formatrice s’adresse à des ouvriers casqués sur le chantier, avec un extincteur au premier plan.",
+    },
+  ],
+  caption: "Formation à la sécurité sur chantier",
+};
+
+export const aboutCta = {
+  eyebrow: "Contact",
+  heading: "Parlons de votre projet.",
+  description: "De la première idée au chantier achevé, chaque étape est suivie avec rigueur technique et connaissance du territoire.",
+  buttonLabel: "Nous contacter",
+  buttonHref: "/fr/contact",
+  secondaryLabel: "Voir les projets",
+  secondaryHref: "/fr/projects",
 };

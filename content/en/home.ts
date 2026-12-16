@@ -1,88 +1,99 @@
 import type { PageMeta } from "../types";
 
 export const homeMeta: PageMeta = {
-  title: "Civil Construction & Public Works in the Azores",
-  description:
-    "Ungubani designs and builds civil construction and public works projects across the Azores, with a focus on quality, detail and on-time delivery.",
+  title: "Construction and Public Works in the Azores",
+  description: "Ungubani carries out construction and public works in the Azores. Explore our services and the Prime Infinity Residences project.",
 };
 
 export const homeHero = {
-  eyebrow: "Civil Construction & Public Works",
-  headline: "We build with vision.\nWe execute with rigour.",
-  subheadline:
-    "From concept to completed build, we develop projects with quality, technical precision and knowledge of the Azorean territory.",
-  ctaLabel: "Get to know Ungubani",
+  eyebrow: "Construction and public works",
+  headline: ["We build with vision.", "We deliver with rigour."] as const,
+  subheadline: "From the first idea to the finished build, we develop projects with technical precision, attention to quality and knowledge of the Azores.",
+  ctaLabel: "About Ungubani",
   ctaHref: "/en/about",
   secondaryLabel: "View projects",
   secondaryHref: "/en/projects",
-  image: "/images/projects/prime-infinity-residence.jpg",
-  focalPoint: "70% 46%",
 };
 
 export const homeAbout = {
-  eyebrow: "About Us",
-  title: "We build with experience, innovation and commitment.",
-  paragraphs: [
-    "Ungubani is an Azorean company specialising in civil construction and public works, developing technical solutions for residential, commercial, industrial and infrastructure projects.",
-    "With an approach grounded in rigour, innovation and quality of execution, we follow each project from planning through to completion, delivering durable solutions tailored to every client's needs.",
-  ],
-  ctaLabel: "Meet the team",
+  eyebrow: "01 / ABOUT UNGUBANI",
+  headline: ["Building is more than putting up structures.", "It is shaping the future."] as const,
+  description: "Rooted in the Azores, Ungubani brings together technical expertise, innovation in construction and attention to detail to develop projects that value people and place.",
+  photoPlaceholder: "Reserved for a photograph of on-site training",
+  photo: {
+    src: "/images/about/formacao-em-obra.webp",
+    alt: "On-site safety training: an instructor speaks to a group of workers in hard hats and high-visibility vests, with a fire extinguisher and formwork on the ground.",
+    caption: "On-site safety training",
+  },
+  ctaLabel: "About Ungubani",
   ctaHref: "/en/about",
-  // TEMPORARY — stock jobsite photo, not a real Ungubani site. Replace with
-  // a real Ungubani work-in-progress image (tall crop) when available.
-  image: "/images/projects/residencial-fajazinha.jpg",
-  imageAlt: "Worker on site — temporary placeholder image, to be replaced",
-  focalPoint: "26% 30%",
 };
 
 export const homeServicesIntro = {
   eyebrow: "Services",
-  title: "What we do",
-  description: "From design to delivery, we support every phase of the project.",
+  headline: ["Different skills.", "One integrated vision."] as const,
+  imageLabel: "Illustrative image",
   learnMoreLabel: "Learn more",
+};
+
+export const homeLsf = {
+  eyebrow: "LSF technology",
+  headline: ["A new way", "to build."] as const,
+  description: "Through engineered LSF, we combine technical precision, construction efficiency and architectural freedom to meet the challenges of contemporary building.",
+  pillars: [
+    { title: "Construction precision", description: "Elements sized at design stage, for tighter dimensional control on site." },
+    { title: "Efficient execution", description: "Mostly dry assembly and advance planning, for a more organised site." },
+    { title: "Thermal and acoustic performance", description: "A layered building envelope, with insulation specified to suit each project." },
+    { title: "Optimised materials", description: "Pre-planned components that reduce cutting and waste on site." },
+  ],
+  image: {
+    src: "/videos/lsf-ribeirinha-poster.webp",
+    video: { src: "/videos/lsf-ribeirinha.mp4", poster: "/videos/lsf-ribeirinha-poster.webp" },
+    alt: "Light galvanised steel frame being assembled on a concrete slab, in an extension project overlooking the sea.",
+    caption: "Work in progress · LSF extension in Ribeirinha, November 2026",
+  },
+  ctaLabel: "Explore LSF technology",
+  ctaHref: "/en/lsf",
+};
+
+export const homeSustainability = {
+  eyebrow: "Sustainability",
+  headline: ["Building today.", "Thinking of tomorrow."] as const,
+  description: "The responsibility of building starts with the choice of materials, the efficiency of our processes and the way each project relates to its surroundings.",
+  pillars: ["Resources and waste reduction", "Thermal and energy efficiency", "Place and local resources", "Construction innovation"],
+  image: {
+    src: "/images/sustainability/arquitetura-luz.webp",
+    alt: "White contemporary building with stacked volumes against a clear sky.",
+    caption: "Illustrative image",
+  },
+  ctaLabel: "Our commitment to sustainability",
+  ctaHref: "/en/sustainability",
 };
 
 export const homeExpertiseMarquee = {
   srLabel: "Areas of expertise",
 };
 
-export const homeWhyChoose = {
-  eyebrow: "Why Choose Ungubani",
-  title: "Building it right, from start to finish",
-  description: "Six principles that guide the way we work on every site.",
-};
-
-export const homeLicence = {
-  classNumber: "4",
-  heading: "Construction Licence",
-  label: "Class 4",
-  text: "Ungubani holds a Class 4 Construction Licence (Alvará de Construção Classe 4), demonstrating the technical, financial and organisational capacity to execute demanding works in compliance with legal requirements and the highest quality standards.",
-};
-
 export const homeProjectsIntro = {
-  eyebrow: "Projects",
-  title: "Projects that reflect the way we build",
-  description:
-    "Every site reflects Ungubani's commitment to quality, innovation and the confidence of our clients.",
+  title: "Other projects",
   viewAllLabel: "View all projects",
 };
 
 export const homeFlagshipProject = {
   eyebrow: "Featured project",
-  name: "Prime Infinity Residence",
-  location: "Terceira Island, Azores",
-  description:
-    "Ungubani is responsible for the construction of this residential development, combining contemporary architecture, construction quality and integration with the Azorean landscape.",
-  ctaLabel: "View project",
-  ctaHref: "/en/projects",
-  image: "/images/projects/prime-infinity-residence.jpg",
-  focalPoint: "68% 55%",
+  ctaLabel: "Explore the project",
+  viewAllLabel: "View all projects",
+  image: "/images/projects/prime-infinity-exterior.webp",
+  imageAlt: "Render of a Prime Infinity Residences patio, with timber deck, modular pool and pergola, seen from the living room.",
+  imageCaption: "Illustrative render · Modular pool and pergola are optional",
 };
 
 export const homeCta = {
-  heading: "Let's build the next project together.",
-  description:
-    "We're ready to turn ideas into buildings executed with rigour, quality and commitment.",
+  eyebrow: "Contact",
+  heading: "Let’s talk about your project.",
+  description: "From the first idea to the finished build, we follow every stage with technical rigour and local knowledge.",
   buttonLabel: "Get in touch",
   buttonHref: "/en/contact",
+  secondaryLabel: "View projects",
+  secondaryHref: "/en/projects",
 };

@@ -17,7 +17,7 @@ export default async function SiteLayout({ children, params }: SiteLayoutProps) 
   return (
     <>
       <Header locale={locale} />
-      <main className="pt-20">{children}</main>
+      <main id="main-content" tabIndex={-1} className="pt-[var(--site-header-height)]">{children}</main>
       <Footer locale={locale} />
     </>
   );
