@@ -13,14 +13,15 @@ export const projectsHero = {
     "Uma seleção de obras que refletem o rigor técnico e a atenção ao detalhe da Ungubani.",
 };
 
-export const projectsPlaceholderLabel = "Projeto a adicionar";
+export const projectsComingSoon = "Novos projetos em breve.";
 
 /**
  * Only confirmed projects belong here. Prime Infinity Residence is the one
  * project the client has confirmed so far — no invented names, locations,
  * categories or years. Add real projects as the client supplies them; the
- * `projects` page and the homepage grid both render placeholder slots for
- * the rest automatically (see PlaceholderProjectCard).
+ * `projects` page and the homepage grid show only real projects, never empty
+ * slots: a single project is shown large on its own, and the grid appears
+ * once there are more.
  */
 export const projects: Project[] = [
   {
