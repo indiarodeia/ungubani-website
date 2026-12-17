@@ -156,6 +156,10 @@
   padding-bottom: var(--space-section);
 }
 
+.gallerySection + .plans {
+  padding-top: 0;
+}
+
 .plansTitle,
 .plansFigure {
   grid-column: 1 / -1;
@@ -183,6 +187,169 @@
 .gallery {
   display: grid;
   gap: clamp(2rem, 4vw, 3rem) var(--layout-gap);
+}
+
+.galleryButton {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.galleryButton .galleryFrame {
+  display: block;
+}
+
+.galleryButton:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.galleryFooter {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  margin-top: 0.5rem;
+}
+
+.galleryOpen {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 1.25rem;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-size: var(--type-nav);
+  font-weight: 650;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.galleryOpen:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.galleryOpenCount {
+  color: inherit;
+  opacity: 0.65;
+  font-weight: 500;
+}
+
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--ink, #0b1620);
+  color: var(--paper, #f6f5f2);
+}
+
+.viewer::backdrop {
+  background: rgb(0 0 0 / 0.85);
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.viewerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem clamp(1rem, 3vw, 2rem);
+}
+
+.viewerCount {
+  font-size: var(--type-caption);
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.viewerIcon {
+  display: inline-grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  background: color-mix(in srgb, #000 35%, transparent);
+  color: inherit;
+}
+
+.viewerIcon:hover {
+  border-color: currentColor;
+}
+
+.viewerFigure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  min-height: 0;
+  padding: 0 clamp(1rem, 6vw, 5.5rem) 1.25rem;
+}
+
+.viewerFrame {
+  position: relative;
+  min-height: 0;
+}
+
+.viewerImage {
+  object-fit: contain;
+}
+
+.viewerCaption {
+  text-align: center;
+  font-size: var(--type-caption);
+  opacity: 0.8;
+}
+
+.viewerPrev,
+.viewerNext {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.viewerPrev {
+  left: clamp(0.5rem, 1.5vw, 1.5rem);
+}
+
+.viewerNext {
+  right: clamp(0.5rem, 1.5vw, 1.5rem);
+}
+
+.galleryPortrait .galleryFrame {
+  aspect-ratio: 3 / 4;
+}
+
+.film {
+  row-gap: 1.5rem;
+  padding-bottom: var(--space-section);
+}
+
+.filmTitle,
+.filmFigure {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.filmFrame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  max-height: 80svh;
+  overflow: hidden;
+  background: var(--muted);
+}
+
+.filmVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .galleryNote {
@@ -231,8 +398,13 @@
     aspect-ratio: 16 / 9;
   }
 
-  .plansTitle {
+  .plansTitle,
+  .filmTitle {
     grid-column: 1 / 4;
+  }
+
+  .filmFigure {
+    grid-column: 4 / 8;
   }
 
   .plansFigure {

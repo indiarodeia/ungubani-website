@@ -5,16 +5,29 @@ import { ArrowLeft } from "lucide-react";
 import type { Project } from "@/content/types";
 import { localeHref, type Locale } from "@/lib/locale";
 
+import { LoopVideo } from "@/components/shared/loop-video";
+
+import { ProjectGallery } from "./project-gallery";
 import styles from "./project-detail.module.css";
 
 type ProjectDetailProps = {
   project: Project;
   locale: Locale;
-  labels: { back: string; facts: string; render: string; gallery: string };
+  labels: {
+    back: string;
+    facts: string;
+    render: string;
+    gallery: string;
+    galleryOpen: string;
+    galleryCount: string;
+    galleryClose: string;
+    galleryPrev: string;
+    galleryNext: string;
+  };
 };
 
 export function ProjectDetail({ project, locale, labels }: ProjectDetailProps) {
-  const { cover, coverAlt, location, category, name, summary, facts, sections, relatedLink, gallery, galleryNote, plans, logo } = project;
+  const { cover, coverAlt, location, category, name, summary, facts, sections, relatedLink, gallery, galleryNote, plans, logo, video } = project;
 
   return (
     <article>
@@ -87,6 +100,33 @@ export function ProjectDetail({ project, locale, labels }: ProjectDetailProps) {
         </div>
       </div>
 
+      {video && (
+        <section className={`editorial-shell editorial-grid ${styles.film}`} aria-labelledby="project-film">
+          <h2 id="project-film" className={`editorial-eyebrow ${styles.filmTitle}`}>{video.title}</h2>
+          <figure className={styles.filmFigure}>
+            <div className={styles.filmFrame}>
+              <LoopVideo src={video.src} poster={video.poster} label={video.alt} className={styles.filmVideo} />
+            </div>
+            <figcaption className={styles.caption}>{video.caption}</figcaption>
+          </figure>
+        </section>
+      )}
+
+      {gallery && gallery.length > 0 && (
+        <ProjectGallery
+          items={gallery}
+          note={galleryNote}
+          labels={{
+            gallery: labels.gallery,
+            open: labels.galleryOpen,
+            count: labels.galleryCount,
+            close: labels.galleryClose,
+            prev: labels.galleryPrev,
+            next: labels.galleryNext,
+          }}
+        />
+      )}
+
       {plans && (
         <section className={`editorial-shell editorial-grid ${styles.plans}`} aria-labelledby="project-plans">
           <h2 id="project-plans" className={`editorial-eyebrow ${styles.plansTitle}`}>{plans.title}</h2>
@@ -96,29 +136,6 @@ export function ProjectDetail({ project, locale, labels }: ProjectDetailProps) {
             </div>
             {plans.caption && <figcaption className={styles.caption}>{plans.caption}</figcaption>}
           </figure>
-        </section>
-      )}
-
-      {gallery && gallery.length > 0 && (
-        <section className={`editorial-shell ${styles.gallerySection}`} aria-labelledby="project-gallery">
-          <h2 id="project-gallery" className="editorial-eyebrow">{labels.gallery}</h2>
-          <div className={styles.gallery}>
-            {gallery.map((item) => (
-              <figure key={item.src} className={item.wide ? `${styles.galleryItem} ${styles.galleryWide}` : styles.galleryItem}>
-                <div className={styles.galleryFrame}>
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    sizes={item.wide ? "(min-width: 1792px) 1650px, 92vw" : "(min-width: 1024px) 46vw, 92vw"}
-                    className={styles.image}
-                  />
-                </div>
-                {item.caption && <figcaption className={styles.caption}>{item.caption}</figcaption>}
-              </figure>
-            ))}
-          </div>
-          {galleryNote && <p className={styles.galleryNote}>{galleryNote}</p>}
         </section>
       )}
     </article>

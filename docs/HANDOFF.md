@@ -29,6 +29,12 @@ Origem: `00.assets/08_WEBSITE`. Grafia do lugar: **Terra-chã** (indicação da 
 - **Gaming Hub, São Mateus**: secção "Em obra" com 2 fotografias na página de Obras públicas. Sem ficha de projeto até haver dados confirmados.
 - **Formação**: fotos de Quem Somos e da homepage trocadas pelos originais em alta resolução.
 
+## Depois da reunião de 17 dez 2026
+
+- **Regatos Infinity** publicado como projeto concluído e vendido: 7 fotografias de obra na página, vídeo curto da estrutura LSF e galeria completa com 8 renders da fase de projeto. Sem localização nem número de frações (não confirmados).
+- **Prime Infinity**: a comercialização é da Arlindo Teles Azores Real Estate (nome do dossier; o site deles usa "Arlindo Teles Azores Consulting"). Galeria com 6 renders na página e 25 em "Ver galeria completa"; plantas no fim.
+- Falta para publicar: contactos finais (a enviar pela Beatriz).
+
 ## Como retomar
 
 1. Ler [AGENTS.md](../AGENTS.md), [contexto do projeto](PROJECT_CONTEXT.md), [direção artística](ART_DIRECTION.md) e [roadmap](ROADMAP.md).

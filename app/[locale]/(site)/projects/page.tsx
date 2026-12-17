@@ -33,7 +33,13 @@ export default async function ProjectsPage({ params }: PageProps) {
     <>
       <Hero {...projectsHero} size="compact" />
       <section className="py-[var(--space-section)]">
-        <div className={hasOneProject ? "editorial-shell" : "editorial-shell grid gap-x-[var(--layout-gap)] gap-y-16 sm:grid-cols-2 lg:grid-cols-3"}>
+        <div
+          className={
+            hasOneProject
+              ? "editorial-shell"
+              : `editorial-shell grid gap-x-[var(--layout-gap)] gap-y-16 sm:grid-cols-2 ${projects.length > 2 ? "lg:grid-cols-3" : ""}`
+          }
+        >
           {projects.map((project) => (
             <ProjectCard
               key={project.slug}

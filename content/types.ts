@@ -82,7 +82,10 @@ export type ProjectCopy = {
   facts: { label: string; value: string; detailOnly?: boolean }[];
   sections: { title: string; description: string }[];
   relatedLink?: NavItem;
-  gallery?: { src: string; alt: string; caption?: string; wide?: boolean }[];
+  /** Every image opens in the full gallery; featured ones are also shown on the page. */
+  gallery?: { src: string; alt: string; caption?: string; wide?: boolean; portrait?: boolean; featured?: boolean }[];
+  /** Short silent loop of real site footage. */
+  video?: { src: string; poster: string; alt: string; caption: string; title: string };
   /** Short legal note shown under the gallery when the images are renders. */
   galleryNote?: string;
   plans?: { title: string; src: string; alt: string; caption?: string };
