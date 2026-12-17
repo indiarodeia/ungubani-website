@@ -66,8 +66,6 @@ export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
       { src: "/images/projects/prime-infinity-galeria/exterior-esquina.webp", alt: "Rendu : Maison d’angle avec dragonnier et graminées.", caption: "Rendu d’illustration · Maison d’angle" },
       { src: "/images/projects/prime-infinity-galeria/exterior-rua.webp", alt: "Rendu : Façades des maisons en fin de journée, éclairage extérieur allumé.", caption: "Rendu d’illustration · Façades en fin de journée" },
       { src: "/images/projects/prime-infinity-galeria/exterior-lateral.webp", alt: "Rendu : Façade latérale d’une maison, avec pelouse et arbres.", caption: "Rendu d’illustration · Façade latérale" },
-      { src: "/images/projects/prime-infinity-galeria/exterior-relvado.webp", alt: "Rendu : Maison vue depuis la pelouse latérale.", caption: "Rendu d’illustration · Jardin latéral" },
-      { src: "/images/projects/prime-infinity-galeria/exterior-jardim.webp", alt: "Rendu : Maisons avec jardins d’entrée et dragonniers.", caption: "Rendu d’illustration · Jardins d’entrée" },
       { src: "/images/projects/prime-infinity-galeria/exterior-perspetiva.webp", alt: "Rendu : Perspective de l’ensemble de maisons depuis la rue.", caption: "Rendu d’illustration · Perspective de l’ensemble" },
       { src: "/images/projects/prime-infinity-galeria/sala-cozinha.webp", featured: true, wide: true, alt: "Rendu : Séjour et cuisine ouverts sur le jardin.", caption: "Rendu d’illustration · Séjour et cuisine" },
       { src: "/images/projects/prime-infinity-galeria/cozinha.webp", featured: true, alt: "Rendu : Cuisine aux meubles couleur bois et électroménager encastré.", caption: "Rendu d’illustration · Cuisine" },

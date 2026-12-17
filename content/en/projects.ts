@@ -66,8 +66,6 @@ export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
       { src: "/images/projects/prime-infinity-galeria/exterior-esquina.webp", alt: "Render: Corner home with a dragon tree and ornamental grasses.", caption: "Illustrative render · Corner home" },
       { src: "/images/projects/prime-infinity-galeria/exterior-rua.webp", alt: "Render: Façades of the homes at dusk, with outdoor lighting on.", caption: "Illustrative render · Façades at dusk" },
       { src: "/images/projects/prime-infinity-galeria/exterior-lateral.webp", alt: "Render: Side elevation of one home, with lawn and trees.", caption: "Illustrative render · Side elevation" },
-      { src: "/images/projects/prime-infinity-galeria/exterior-relvado.webp", alt: "Render: Home seen from the side lawn.", caption: "Illustrative render · Side garden" },
-      { src: "/images/projects/prime-infinity-galeria/exterior-jardim.webp", alt: "Render: Homes with front gardens and dragon trees.", caption: "Illustrative render · Front gardens" },
       { src: "/images/projects/prime-infinity-galeria/exterior-perspetiva.webp", alt: "Render: The row of homes seen in perspective from the street.", caption: "Illustrative render · The development in perspective" },
       { src: "/images/projects/prime-infinity-galeria/sala-cozinha.webp", featured: true, wide: true, alt: "Render: Open-plan living room and kitchen, opening onto the garden.", caption: "Illustrative render · Living room and kitchen" },
       { src: "/images/projects/prime-infinity-galeria/cozinha.webp", featured: true, alt: "Render: Kitchen with timber-toned units and built-in appliances.", caption: "Illustrative render · Kitchen" },

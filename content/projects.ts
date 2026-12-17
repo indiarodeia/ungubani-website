@@ -66,8 +66,6 @@ export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
       { src: "/images/projects/prime-infinity-galeria/exterior-esquina.webp", alt: "Render: Moradia de gaveto com dragoeiro e jardim de gramíneas.", caption: "Render ilustrativo · Moradia de gaveto" },
       { src: "/images/projects/prime-infinity-galeria/exterior-rua.webp", alt: "Render: Fachadas das moradias ao fim da tarde, com iluminação exterior acesa.", caption: "Render ilustrativo · Fachadas ao fim da tarde" },
       { src: "/images/projects/prime-infinity-galeria/exterior-lateral.webp", alt: "Render: Alçado lateral de uma moradia, com relvado e árvores.", caption: "Render ilustrativo · Alçado lateral" },
-      { src: "/images/projects/prime-infinity-galeria/exterior-relvado.webp", alt: "Render: Moradia vista a partir do relvado lateral.", caption: "Render ilustrativo · Jardim lateral" },
-      { src: "/images/projects/prime-infinity-galeria/exterior-jardim.webp", alt: "Render: Moradias com jardins de entrada e dragoeiros.", caption: "Render ilustrativo · Jardins de entrada" },
       { src: "/images/projects/prime-infinity-galeria/exterior-perspetiva.webp", alt: "Render: Perspetiva do conjunto de moradias a partir da rua.", caption: "Render ilustrativo · Perspetiva do conjunto" },
       { src: "/images/projects/prime-infinity-galeria/sala-cozinha.webp", featured: true, wide: true, alt: "Render: Sala e cozinha em espaço aberto, com acesso ao exterior.", caption: "Render ilustrativo · Sala e cozinha" },
       { src: "/images/projects/prime-infinity-galeria/cozinha.webp", featured: true, alt: "Render: Cozinha com mobiliário em tons de madeira e equipamento encastrado.", caption: "Render ilustrativo · Cozinha" },
