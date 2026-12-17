@@ -8,7 +8,7 @@ export const projectsMeta: PageMeta = {
 
 export const projectsHero = {
   eyebrow: "Projects",
-  headline: "Named works.\nConsidered choices.",
+  headline: "Our projects.",
   subheadline: "A closer look at Ungubani’s work through its architecture and construction choices.",
 };
 
