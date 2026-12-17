@@ -7,7 +7,7 @@ export const projectsMeta: PageMeta = {
 };
 
 export const projectsHero = {
-  eyebrow: "Projets",
+  eyebrow: "Portfolio",
   headline: "Nos projets.",
   subheadline: "Les projets d’Ungubani à travers leur architecture et leurs choix constructifs.",
 };
