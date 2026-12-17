@@ -76,7 +76,7 @@ export const homeExpertiseMarquee = {
 
 export const homeProjectsIntro = {
   eyebrow: "Projetos",
-  title: "Obras com nome.",
+  title: "Os nossos projetos",
   viewAllLabel: "Ver todos os projetos",
 };
 
