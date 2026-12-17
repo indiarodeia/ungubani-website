@@ -75,12 +75,13 @@ export const homeExpertiseMarquee = {
 };
 
 export const homeProjectsIntro = {
-  title: "Other projects",
+  eyebrow: "Projects",
+  title: "Named works.",
   viewAllLabel: "View all projects",
 };
 
 export const homeFlagshipProject = {
-  eyebrow: "Featured project",
+  eyebrow: "Featured",
   ctaLabel: "Explore the project",
   viewAllLabel: "View all projects",
   image: "/images/projects/prime-infinity-exterior.webp",

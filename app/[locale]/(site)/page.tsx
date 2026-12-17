@@ -12,8 +12,7 @@ import { EditorialHero } from "@/components/sections/home/editorial-hero";
 import { ServicesIndex } from "@/components/sections/home/services-index";
 import { LsfHighlight } from "@/components/sections/home/lsf-highlight";
 import { SustainabilityHighlight } from "@/components/sections/home/sustainability-highlight";
-import { FeaturedProjects } from "@/components/sections/home/featured-projects";
-import { FlagshipProject } from "@/components/sections/home/flagship-project";
+import { HomeProjects } from "@/components/sections/home/home-projects";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -47,7 +46,7 @@ export default async function Home({ params }: PageProps) {
 
   const projects = getPublishedProjects(locale);
   const flagship = projects.find((project) => project.slug === primeInfinitySlug);
-  const gridProjects = projects.filter((project) => project.featured && project !== flagship);
+  const otherProjects = projects.filter((project) => project.featured && project !== flagship);
   const cover = flagship?.cover;
   const isRender = cover?.kind === "render";
   const flagshipHref = localeHref(locale, projectPath(primeInfinitySlug));
@@ -71,23 +70,21 @@ export default async function Home({ params }: PageProps) {
       />
       <LsfHighlight {...homeLsf} />
       {flagship && (
-        <FlagshipProject
-          {...homeFlagshipProject}
-          name={flagship.name}
-          location={flagship.location}
-          category={flagship.category}
-          description={flagship.summary}
-          facts={flagship.facts.filter((fact) => !fact.detailOnly)}
-          ctaHref={flagshipHref}
-          viewAllHref={localeHref(locale, "/projects")}
+        <HomeProjects
+          {...homeProjectsIntro}
+          featuredLabel={homeFlagshipProject.eyebrow}
+          ctaLabel={homeFlagshipProject.ctaLabel}
+          renderLabel={projectLabels.render}
+          featured={flagship}
+          featuredImage={{
+            src: homeFlagshipProject.image,
+            alt: homeFlagshipProject.imageAlt,
+            caption: homeFlagshipProject.imageCaption,
+          }}
+          others={otherProjects}
+          locale={locale}
         />
       )}
-      <FeaturedProjects
-        {...homeProjectsIntro}
-        renderLabel={projectLabels.render}
-        projects={gridProjects}
-        locale={locale}
-      />
       <SustainabilityHighlight {...homeSustainability} />
       <Cta {...homeCta} variant="navy" />
     </>
