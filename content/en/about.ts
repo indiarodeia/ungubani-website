@@ -34,7 +34,7 @@ export const aboutIntro = {
   eyebrow: "The company",
   statement: "Construction, public works and specialist building solutions, from Angra do Heroísmo.",
   paragraphs: [
-    "Ungubani delivers residential, public-facility and infrastructure works on Terceira Island, specialising in engineered LSF, spray foam and waterproofing.",
+    "Ungubani delivers residential, public-facility and infrastructure works on Terceira Island, specialising in engineered LSF, aerated concrete, spray foam and waterproofing.",
     "On projects such as Prime Infinity Residences, the company also acts as developer, following the scheme from design to completion.",
   ],
   credential: {

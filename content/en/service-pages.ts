@@ -4,7 +4,7 @@ import type { ServicePage } from "../service-pages";
 export const servicesOverviewMeta: PageMeta = {
   title: "Construction services on Terceira, Azores",
   description:
-    "Building, public works, engineered LSF, spray foam insulation and waterproofing on Terceira Island.",
+    "Building, public works, engineered LSF, aerated concrete, spray foam insulation and waterproofing on Terceira Island.",
 };
 
 export const servicesOverview = {
@@ -60,6 +60,21 @@ export const servicePages: ServicePage[] = [
         { src: "/images/obras/gaming-hub-sao-mateus-2.webp", alt: "Foundation formwork with steel reinforcement and pipes, while a truck unloads soil in the background." },
       ],
       caption: "Site photographs · Gaming Hub, São Mateus",
+    },
+  },
+  {
+    slug: "betao-celular",
+    meta: {
+      title: "Aerated concrete on Terceira, Azores",
+      description: "Manufacture and installation of aerated concrete panels and blocks for walls and partitions on Terceira Island.",
+    },
+    headline: "Aerated concrete,\nlight and insulating.",
+    intro:
+      "Manufacture and installation of aerated concrete panels and blocks, a lightweight material with good thermal performance, used in external walls and partitions.",
+    imageAlt: "Illustration of aerated concrete blocks on site",
+    context: {
+      title: "Why aerated concrete",
+      text: "It is light, easy to work and non-combustible, and it contributes to the thermal insulation of the building envelope.",
     },
   },
   {

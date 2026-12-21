@@ -24,7 +24,7 @@ export type ServicePage = {
 export const servicesOverviewMeta: PageMeta = {
   title: "Serviços de construção na Terceira, Açores",
   description:
-    "Construção civil, obras públicas, LSF engenheirado, projeção de espumas e impermeabilizações na ilha Terceira.",
+    "Construção civil, obras públicas, LSF engenheirado, betão celular, projeção de espumas e impermeabilizações na ilha Terceira.",
 };
 
 export const servicesOverview = {
@@ -82,6 +82,21 @@ export const servicePages: ServicePage[] = [
         { src: "/images/obras/gaming-hub-sao-mateus-2.webp", alt: "Cofragens de fundação com armaduras de aço e tubos, enquanto um camião descarrega terra ao fundo." },
       ],
       caption: "Fotografias de obra · Gaming Hub, São Mateus",
+    },
+  },
+  {
+    slug: "betao-celular",
+    meta: {
+      title: "Betão celular na Terceira, Açores",
+      description: "Fabrico e aplicação de placas e blocos em betão celular para paredes e divisórias, na ilha Terceira.",
+    },
+    headline: "Betão celular,\nleve e isolante.",
+    intro:
+      "Fabrico e aplicação de placas e blocos em betão celular, um material leve e com bom comportamento térmico, usado em paredes exteriores e divisórias.",
+    imageAlt: "Ilustração de blocos de betão celular em obra",
+    context: {
+      title: "Porquê betão celular",
+      text: "É um material leve, fácil de trabalhar e incombustível, que contribui para o isolamento térmico da envolvente do edifício.",
     },
   },
   {

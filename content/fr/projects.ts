@@ -33,7 +33,7 @@ export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
     coverAlt: "Vue de rue de Prime Infinity Residences, avec des volumes clairs et des éléments en bois.",
     facts: [
       { label: "Promoteur et constructeur", value: primeInfinityFacts.developer },
-      { label: "Commercialisation", value: primeInfinityFacts.sales, detailOnly: true },
+      { label: "Promoteur immobilier", value: primeInfinityFacts.sales, detailOnly: true },
       { label: "Conception", value: primeInfinityFacts.designTeam.join(" et ") },
       { label: "Localisation", value: `Paroisse de Terra-chã, Angra do Heroísmo, à environ ${primeInfinityFacts.distanceToSea} de la mer`, detailOnly: true },
       { label: "Logements", value: `${primeInfinityFacts.unitCount} logements de trois ou quatre chambres (${primeInfinityFacts.typologies.join(" et ")} au Portugal)` },
@@ -44,7 +44,7 @@ export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
     sections: [
       {
         title: "Architecture et espaces extérieurs",
-        description: "Conçu par Projectangra et Nieta Atelier, l’ensemble associe les logements à des espaces extérieurs privatifs. Ungubani assure la promotion et la construction du projet à Terra-chã, à Angra do Heroísmo, ville classée au patrimoine mondial. La commercialisation est assurée par Arlindo Teles Azores Real Estate.",
+        description: "Conçu par Projectangra et Nieta Atelier, l’ensemble associe les logements à des espaces extérieurs privatifs. Ungubani assure la promotion et la construction du projet à Terra-chã, à Angra do Heroísmo, ville classée au patrimoine mondial. Le promoteur immobilier est Arlindo Teles Azores Real Estate.",
       },
       {
         title: "Structure en LSF",

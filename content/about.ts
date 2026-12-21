@@ -34,7 +34,7 @@ export const aboutIntro = {
   eyebrow: "A empresa",
   statement: "Construção civil, obras públicas e soluções construtivas especializadas, a partir de Angra do Heroísmo.",
   paragraphs: [
-    "A Ungubani executa obras residenciais, de equipamentos e de infraestruturas na ilha Terceira, com especialização em LSF engenheirado, projeção de espumas e impermeabilizações.",
+    "A Ungubani executa obras residenciais, de equipamentos e de infraestruturas na ilha Terceira, com especialização em LSF engenheirado, betão celular, projeção de espumas e impermeabilizações.",
     "Em projetos como o Prime Infinity Residences, a empresa assume também a promoção, acompanhando o empreendimento do projeto à obra concluída.",
   ],
   credential: {

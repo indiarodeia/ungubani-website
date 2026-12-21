@@ -33,7 +33,7 @@ export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
     coverAlt: "Street view of Prime Infinity Residences, with light-coloured volumes and timber elements.",
     facts: [
       { label: "Developer and builder", value: primeInfinityFacts.developer },
-      { label: "Sales", value: primeInfinityFacts.sales, detailOnly: true },
+      { label: "Real estate agency", value: primeInfinityFacts.sales, detailOnly: true },
       { label: "Design", value: primeInfinityFacts.designTeam.join(" and ") },
       { label: "Location", value: `Terra-chã parish, Angra do Heroísmo, about ${primeInfinityFacts.distanceToSea} from the sea`, detailOnly: true },
       { label: "Homes", value: `${primeInfinityFacts.unitCount} three- and four-bedroom units (${primeInfinityFacts.typologies.join(" and ")})` },

@@ -4,7 +4,7 @@ import type { ServicePage } from "../service-pages";
 export const servicesOverviewMeta: PageMeta = {
   title: "Services de construction à Terceira, Açores",
   description:
-    "Construction, travaux publics, LSF ingénierisé, mousse projetée et étanchéité sur l’île de Terceira.",
+    "Construction, travaux publics, LSF ingénierisé, béton cellulaire, mousse projetée et étanchéité sur l’île de Terceira.",
 };
 
 export const servicesOverview = {
@@ -60,6 +60,21 @@ export const servicePages: ServicePage[] = [
         { src: "/images/obras/gaming-hub-sao-mateus-2.webp", alt: "Coffrages de fondation avec armatures en acier et tuyaux, pendant qu’un camion décharge de la terre au fond." },
       ],
       caption: "Photographies de chantier · Gaming Hub, São Mateus",
+    },
+  },
+  {
+    slug: "betao-celular",
+    meta: {
+      title: "Béton cellulaire à Terceira, Açores",
+      description: "Fabrication et pose de panneaux et blocs en béton cellulaire pour murs et cloisons sur l’île de Terceira.",
+    },
+    headline: "Béton cellulaire,\nléger et isolant.",
+    intro:
+      "Fabrication et pose de panneaux et blocs en béton cellulaire, un matériau léger aux bonnes performances thermiques, utilisé pour les murs extérieurs et les cloisons.",
+    imageAlt: "Illustration de blocs de béton cellulaire sur un chantier",
+    context: {
+      title: "Pourquoi le béton cellulaire",
+      text: "C’est un matériau léger, facile à travailler et incombustible, qui contribue à l’isolation thermique de l’enveloppe du bâtiment.",
     },
   },
   {

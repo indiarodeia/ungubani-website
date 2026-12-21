@@ -1,4 +1,4 @@
-import { HardHat, Building2, Layers, Waves, Droplets } from "lucide-react";
+import { HardHat, Building2, Layers, Blocks, Waves, Droplets } from "lucide-react";
 import type { Service } from "./types";
 
 export const services: Service[] = [
@@ -24,6 +24,13 @@ export const services: Service[] = [
     title: "Obras Públicas",
     description:
       "Execução de infraestruturas e equipamentos públicos com elevado rigor técnico.",
+  },
+  {
+    id: "betao-celular",
+    icon: Blocks,
+    href: "/pt/services/betao-celular",
+    title: "Betão Celular",
+    description: "Fabrico e aplicação de placas e blocos em betão celular.",
   },
   {
     id: "projecao-espumas",

@@ -34,7 +34,7 @@ export const aboutIntro = {
   eyebrow: "L’entreprise",
   statement: "Construction, travaux publics et solutions constructives spécialisées, depuis Angra do Heroísmo.",
   paragraphs: [
-    "Ungubani réalise des ouvrages résidentiels, d’équipements et d’infrastructures sur l’île de Terceira, avec une spécialisation en LSF ingénierisé, mousse projetée et étanchéité.",
+    "Ungubani réalise des ouvrages résidentiels, d’équipements et d’infrastructures sur l’île de Terceira, avec une spécialisation en LSF ingénierisé, béton cellulaire, mousse projetée et étanchéité.",
     "Sur des projets comme Prime Infinity Residences, l’entreprise assure également la promotion, de la conception jusqu’à la livraison.",
   ],
   credential: {
