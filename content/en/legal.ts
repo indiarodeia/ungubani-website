@@ -14,7 +14,7 @@ export const privacy = {
       title: "Data controller",
       paragraphs: [
         "Ungubani, Lda., based in Angra do Heroísmo, Terceira Island, Azores (full address and tax number to be confirmed).",
-        "Any question about personal data can be sent to the company email (to be confirmed).",
+        "Any question about personal data can be sent to geral@ungubani.com.",
       ],
     },
     {

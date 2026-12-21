@@ -14,7 +14,7 @@ export const privacy = {
       title: "Responsable du traitement",
       paragraphs: [
         "Ungubani, Lda., dont le siège est à Angra do Heroísmo, île de Terceira, Açores (adresse complète et numéro fiscal à confirmer).",
-        "Toute question relative aux données personnelles peut être adressée à l’email de l’entreprise (à confirmer).",
+        "Toute question relative aux données personnelles peut être adressée à geral@ungubani.com.",
       ],
     },
     {

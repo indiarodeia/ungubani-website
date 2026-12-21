@@ -17,8 +17,8 @@ export const siteConfig: SiteConfig = {
   ],
   primaryCta: { label: "Contact", href: "/fr/contact" },
   contact: {
-    // Email and phone are not yet confirmed by the client — leave undefined
-    // so the UI falls back to "to be confirmed" copy instead of fake data.
+    email: "geral@ungubani.com",
+    phone: "+351 962 379 505",
     address: "Angra do Heroísmo, Île de Terceira, Açores",
   },
   social: [],

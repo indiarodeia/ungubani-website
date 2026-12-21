@@ -47,9 +47,7 @@ const regatos = "/images/projects/regatos-infinity/";
 /** Regatos Infinity: real site photographs first, then the design-stage renders. */
 export const regatosInfinityMedia = {
   photos: {
-    facade: `${regatos}concluido-fachada.webp`,
     garden: `${regatos}concluido-jardim.webp`,
-    row: `${regatos}concluido-conjunto.webp`,
     path: `${regatos}concluido-arruamento.webp`,
     interior: `${regatos}concluido-interior.webp`,
     entrance: `${regatos}entrada.webp`,

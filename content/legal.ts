@@ -19,7 +19,7 @@ export const privacy = {
       title: "Responsável pelo tratamento",
       paragraphs: [
         "Ungubani, Lda., com sede em Angra do Heroísmo, Ilha Terceira, Açores (morada completa e NIF a confirmar).",
-        "Para qualquer questão sobre dados pessoais, o contacto é feito através do email da empresa (a confirmar).",
+        "Para qualquer questão sobre dados pessoais, o contacto é feito através do email geral@ungubani.com.",
       ],
     },
     {
