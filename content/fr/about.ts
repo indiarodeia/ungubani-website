@@ -13,9 +13,9 @@ export const aboutHero = {
 
 export const aboutPresentation = {
   eyebrow: "Le rôle d’Ungubani",
-  title: "Construction et promotion",
+  title: "Construction",
   paragraphs: [
-    "À Terra-chã, Ungubani assure la promotion et la construction de Prime Infinity Residences. Le projet est signé Projectangra et Nieta Atelier.",
+    "À Terra-chã, Ungubani assure la construction de Prime Infinity Residences, une promotion d’Arlindo Teles Azores Real Estate. Le projet est signé Projectangra et Nieta Atelier.",
     "La fiche du projet présente les logements, les espaces extérieurs privatifs et l’ossature légère en acier qui composent l’ensemble.",
   ],
   imageAlt: "Rendu des maisons Prime Infinity Residences en fin de journée",
@@ -35,7 +35,7 @@ export const aboutIntro = {
   statement: "Construction, travaux publics et solutions constructives spécialisées, depuis Angra do Heroísmo.",
   paragraphs: [
     "Ungubani réalise des ouvrages résidentiels, d’équipements et d’infrastructures sur l’île de Terceira, avec une spécialisation en LSF ingénierisé, béton cellulaire, mousse projetée et étanchéité.",
-    "Sur des projets comme Prime Infinity Residences, l’entreprise assure également la promotion, de la conception jusqu’à la livraison.",
+    "Sur des projets comme Prime Infinity Residences, l’entreprise suit la construction de l’ensemble jusqu’à la livraison.",
   ],
   credential: {
     label: "Licence de construction",

@@ -29,11 +29,11 @@ export const projectLabels = {
 export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
   [primeInfinitySlug]: {
     category: "Residential",
-    summary: "A light steel framing development in Terra-chã by Ungubani, the developer and builder.",
+    summary: "A light steel framing development in Terra-chã built by Ungubani.",
     coverAlt: "Street view of Prime Infinity Residences, with light-coloured volumes and timber elements.",
     facts: [
-      { label: "Developer and builder", value: primeInfinityFacts.developer },
-      { label: "Real estate agency", value: primeInfinityFacts.sales, detailOnly: true },
+      { label: "Builder", value: primeInfinityFacts.developer },
+      { label: "Real estate developer", value: primeInfinityFacts.sales, detailOnly: true },
       { label: "Design", value: primeInfinityFacts.designTeam.join(" and ") },
       { label: "Location", value: `Terra-chã parish, Angra do Heroísmo, about ${primeInfinityFacts.distanceToSea} from the sea`, detailOnly: true },
       { label: "Homes", value: `${primeInfinityFacts.unitCount} three- and four-bedroom units (${primeInfinityFacts.typologies.join(" and ")})` },
@@ -44,7 +44,7 @@ export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
     sections: [
       {
         title: "Architecture and outdoor spaces",
-        description: "Designed by Projectangra and Nieta Atelier, the development pairs the homes with private outdoor areas. Ungubani is the developer and builder of the project in Terra-chã, in the World Heritage city of Angra do Heroísmo. The homes are marketed by Arlindo Teles Azores Real Estate.",
+        description: "Designed by Projectangra and Nieta Atelier, the development pairs the homes with private outdoor areas. Ungubani is the builder of the project in Terra-chã, in the World Heritage city of Angra do Heroísmo. The real estate developer is Arlindo Teles Azores Real Estate.",
       },
       {
         title: "Light steel structure",

@@ -29,10 +29,10 @@ export const projectLabels = {
 export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
   [primeInfinitySlug]: {
     category: "Residencial",
-    summary: "Empreendimento residencial em LSF na Terra-chã, com promoção e construção a cargo da Ungubani.",
+    summary: "Empreendimento residencial em LSF na Terra-chã, construído pela Ungubani.",
     coverAlt: "Vista de rua do Prime Infinity Residences, com volumes claros e elementos em madeira.",
     facts: [
-      { label: "Promoção e construção", value: primeInfinityFacts.developer },
+      { label: "Construção", value: primeInfinityFacts.developer },
       { label: "Promotor imobiliário", value: primeInfinityFacts.sales, detailOnly: true },
       { label: "Projeto", value: primeInfinityFacts.designTeam.join(" e ") },
       { label: "Localização", value: `Freguesia da Terra-chã, Angra do Heroísmo, a cerca de ${primeInfinityFacts.distanceToSea} do mar`, detailOnly: true },
@@ -44,7 +44,7 @@ export const projectCopy: Record<PublishedProjectSlug, ProjectCopy> = {
     sections: [
       {
         title: "Arquitetura e espaços exteriores",
-        description: "O projeto de Projectangra e Nieta Atelier articula as habitações com áreas exteriores de uso privativo. A Ungubani assume a promoção e a construção do conjunto na Terra-chã, em Angra do Heroísmo, cidade Património Mundial. O promotor imobiliário é a Arlindo Teles Azores Real Estate.",
+        description: "O projeto de Projectangra e Nieta Atelier articula as habitações com áreas exteriores de uso privativo. A Ungubani é a construtora do conjunto na Terra-chã, em Angra do Heroísmo, cidade Património Mundial. A promoção imobiliária é da Arlindo Teles Azores Real Estate.",
       },
       {
         title: "Estrutura em LSF",

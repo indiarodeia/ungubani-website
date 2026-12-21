@@ -13,9 +13,9 @@ export const aboutHero = {
 
 export const aboutPresentation = {
   eyebrow: "Ungubani’s role",
-  title: "Building and development",
+  title: "Building",
   paragraphs: [
-    "Ungubani is both developer and builder of Prime Infinity Residences in Terra-chã. The scheme was designed by Projectangra and Nieta Atelier.",
+    "Ungubani is the builder of Prime Infinity Residences in Terra-chã, a development by Arlindo Teles Azores Real Estate. The scheme was designed by Projectangra and Nieta Atelier.",
     "The project page shows how the homes, private outdoor areas and light steel frame fit into the overall design.",
   ],
   imageAlt: "Render of the Prime Infinity Residences homes in the late afternoon",
@@ -35,7 +35,7 @@ export const aboutIntro = {
   statement: "Construction, public works and specialist building solutions, from Angra do Heroísmo.",
   paragraphs: [
     "Ungubani delivers residential, public-facility and infrastructure works on Terceira Island, specialising in engineered LSF, aerated concrete, spray foam and waterproofing.",
-    "On projects such as Prime Infinity Residences, the company also acts as developer, following the scheme from design to completion.",
+    "On projects such as Prime Infinity Residences, the company follows the construction of the scheme through to completion.",
   ],
   credential: {
     label: "Construction licence",
